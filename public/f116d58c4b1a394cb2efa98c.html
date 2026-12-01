@@ -300,6 +300,7 @@ body:has(dialog[open]){overflow:hidden}
 .rcpt table{font-size:13px}.rcpt td{padding:6px 4px}
 .rcpt .rs{all:unset;cursor:pointer;color:var(--mute);font-size:14px;text-decoration:underline;margin-top:12px;display:inline-block;min-height:24px}
 .rcpt .rs:focus-visible{outline:2px solid var(--lime)}
+.rcpt .band{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--lime)}
 .share{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
 .share .send{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;background:var(--lime);color:#fff;font-weight:600;text-decoration:none;text-align:center;padding:0 14px}
 .share .send:hover{filter:brightness(.95)}.share .send:focus-visible,.share .copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -522,17 +523,19 @@ function calc(s){
  const cpl=CPL0*(s.acc?.85:1), affSales=s.aff?3:0;
  const leads=perf/cpl, v=leads*VALID, perfEnr=v*er, halo=perfEnr*haloR, enr=perfEnr+halo+affSales;
  const media=perf+aware;
- const feeRaw=com?Math.max(3500,.04*media):Math.max(5000,.05*media);
  const ytProdRaw=s.yt?1500:0;
  const assets=s.creative?Math.round(4*perf/5000):0, creativeRaw=assets*CRATE;
  const addons=[s.seo&&['SEO',3000],s.aio&&['AI search visibility',2500],s.acc&&['Landing pages with Accipiter',3500],s.aff&&['Affiliate and creators',2000],s.email&&['Email and retention',2000]].filter(Boolean);
  const addGross=addons.reduce((a,x)=>a+x[1],0);
- const d=com?.15:0, addD=com?.15:(addGross?.10:0);
+ const size=Math.max(5000,.05*media)+creativeRaw+ytProdRaw+addGross+(com?7500:0);
+ const band=size>=30000?3:size>=15000?2:1, next=band===1?15000-size:band===2?30000-size:0;
+ const feeRaw=band===3?Math.max(3500,.04*media):Math.max(5000,.05*media);
+ const d=band===3?.15:0, addD=band===3?.15:band===2?.10:0;
  const fee=feeRaw*(1-d), creative=creativeRaw*(1-d), ytProd=ytProdRaw*(1-d), addNet=addGross*(1-addD), comm=affSales*PRICE*.15;
- const setupList=SETUP[s.t||'a'], setup=setupList*(1-d), commercial=com?90000*(1-d):0, emailBuildRaw=s.email?5000:0, emailBuild=emailBuildRaw*(1-d);
+ const setupList=band===3?7500:band===2?8500:10000, setup=setupList, commercial=com?90000*(1-d):0, emailBuildRaw=s.email?5000:0, emailBuild=emailBuildRaw*(1-d);
  const monthly=media+fee+creative+ytProd+addNet+comm, oneTime=setup+commercial+emailBuild;
- const discMo=(feeRaw+creativeRaw+ytProdRaw)*d+addGross*addD, discOne=(setupList+(com?90000:0)+emailBuildRaw)*d;
- return {s,setupList,emailBuild,perf,yAmt,aware,media,feeRaw,fee,assets,creativeRaw,creative,ytProdRaw,ytProd,addons,addGross,addNet,comm,setup,commercial,monthly,oneTime,
+ const discMo=(feeRaw+creativeRaw+ytProdRaw)*d+addGross*addD, discOne=((com?90000:0)+emailBuildRaw)*d;
+ return {s,size,band,next,setupList,emailBuild,perf,yAmt,aware,media,feeRaw,fee,assets,creativeRaw,creative,ytProdRaw,ytProd,addons,addGross,addNet,comm,setup,commercial,monthly,oneTime,
   year:monthly*12+oneTime,discMo,discOne,d,addD,cpl,leads,v,perfEnr,halo,affSales,enr,er,
   mediaCPA:enr?media/enr:0,allCPA:enr?monthly/enr:0,rev:enr*PRICE};
 }
@@ -565,11 +568,11 @@ const PHASES=[
 
 const EL=[
  {g:'The foundation · in every tier',k:'setup',fixed:1,t:'Setup: wire every sale into Accipiter',
-  p:s=>{const L=SETUP[s.t||'a'];return L<10000?`${usd(L)} one-time · ${Math.round((1-L/10000)*100)}% off the $10,000 list price in ${META[s.t].name}`:'$10,000 one-time';},
+  p:s=>{const L=calc(s).setupList;return L<10000?`${usd(L)} one-time · ${Math.round((1-L/10000)*100)}% off the $10,000 list price, based on the size of the plan`:'$10,000 one-time';},
   d:()=>'The most valuable $10,000 in this proposal. We connect GA4, Google Tag Manager, HubSpot lead and purchase events, Meta CAPI and offline conversions, and pipe all of it into Accipiter. From day one, Accipiter sees every sale and the ad that made it, and starts moving budget toward what fills seats. Without this, every other line on this page is guessing.',
   ex:()=>`<figure><div class="stack"><div>skills.snhu.edu checkout<span>PURCHASE EVENT</span></div><div class="ar">↓</div><div>GA4 + Google Tag Manager<span>SOURCE OF TRUTH</span></div><div class="ar">↓</div><div>HubSpot lead + nurture<span>LEAD EVENT</span></div><div class="ar">↓</div><div>Google, Meta, LinkedIn<span>CONVERSIONS SENT BACK</span></div><div class="ar">↓</div><div class="acc-node">Accipiter<span>SEES EVERY SALE · STEERS THE BUDGET</span></div></div></figure>${NEED}`},
  {g:'The foundation · in every tier',k:'media',fixed:1,t:'Google Search, Meta and LinkedIn',
-  p:s=>`${usd(s.m-ytAmt(s.m))} a month of media + a media fee of ${s.com?'$3,500 or 4%':'$5,000 or 5%'} of spend, whichever is greater`,
+  p:s=>`${usd(s.m-ytAmt(s.m))} a month of media + a media fee of ${calc(s).band===3?'$3,500 or 4%':'$5,000 or 5%'} of spend, whichever is greater`,
   d:s=>`Search on course and skill terms (GenAI, data literacy, design thinking), plus Meta and LinkedIn prospecting to working professionals and retargeting of site visitors. We also turn on Google's AI Max, which puts your ads in Gemini and AI Mode answers, at no extra charge.<div class="medsel" role="group" aria-label="Monthly performance media">${[10000,20000].map(v=>`<button type="button" data-m="${v}" aria-pressed="${s.m===v}">${usd(v)} a month in total</button>`).join('')}</div>`,
   ex:()=>`<div class="ugcstat" style="margin-top:12px"><b>Up to ~⅔</b> lower cost per lead <span>from searches Google's AI Max found on its own, compared with the keywords we picked, in Mason-run graduate-school accounts</span></div>`,
   after:()=>`<figure class="medtab"><div class="scroll"><table><thead><tr><th>Mason higher-ed client pages</th><th class="n">Spend</th><th class="n">Leads</th><th class="n">Cost per lead</th></tr></thead><tbody>
@@ -623,7 +626,7 @@ const EL=[
 
  {g:'Build the name',k:'com',t:'A :30 and :15 commercial',
   p:()=>'$90,000 one-time',
-  d:()=>'Produced by Mason, start to finish, with social cutdowns. Includes launch support for new courses and the two-week modules starting in January. Buying it takes 15% off everything Mason charges.',
+  d:()=>'Produced by Mason, start to finish, with social cutdowns. Includes launch support for new courses and the two-week modules starting in January. Its cost counts toward your plan size, which unlocks 15% off everything Mason charges.',
   ex:()=>`<figure><video class="lewis" src="${LEWIS}" controls muted playsinline preload="metadata"></video><figcaption>Mason's commercial work for Lewis University. Yours would be made the same way:</figcaption></figure><ol class="phases">${PHASES.map(p=>`<li><b>${p[0]}</b>${p[1]}</li>`).join('')}</ol>`},
  {g:'Build the name',k:'aware',t:'Connected TV, YouTube in-stream and out-of-home',
   p:()=>'$15,000 a month of media',
@@ -677,7 +680,7 @@ function receipt(){
   ...(r.assets?[[`Creative (${r.assets} ads)`,r.creativeRaw]]:[]),
   ...(r.ytProdRaw?[['YouTube testimonial production',r.ytProdRaw]]:[]),
   ...r.addons,
-  ...(r.discMo?[[r.d?'15% off everything Mason charges':'10% bundle discount on add-ons',-r.discMo,'disc']]:[]),
+  ...(r.discMo?[[r.d?'15% off everything Mason charges':'10% off add-ons',-r.discMo,'disc']]:[]),
   ...(r.comm?[['Creator commissions, on sales only',r.comm]]:[])];
  $('#rcpt').innerHTML=`<div class="lb">${custom?'Your version, starting from '+META[t].name:META[t].name+' as proposed'}</div>
   <div class="mo">${usd(r.monthly)}<small> a month</small></div>
@@ -689,6 +692,7 @@ function receipt(){
    ${r.emailBuild?`<tr class="sub"><td>Email build, one-time</td><td class="n">${usd(r.emailBuild)}</td></tr>`:''}
    ${r.commercial?`<tr class="sub"><td>Commercial, one-time</td><td class="n">${usd(r.commercial)}</td></tr>`:''}
   </tbody></table>
+  <p class="band">${r.band===3?'Top discount level: setup $7,500 and 15% off everything Mason charges.':`Add ${usd(r.next)} a month in Mason fees to unlock ${r.band===1?'a $8,500 setup and 10% off add-ons':'a $7,500 setup and 15% off everything Mason charges'}.`}</p>
   <p class="hint">${num(r.leads)} leads, ${num(r.v)} valid, at a ${Math.round(r.er*100)}% enrollment rate. Targets, not guarantees.${r.halo?` Includes ${num(r.halo,1)} from the awareness lift.`:''}${r.affSales?` Includes ${r.affSales} creator sales.`:''}</p></div>
   ${custom?`<button type="button" class="rs" id="rs">Reset to ${META[t].name} as proposed</button>`:''}
   <div class="share"><a class="send" id="send" href="${mailHref(t)}">Send my version to Mason</a><button type="button" class="copy" id="copy">Copy a link to this version</button><p class="hint" id="copied" aria-live="polite">The link keeps every choice above, so anyone you send it to sees the same version.</p></div>`;
