@@ -288,6 +288,13 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 .phone{color:#f0ebe0}.phone .cp{color:#d8d3c8}.phone .pp{background:#f0ebe0;color:#111}
 .cmp>div,.serp,.cpage{border:1px solid #d3cdc2}
 .ugc video,.short{border-color:#c9c3b7}
+.crv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start}
+.v45{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#000;display:block}
+.rep{width:100%;display:block;border-radius:8px}
+.ban{width:100%;border-radius:6px;display:block}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ba div{position:relative}.ba img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+.ba span{position:absolute;left:8px;top:8px;font:500 11px "DM Mono",monospace;background:var(--ink);color:var(--bg);border-radius:4px;padding:2px 6px}
+@media(max-width:600px){.crv,.ba{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -471,6 +478,7 @@ const CREATORS=[
  ['TH','Tina Huang','@TinaHuang1','YouTube','~1.3M subscribers','Generative AI, Data Literacy','Ex-Meta data scientist. Already promotes 365 Data Science courses with affiliate links. Not in Denzel\'s list; added to cover AI.'],
  ['AF','Alex Freberg','@AlexTheAnalyst','YouTube','~1.45M subscribers','Data Literacy','Teaches people to become data analysts and recommends the Google Data Analyst certificate. Not in Denzel\'s list; added to cover data.']];
 /* ---------- examples ---------- */
+const D='f116d58c4b1a394cb2efa98c';
 const NEED='<span class="need">Real example needed</span>';
 const LEWIS='lewisuniversity.mp4';
 const PHASES=[
@@ -490,15 +498,20 @@ const EL=[
  {g:'The foundation · in every tier',k:'media',fixed:1,t:'Google Search, Meta and LinkedIn',
   p:s=>`${usd(s.m-ytAmt(s.m))} a month of media`,
   d:s=>`Search on course and skill terms (GenAI, data literacy, design thinking), plus Meta and LinkedIn prospecting to working professionals and retargeting of site visitors.<div class="medsel" role="group" aria-label="Monthly performance media">${[10000,20000].map(v=>`<button type="button" data-m="${v}" aria-pressed="${s.m===v}">${usd(v)} a month in total</button>`).join('')}</div>`,
-  ex:()=>`<figure><div class="serp"><div class="q">data literacy certificate online</div><div class="sp">Sponsored · skills.snhu.edu</div><div class="t">Data Literacy in 6 Weeks | SNHU</div><div class="d">Online, built for working adults. Up to 9 credits toward a degree.</div><div class="o"><div></div><div style="width:65%"></div></div></div></figure>${NEED}`},
+  ex:()=>`<figure><div class="scroll"><table><thead><tr><th>Mason higher-ed client pages</th><th class="n">Spend</th><th class="n">Leads</th><th class="n">Cost per lead</th></tr></thead><tbody>
+   <tr><td>Adult non-credit classes, the closest match to yours</td><td class="n">$35,906</td><td class="n">2,254</td><td class="n">$16</td></tr>
+   <tr><td>A nutrition degree and certificate</td><td class="n">$38,675</td><td class="n">731</td><td class="n">$53</td></tr>
+   <tr><td>A sport psychology degree and certificate</td><td class="n">$69,781</td><td class="n">739</td><td class="n">$94</td></tr>
+   <tr class="tot"><td>All 21 certificate and credential pages</td><td class="n">$539,355</td><td class="n">6,120</td><td class="n">$88</td></tr>
+  </tbody></table></div><figcaption>Google Ads run by Mason, Nov 2025 to Oct 2026. The $88 average is the cost per lead every tier on this page starts from.</figcaption></figure>`},
  {g:'The foundation · in every tier',k:'creative',fixed:1,t:'Performance creative',
   p:s=>`${calc(s).assets} new ads a month at $500 each`,
   d:()=>'Statics, carousels and short video, cut from SNHU\'s existing assets and learner stories. Four new ads for every $5,000 of media keeps the ads from going stale.',
-  ex:()=>`<figure><div class="prow">${phone('','Your next raise is a skill','SNHU Professional Skills','Emotional Intelligence, 6 weeks online')}${phone('o3','6 weeks. 100% online.','SNHU Professional Skills','Generative AI: Concept to Innovation')}</div></figure>${NEED}`},
+  ex:()=>`<div class="crv"><figure><video class="v45" src="${D}/ecsu-apply.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>A :15 student video ad Mason made for Eastern Connecticut State. Ads like this run at roughly 6 to 7% click-through, about three times the school's other Meta ads.</figcaption></figure><figure><img class="ban" src="${D}/tcs-banner.jpg" alt="Display banner for The Chicago School: Invest in your future and work to make a positive impact. Learn more." loading="lazy"><figcaption>A display banner Mason made for The Chicago School.</figcaption></figure></div>`},
  {g:'The foundation · in every tier',k:'mgmt',fixed:1,t:'Weekly optimization and monthly reporting',
   p:s=>s.com?'$3,500 or 4% of media, whichever is greater':'$5,000 or 5% of media, whichever is greater',
   d:()=>'A Mason team on the account every week, and a monthly report against the goal: more than 10 paid enrollments at a cost below the $2,999 price.',
-  ex:()=>NEED},
+  ex:()=>`<figure><img class="rep" src="${D}/report-forecast.jpg" alt="Accipiter end-of-month forecast: a written summary, spend and lead pacing bars by campaign type, and a forecast table" loading="lazy"><figcaption>The end-of-month forecast in Accipiter, Mason's own software: where spend and leads will land, in plain English. Client numbers blurred.</figcaption></figure><figure style="margin-top:12px"><img class="rep" src="${D}/report-fatigue.jpg" alt="Accipiter creative fatigue chart: click-through rate by ad over 120 days, with lists of winners, fatigued ads and replacement candidates" loading="lazy"><figcaption>The creative fatigue review: which ads to keep, which to rotate out and which to scale up.</figcaption></figure>`},
 
  {g:'Video',k:'yt',t:'YouTube testimonial videos',
   p:s=>`${usd(ytAmt(s.m))} a month of the media`,
@@ -508,7 +521,7 @@ const EL=[
  {g:'Lower the cost per enrollment',k:'acc',t:'Landing pages tested with Accipiter',
   p:()=>'$3,500 a month',
   d:()=>'Mason\'s own software compares your course pages with other schools\' pages, without sharing anyone\'s data, then we test and rewrite them. Modeled as a 15% lower cost per lead.',
-  ex:()=>`<figure><div class="cmp"><div class="bad"><div class="hl"></div><div class="l"></div><div class="l" style="width:80%"></div><div class="l"></div><div class="l" style="width:60%"></div><div class="qs">Before · generic page</div></div><div class="good"><div class="hl"></div><div class="l" style="width:70%"></div><div class="cta"></div><div class="l"></div><div class="l" style="width:50%"></div><div class="qs">After · tested</div></div></div></figure>${NEED}`},
+  ex:()=>`<figure><div class="ba"><div><img src="${D}/cia-before.jpg" alt="Landing page before: a long block of copy above a wide form" loading="lazy"><span>Before</span></div><div><img src="${D}/cia-after.jpg" alt="Landing page after: a short form beside the headline and students' faces" loading="lazy"><span>After</span></div></div><figcaption>A landing page Mason rebuilt and tested for the Culinary Institute of America. The form moved up beside the headline and the copy got shorter. Accipiter now does the comparison work behind changes like this.</figcaption></figure>`},
  {g:'Lower the cost per enrollment',k:'aio',t:'AI search visibility',
   p:()=>'$2,500 a month',
   d:()=>'Get Professional Skills named in ChatGPT, Gemini and Google AI Overviews answers to course and skill questions. That\'s how you found Mason.',
