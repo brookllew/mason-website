@@ -92,6 +92,9 @@ a{color:var(--lime)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .bar0{padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 .bar0 .top{margin:0;align-items:center}
+.tgt{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--lime);background:var(--bg2);border-radius:0 8px 8px 0;font-size:14px;color:var(--ink);max-width:760px}
+.cob{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0}.cob .x{font-size:20px;color:var(--mute)}.cob img{height:30px;width:auto;display:block}
+@media(max-width:600px){.cob{gap:8px}.cob .logo{font-size:21px}.cob .x{font-size:16px}.cob img{height:20px}}
 .steps0{display:flex;gap:6px;flex-wrap:wrap}
 .steps0 a{color:var(--mute);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center;gap:8px}
 .steps0 a span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font:500 12px "DM Mono",monospace}
@@ -299,7 +302,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 </head>
 <body>
 <div class="bar0 band"><div class="wrap top">
-  <div class="logo">MASON<i aria-hidden="true"></i></div>
+  <div class="cob"><div class="logo">MASON<i aria-hidden="true"></i></div><span class="x" aria-hidden="true">×</span><img src="f116d58c4b1a394cb2efa98c/snhu-logo.svg" alt="SNHU Professional Skills" width="240" height="35"></div>
   <nav class="steps0" aria-label="Sections">
     <a href="#problem" data-step="1"><span>1</span> Your problem</a>
     <a href="#pillars" data-step="2"><span>2</span> Three pillars</a>
@@ -378,11 +381,12 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 <main class="band"><div class="wrap">
   <p class="mono">Three ways to start · open any one to see everything in it</p>
   <h1 class="huge" id="h3a">Three ways to sell <em>$2,999 courses</em> direct to learners</h1>
-  <p class="lede">Each one builds on the one before. Open a tier to see every piece, with real Mason work for each. Uncheck what you don't want, add what you do, and the price and enrollments update as you go.</p>
+  <p class="lede">Each one builds on the one before. Open a tier to see every piece, with real Mason work for each. Uncheck what you don't want, add what you do, and the price and enrollment targets update as you go.</p>
+  <p class="tgt">Every enrollment number on this page is a target built from Mason's own campaign data, not a guarantee. Results depend on the course pages, checkout and offers, and we'll report against these targets every month.</p>
   <div class="cards" id="cards"></div>
 
   <details class="how card">
-    <summary>How we got these numbers</summary>
+    <summary>How we set these targets</summary>
     <div class="xgrid">
       <div>
         <h3>The chain, one month at a time</h3>
@@ -433,14 +437,14 @@ const CPL0=88,VALID=.73,PRICE=2999,CRATE=500;
 
 /* Tier presets. m = performance media a month (search, social and YouTube). */
 const PRESET={
- a:{m:10000,yt:1,acc:0,aio:0,aff:0,com:0,aware:0},
- b:{m:20000,yt:1,acc:1,aio:1,aff:1,com:0,aware:0},
- c:{m:20000,yt:1,acc:1,aio:1,aff:1,com:1,aware:1}};
+ a:{m:10000,creative:1,yt:1,acc:0,aio:0,aff:0,com:0,aware:0},
+ b:{m:20000,creative:1,yt:1,acc:1,aio:1,aff:1,com:0,aware:0},
+ c:{m:20000,creative:1,yt:1,acc:1,aio:1,aff:1,com:1,aware:1}};
 const META={
  a:{name:'Tier A',sub:'Lowest effective dose'},
  b:{name:'Tier B',sub:'The recommendation'},
  c:{name:'Tier C',sub:'Shoot for the moon'}};
-const KEYS=['yt','acc','aio','aff','com','aware'];
+const KEYS=['creative','yt','acc','aio','aff','com','aware'];
 const ytAmt=m=>m===10000?1500:3000;
 
 function calc(s){
@@ -451,7 +455,7 @@ function calc(s){
  const leads=perf/cpl, v=leads*VALID, perfEnr=v*er, halo=perfEnr*haloR, enr=perfEnr+halo+affSales;
  const media=perf+aware;
  const feeRaw=com?Math.max(3500,.04*media):Math.max(5000,.05*media);
- const assets=Math.round(4*perf/5000), creativeRaw=assets*CRATE;
+ const assets=s.creative?Math.round(4*perf/5000):0, creativeRaw=assets*CRATE;
  const addons=[s.acc&&['Landing pages with Accipiter',3500],s.aio&&['AI search visibility',2500],s.aff&&['Affiliate and creators',2000]].filter(Boolean);
  const addGross=addons.reduce((a,x)=>a+x[1],0);
  const d=com?.15:0, addD=com?.15:(addGross?.10:0);
@@ -504,9 +508,9 @@ const EL=[
    <tr><td>A sport psychology degree and certificate</td><td class="n">$69,781</td><td class="n">739</td><td class="n">$94</td></tr>
    <tr class="tot"><td>All 21 certificate and credential pages</td><td class="n">$539,355</td><td class="n">6,120</td><td class="n">$88</td></tr>
   </tbody></table></div><figcaption>Google Ads run by Mason, Nov 2025 to Oct 2026. The $88 average is the cost per lead every tier on this page starts from.</figcaption></figure><div class="ugcstat" style="margin-top:12px"><b>Up to ~⅔</b> lower cost per lead <span>on searches matched by Google's AI Max vs. our keyword lists, in Mason-run graduate-school accounts</span></div>`},
- {g:'The foundation · in every tier',k:'creative',fixed:1,t:'Performance creative',
-  p:s=>`${calc(s).assets} new ads a month at $500 each`,
-  d:()=>'Statics, carousels and short video, cut from SNHU\'s existing assets and learner stories. Four new ads for every $5,000 of media keeps the ads from going stale.',
+ {g:'The foundation · in every tier',k:'creative',t:'Performance creative',
+  p:s=>`${Math.round(4*(s.yt?s.m:s.m-ytAmt(s.m))/5000)} new ads a month at $500 each`,
+  d:()=>'Statics, carousels and short video, cut from SNHU\'s existing assets and learner stories. Four new ads for every $5,000 of media keeps the ads from going stale. If your team would rather make the ads, uncheck this.',
   ex:()=>`<div class="crv"><figure><video class="v45" src="${D}/ecsu-apply.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>A :15 student video ad Mason made for Eastern Connecticut State. Ads like this run at roughly 6 to 7% click-through, about three times the school's other Meta ads.</figcaption></figure><figure><img class="ban" src="${D}/tcs-banner.jpg" alt="Display banner for The Chicago School: Invest in your future and work to make a positive impact. Learn more." loading="lazy"><figcaption>A display banner Mason made for The Chicago School.</figcaption></figure></div>`},
  {g:'The foundation · in every tier',k:'mgmt',fixed:1,t:'Weekly optimization and monthly reporting',
   p:s=>s.com?'$3,500 or 4% of media, whichever is greater':'$5,000 or 5% of media, whichever is greater',
@@ -545,7 +549,7 @@ const TITLE=Object.fromEntries(EL.map(e=>[e.k,e.t]));
 
 /* ---------- state ---------- */
 let SEL={a:{...PRESET.a},b:{...PRESET.b},c:{...PRESET.c}};
-try{const v=JSON.parse(localStorage.getItem('snhu-sel')||'null');if(v&&v.a&&v.b&&v.c)SEL=v;}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('snhu-sel')||'null');if(v&&v.a&&v.b&&v.c){['a','b','c'].forEach(t=>{if(v[t].creative===undefined)v[t].creative=1;});SEL=v;}}catch(e){}
 const save=()=>{try{localStorage.setItem('snhu-sel',JSON.stringify(SEL));}catch(e){}};
 let cur=null;
 const same=(x,y)=>x.m===y.m&&KEYS.every(k=>!!x[k]===!!y[k]);
@@ -554,11 +558,11 @@ const same=(x,y)=>x.m===y.m&&KEYS.every(k=>!!x[k]===!!y[k]);
 function cards(){
  $('#cards').innerHTML=['a','b','c'].map(t=>{
   const r=calc(PRESET[t]),P=PRESET[t];
-  const inc=[['setup',1],['media',1],['creative',1],['yt',P.yt],['acc',P.acc],['aio',P.aio],['aff',P.aff],['com',P.com],['aware',P.aware]];
+  const inc=[['setup',1],['media',1],['creative',P.creative],['yt',P.yt],['acc',P.acc],['aio',P.aio],['aff',P.aff],['com',P.com],['aware',P.aware]];
   return `<div class="tcw${t==='b'?' reco':''}"><button type="button" class="tc" data-t="${t}" aria-haspopup="dialog">
    <div><div class="nm">${META[t].name}${t==='b'?' <i class="rec">Recommended</i>':''}</div><div class="sb">${META[t].sub}</div></div>
    <div><div class="pr">${usd(r.monthly)}<small> a month</small></div><div class="ot">+ <b>${usd(r.oneTime)}</b> one-time · <b>${usd(r.year)}</b> in year one</div></div>
-   <div class="ks"><div><b style="color:var(--lime)">${num(r.enr,1)}</b><span>enrollments a month</span></div><div><b style="color:${r.mediaCPA<PRICE?'var(--lime)':'var(--org)'}">${usd(r.mediaCPA)}</b><span>media cost per enrollment</span></div></div>
+   <div class="ks"><div><b style="color:var(--lime)">${num(r.enr,1)}</b><span>target enrollments a month</span></div><div><b style="color:${r.mediaCPA<PRICE?'var(--lime)':'var(--org)'}">${usd(r.mediaCPA)}</b><span>target media cost per enrollment</span></div></div>
    <span class="go">See everything in ${META[t].name} →</span>
   </button><div class="peek" aria-hidden="true"><ul>${inc.map(([k,on])=>`<li class="${on?'':'no'}"><i>${on?'✓':'–'}</i>${TITLE[k]}</li>`).join('')}</ul><p>Click to open, change and price it.</p></div></div>`;}).join('');
 }
@@ -583,20 +587,20 @@ function receipt(){
   ['Performance media',r.perf],
   ...(r.aware?[['Awareness media',r.aware]]:[]),
   ['Management fee',r.feeRaw],
-  [`Creative (${r.assets} ads)`,r.creativeRaw],
+  ...(r.assets?[[`Creative (${r.assets} ads)`,r.creativeRaw]]:[]),
   ...r.addons,
   ...(r.discMo?[[r.d?'15% off everything Mason charges':'10% bundle discount on add-ons',-r.discMo,'disc']]:[]),
   ...(r.comm?[['Creator commissions, on sales only',r.comm]]:[])];
  $('#rcpt').innerHTML=`<div class="lb">${custom?'Your version, starting from '+META[t].name:META[t].name+' as proposed'}</div>
   <div class="mo">${usd(r.monthly)}<small> a month</small></div>
   <div class="ot">+ <b>${usd(r.oneTime)}</b> one-time · <b>${usd(r.year)}</b> in year one</div>
-  <div class="ks"><div><b style="color:var(--lime)">${num(r.enr,1)}</b><span>enrollments a month</span></div><div><b style="color:${r.mediaCPA<PRICE?'var(--lime)':'var(--org)'}">${usd(r.mediaCPA)}</b><span>media cost per enrollment</span></div></div>
+  <div class="ks"><div><b style="color:var(--lime)">${num(r.enr,1)}</b><span>target enrollments a month</span></div><div><b style="color:${r.mediaCPA<PRICE?'var(--lime)':'var(--org)'}">${usd(r.mediaCPA)}</b><span>target media cost per enrollment</span></div></div>
   <div class="det"><table><tbody>${rows.map(x=>`<tr class="${x[2]||''}"><td>${x[0]}</td><td class="n">${x[1]<0?'−'+usd(-x[1]):usd(x[1])}</td></tr>`).join('')}
    <tr class="tot"><td>A month</td><td class="n">${usd(r.monthly)}</td></tr>
    <tr class="sub"><td>Setup, one-time</td><td class="n">${usd(r.setup)}</td></tr>
    ${r.commercial?`<tr class="sub"><td>Commercial, one-time</td><td class="n">${usd(r.commercial)}</td></tr>`:''}
   </tbody></table>
-  <p class="hint">${num(r.leads)} leads, ${num(r.v)} valid, at a ${Math.round(r.er*100)}% enrollment rate.${r.halo?` Includes ${num(r.halo,1)} from the awareness lift.`:''}${r.affSales?` Includes ${r.affSales} creator sales.`:''}</p></div>
+  <p class="hint">${num(r.leads)} leads, ${num(r.v)} valid, at a ${Math.round(r.er*100)}% enrollment rate. Targets, not guarantees.${r.halo?` Includes ${num(r.halo,1)} from the awareness lift.`:''}${r.affSales?` Includes ${r.affSales} creator sales.`:''}</p></div>
   ${custom?`<button type="button" class="rs" id="rs">Reset to ${META[t].name} as proposed</button>`:''}`;
 }
 function openTier(t,push=true){
@@ -635,8 +639,8 @@ function pillars(){
    `<p>Show up when working adults search for things like “generative AI course,” “data literacy certificate” or “online professional development,” and in the feeds of people who look like your current learners.</p><ul><li>Google Search on course and skill terms</li><li>Meta and LinkedIn prospecting, plus retargeting</li><li>AI search visibility, so ChatGPT and Google's AI answers name SNHU</li><li>Creators who already teach these skills, paid per sale</li></ul>`],
   ['Pillar 2','Turn that visibility into learners who raise their hand',`${num(Math.floor(r.v/5)*5)}+`,'valid leads a month, from about '+num(Math.round(r.leads/5)*5)+' total',
    `<p>Give a working adult a reason to act now: what they'll be able to do in six weeks, proof from people like them, and the credits it can earn toward a degree. Capture them even when they aren't ready to buy today.</p><ul><li>Course pages rebuilt and tested with Accipiter, against other schools' pages</li><li>Lead capture and HubSpot nurture as they come online</li><li>Learner stories, cohort results and LinkedIn badges as ad creative</li></ul>`],
-  ['Pillar 3','Turn those leads into paid enrollments, below the sticker price',`${num(r.enr,0)}`,`enrollments a month at about ${usd(r.mediaCPA)} in media per enrollment, ${usd(r.rev)} in course revenue`,
-   `<p>Track every enrollment back to the search, ad or creator that produced it, and move budget to what fills seats. At a ${Math.round(r.er*100)}% enrollment rate from valid leads, that's more than 10 a month, so a single start can clear the goal.</p><ul><li>Purchase and lead events tied to source</li><li>Bundles, referral and friends-and-family offers when the site supports them</li><li>Second-course offers by email to every finisher</li></ul>`]
+  ['Pillar 3','Turn those leads into paid enrollments, below the sticker price',`${num(r.enr,0)}`,`target enrollments a month, at about ${usd(r.mediaCPA)} in media per enrollment and ${usd(r.rev)} in course revenue`,
+   `<p>Track every enrollment back to the search, ad or creator that produced it, and move budget to what fills seats. At a ${Math.round(r.er*100)}% enrollment rate from valid leads, the target is more than 10 a month, so a single start could clear the goal.</p><ul><li>Purchase and lead events tied to source</li><li>Bundles, referral and friends-and-family offers when the site supports them</li><li>Second-course offers by email to every finisher</li></ul>`]
  ];
  const seats=n=>Array.from({length:16},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('');
  const per=Math.round(r.enr);
@@ -644,7 +648,7 @@ function pillars(){
   `<div class="illo"><div class="serp"><div class="q">generative ai course for professionals</div><div class="sp">Sponsored · skills.snhu.edu</div><div class="t">Generative AI in 6 Weeks | SNHU Professional Skills</div><div class="d">100% online, built for working adults. Earn a digital badge and up to 9 college credits.</div><div class="o"><div></div><div style="width:70%"></div></div></div>
    <div class="prow">${phone('','The one skill remote jobs keep asking for','@career.creator','How I picked it up in two weeks')}${phone('o2','Day 1 of 14','@learnwith.me','Following a real SNHU course')}</div></div>`,
   `<div class="illo"><div class="cpage"><div class="hd"><small>SNHU Professional Skills</small><h4>Data Literacy: Exploration to Storytelling</h4><small>6 weeks · 100% online · skills coach feedback</small></div><div class="bd"><div><div><b>$2,999</b> · up to 9 credits toward a degree</div><span class="btn">Enroll now</span><span class="btn ol">Get the syllabus</span><div class="quote">Learner stories and cohort results go here</div></div><div class="badge">DIGITAL<br>BADGE</div></div></div><p class="hint" style="margin:0">Two doors on every page: buy now, or leave an email and get nurtured.</p></div>`,
-  `<div class="illo"><div class="starts">${['March','May','June'].map(m=>`<div><b>${m}</b><div class="seats">${seats(Math.min(16,m==='March'?Math.round(per*.7):per))}</div><div class="goal">start</div></div>`).join('')}</div><p class="hint" style="margin:0">Each square is one enrollment at the Tier B base case, with March lower while campaigns ramp. Marcy's goal of 10+ is in reach with the first start.</p></div>`
+  `<div class="illo"><div class="starts">${['March','May','June'].map(m=>`<div><b>${m}</b><div class="seats">${seats(Math.min(16,m==='March'?Math.round(per*.7):per))}</div><div class="goal">start</div></div>`).join('')}</div><p class="hint" style="margin:0">Each square is one target enrollment at the Tier B base case, with March lower while campaigns ramp. The target puts Marcy's goal of 10+ in reach with the first start.</p></div>`
  ];
  $('#pillars-list').innerHTML=P.map((p,i)=>`<article class="pillar"><div><p class="pn">${p[0]}</p><h2>${p[1]}</h2><div class="fig0">${p[2]}<small>${p[3]}</small></div><div style="margin-top:18px">${p[4]}</div></div>${IL[i]}</article>`).join('');
 }
