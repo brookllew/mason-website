@@ -114,6 +114,8 @@ details.sub.off .t,details.sub.off .d{color:var(--mute)}details.sub.off .ni{disp
 .medtab table{font-size:15px}.medtab .n{text-align:right;white-space:nowrap}
 .emails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.emails img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);box-shadow:0 6px 18px #0001}
 @media(max-width:600px){.emails{grid-template-columns:1fr 1fr}.emails img:nth-child(3){display:none}}
+.jst{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.psub{font-family:"DM Sans",sans-serif;font-weight:600;font-size:clamp(18px,2vw,24px);line-height:1.3;margin:-8px 0 22px;max-width:900px;color:var(--ink)}
 .tgt{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--lime);background:var(--bg2);border-radius:0 8px 8px 0;font-size:14px;color:var(--ink);max-width:760px}
 .cob{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0}.cob .x{font-size:20px;color:var(--mute)}.cob img{height:30px;width:auto;display:block}
 @media(max-width:600px){.cob{gap:8px}.cob .logo{font-size:21px}.cob .x{font-size:16px}.cob img{height:20px}}
@@ -298,6 +300,12 @@ body:has(dialog[open]){overflow:hidden}
 .rcpt table{font-size:13px}.rcpt td{padding:6px 4px}
 .rcpt .rs{all:unset;cursor:pointer;color:var(--mute);font-size:14px;text-decoration:underline;margin-top:12px;display:inline-block;min-height:24px}
 .rcpt .rs:focus-visible{outline:2px solid var(--lime)}
+.share{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.share .send{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;background:var(--lime);color:#fff;font-weight:600;text-decoration:none;text-align:center;padding:0 14px}
+.share .send:hover{filter:brightness(.95)}.share .send:focus-visible,.share .copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.share .copy{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink);text-align:center}
+.share .copy:hover{background:var(--bg3,#e4dfd6)}.share .hint{margin:0;font-size:12px}
+@media(max-width:960px){.share{grid-template-columns:1fr 1fr}.share .hint{display:none}.share .send,.share .copy{min-height:44px;font-size:13px}}
 details.how{margin-top:32px}
 details.how summary{cursor:pointer;font-family:"Playfair Display",serif;font-size:24px;min-height:44px;display:flex;align-items:center}
 details.how summary:focus-visible{outline:2px solid var(--lime)}
@@ -397,21 +405,22 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
   <div class="proof" aria-labelledby="hproof">
    <p class="mono">Mason in higher ed · Google Ads we ran, Nov 2025 to Oct 2026 · schools not named</p>
    <h1 id="hproof" class="ph">We do higher ed. <em>Here's the proof.</em></h1>
+   <h2 class="psub">$539,355 in Google Ads on 21 certificate and credential program pages, November 2025 through October 2026.</h2>
    <div class="pstats">
-    <div><b>$539K</b><span>spent on 21 certificate and credential program pages</span></div>
+    <div><b>$539K</b><span>spent, Nov 2025 to Oct 2026</span></div>
     <div><b>6,120</b><span>leads from those pages</span></div>
     <div><b>$88</b><span>average cost per lead, the number every tier starts from</span></div>
     <div><b>$16</b><span>cost per lead for adult non-credit classes, the closest match to yours</span></div>
    </div>
    <div class="scroll"><table class="ptab"><thead><tr><th>Mason higher-ed client program pages</th><th class="n">Spend</th><th class="n">Leads</th><th class="n">Cost per lead</th></tr></thead><tbody>
     <tr><td>Adult non-credit classes, the closest match to yours</td><td class="n">$35,906</td><td class="n">2,254</td><td class="n">$16</td></tr>
-    <tr><td>A nutrition degree and certificate</td><td class="n">$38,675</td><td class="n">731</td><td class="n">$53</td></tr>
-    <tr><td>A sport psychology degree and certificate</td><td class="n">$69,781</td><td class="n">739</td><td class="n">$94</td></tr>
+    <tr><td>A graduate health-sciences program</td><td class="n">$38,675</td><td class="n">731</td><td class="n">$53</td></tr>
+    <tr><td>A graduate behavioral-sciences program</td><td class="n">$69,781</td><td class="n">739</td><td class="n">$94</td></tr>
     <tr class="tot"><td>All 21 certificate and credential pages</td><td class="n">$539,355</td><td class="n">6,120</td><td class="n">$88</td></tr>
    </tbody></table></div>
    <div class="pmore">
     <div><b>~3×</b><span>the click-through rate on student-made video ads vs. a school's other Meta ads</span></div>
-    <div><b>up to ~⅔</b><span>lower cost per lead on searches matched by Google's AI Max vs. our keyword lists</span></div>
+    <div><b>up to ~⅔</b><span>lower cost per lead from searches Google's AI Max found on its own, compared with the keywords we picked</span></div>
    </div>
   </div>
  </div></div>
@@ -439,8 +448,8 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 <main class="band"><div class="wrap">
   <p class="mono">Three ways to start · open any one to see everything in it</p>
   <h1 class="huge" id="h3a">Three ways to sell <em>$2,999 courses</em> direct to learners</h1>
-  <p class="lede">Each one builds on the one before. Open a tier to see every piece, with real Mason work for each. Uncheck what you don't want, add what you do, and the price and enrollment targets update as you go.</p>
-  <p class="tgt">Every enrollment number on this page is a target built from Mason's own campaign data, not a guarantee. Results depend on the course pages, checkout and offers, and we'll report against these targets every month.</p>
+  <p class="lede jst">Each one builds on the one before. Open a tier to see every piece, with real Mason work for each. Uncheck what you don't want, add what you do, and the price and enrollment targets update as you go.</p>
+  <p class="tgt jst">Every enrollment number on this page is a target built from Mason's own campaign data, not a guarantee. Results depend on the course pages, checkout and offers, and we'll report against these targets every month.</p>
   <div class="cards" id="cards"></div>
 
   <details class="how card">
@@ -450,7 +459,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
         <h3>The chain, one month at a time</h3>
         <ol class="steps">
           <li><b>Media buys leads.</b> We start at $88 per lead, the average across 21 certificate and credential landing pages in Mason's own Google Ads accounts over the last 12 months.</li>
-          <li><b>Some leads are junk.</b> At a comparable Mason client, 73% of leads reach the CRM; the rest are duplicates or junk.</li>
+          <li><b>Some leads are junk.</b> Across our portfolio, 73% of leads reach a CRM after scrubbing. Individual schools, and your numbers, may vary.</li>
           <li><b>Some valid leads buy.</b> Your course is short, $2,999 and sold with a buy-now checkout, so the base case is 6% of valid leads, with 4% and 10% as the low and high cases.</li>
           <li><b>Setup and the commercial are one-time</b> and sit outside the monthly math.</li>
         </ol>
@@ -562,11 +571,11 @@ const EL=[
  {g:'The foundation · in every tier',k:'media',fixed:1,t:'Google Search, Meta and LinkedIn',
   p:s=>`${usd(s.m-ytAmt(s.m))} a month of media + a media fee of ${s.com?'$3,500 or 4%':'$5,000 or 5%'} of spend, whichever is greater`,
   d:s=>`Search on course and skill terms (GenAI, data literacy, design thinking), plus Meta and LinkedIn prospecting to working professionals and retargeting of site visitors. We also turn on Google's AI Max, which puts your ads in Gemini and AI Mode answers, at no extra charge.<div class="medsel" role="group" aria-label="Monthly performance media">${[10000,20000].map(v=>`<button type="button" data-m="${v}" aria-pressed="${s.m===v}">${usd(v)} a month in total</button>`).join('')}</div>`,
-  ex:()=>`<div class="ugcstat" style="margin-top:12px"><b>Up to ~⅔</b> lower cost per lead <span>on searches matched by Google's AI Max vs. our keyword lists, in Mason-run graduate-school accounts</span></div>`,
+  ex:()=>`<div class="ugcstat" style="margin-top:12px"><b>Up to ~⅔</b> lower cost per lead <span>from searches Google's AI Max found on its own, compared with the keywords we picked, in Mason-run graduate-school accounts</span></div>`,
   after:()=>`<figure class="medtab"><div class="scroll"><table><thead><tr><th>Mason higher-ed client pages</th><th class="n">Spend</th><th class="n">Leads</th><th class="n">Cost per lead</th></tr></thead><tbody>
    <tr><td>Adult non-credit classes, the closest match to yours</td><td class="n">$35,906</td><td class="n">2,254</td><td class="n">$16</td></tr>
-   <tr><td>A nutrition degree and certificate</td><td class="n">$38,675</td><td class="n">731</td><td class="n">$53</td></tr>
-   <tr><td>A sport psychology degree and certificate</td><td class="n">$69,781</td><td class="n">739</td><td class="n">$94</td></tr>
+   <tr><td>A graduate health-sciences program</td><td class="n">$38,675</td><td class="n">731</td><td class="n">$53</td></tr>
+   <tr><td>A graduate behavioral-sciences program</td><td class="n">$69,781</td><td class="n">739</td><td class="n">$94</td></tr>
    <tr class="tot"><td>All 21 certificate and credential pages</td><td class="n">$539,355</td><td class="n">6,120</td><td class="n">$88</td></tr>
   </tbody></table></div><figcaption>Google Ads run by Mason, Nov 2025 to Oct 2026. The $88 average is the cost per lead every tier on this page starts from.</figcaption></figure>`},
  {g:'The foundation · in every tier',k:'creative',sub:1,t:'Performance creative',
@@ -681,7 +690,39 @@ function receipt(){
    ${r.commercial?`<tr class="sub"><td>Commercial, one-time</td><td class="n">${usd(r.commercial)}</td></tr>`:''}
   </tbody></table>
   <p class="hint">${num(r.leads)} leads, ${num(r.v)} valid, at a ${Math.round(r.er*100)}% enrollment rate. Targets, not guarantees.${r.halo?` Includes ${num(r.halo,1)} from the awareness lift.`:''}${r.affSales?` Includes ${r.affSales} creator sales.`:''}</p></div>
-  ${custom?`<button type="button" class="rs" id="rs">Reset to ${META[t].name} as proposed</button>`:''}`;
+  ${custom?`<button type="button" class="rs" id="rs">Reset to ${META[t].name} as proposed</button>`:''}
+  <div class="share"><a class="send" id="send" href="${mailHref(t)}">Send my version to Mason</a><button type="button" class="copy" id="copy">Copy a link to this version</button><p class="hint" id="copied" aria-live="polite">The link keeps every choice above, so anyone you send it to sees the same version.</p></div>`;
+}
+const MAILTO='';/* set the To address here */
+const pickStr=s=>[s.t,s.m,KEYS.filter(k=>s[k]).join('.')||'none',scen].join('-');
+function parsePick(v){
+ const [t,m,ks,sc]=(v||'').split('-');
+ if(!['a','b','c'].includes(t))return null;
+ const o={t,m:+m===10000?10000:20000};
+ KEYS.forEach(k=>o[k]=0);
+ (ks||'').split('.').forEach(k=>{if(KEYS.includes(k))o[k]=1;});
+ if(!o.com)o.aware=0;
+ return {o,sc:SCEN[sc]!==undefined?sc:null};
+}
+const linkFor=t=>location.origin+location.pathname+'?pick='+pickStr(SEL[t])+'#tier-'+t;
+function mailHref(t){
+ const s=SEL[t],r=calc(s),custom=!same(s,PRESET[t]);
+ const inc=[],out=[];
+ EL.forEach(e=>{if(e.fixed||(s[e.k]&&!(e.k==='aware'&&!s.com)))inc.push(e.t);else out.push(e.t);});
+ const L=['Hi Mason team,','',`Here's the version of the SNHU Professional Skills plan I'd like to talk about.`,'',
+  `Starting from: ${META[t].name}${custom?' (my version)':' as proposed'}`,
+  `Monthly: ${usd(r.monthly)}`,`One-time: ${usd(r.oneTime)}`,`Year one: ${usd(r.year)}`,
+  `Target enrollments a month: ${num(r.enr,1)} (at a ${Math.round(r.er*100)}% enrollment rate)`,'',
+  'Included:',...inc.map(x=>'- '+x),'',...(out.length?['Not included:',...out.map(x=>'- '+x),'']:[]),
+  'See it: '+linkFor(t),'',''];
+ return 'mailto:'+MAILTO+'?subject='+encodeURIComponent(`SNHU Professional Skills: my version of ${META[t].name}`)+'&body='+encodeURIComponent(L.join('\n'));
+}
+function applyPick(){
+ let q=null;try{q=new URLSearchParams(location.search).get('pick');}catch(e){}
+ if(!q)return;
+ const p=parsePick(q);
+ if(p){SEL[p.o.t]=p.o;save();if(p.sc){scen=p.sc;document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===scen));}}
+ history.replaceState(null,'',location.pathname+(location.hash||(p?'#tier-'+p.o.t:'')));
 }
 function openTier(t,push=true){
  cur=t;menu();
@@ -696,8 +737,10 @@ $('#md').addEventListener('click',e=>{if(e.target===$('#md'))$('#md').close();})
 $('#md-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openTier(b.dataset.t);});
 $('#menu').addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(!i)return;SEL[cur][i.dataset.k]=i.checked?1:0;save();const y=$('.md-sc').scrollTop;menu();$('.md-sc').scrollTop=y;const ni=document.getElementById(i.id);ni&&ni.focus({preventScroll:true});});
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;SEL[cur].m=+b.dataset.m;save();const y=$('.md-sc').scrollTop;menu();$('.md-sc').scrollTop=y;});
-$('#rcpt').addEventListener('click',e=>{if(e.target.id==='rs'){SEL[cur]={...PRESET[cur]};save();menu();}});
-$('#scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scen=b.dataset.s;document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards();pillars();});
+$('#rcpt').addEventListener('click',e=>{if(e.target.id==='rs'){SEL[cur]={...PRESET[cur]};save();menu();}
+ if(e.target.id==='copy'){const u=linkFor(cur),done=()=>{$('#copied').textContent='Link copied. Paste it anywhere.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>window.prompt('Copy this link:',u));else window.prompt('Copy this link:',u);}});
+$('#scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scen=b.dataset.s;document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards();pillars();if($('#md').open)menu();});
 
 /* ---------- steps ---------- */
 function show(){
@@ -715,11 +758,11 @@ const CPC=539355/77264, CTR=77264/2284230; /* benchmark sheet totals */
 function pillars(){
  const r=calc(PRESET.b),clicks=r.perf/CPC,impr=clicks/CTR;
  const P=[
-  ['Pillar 1','Get Professional Skills in front of the people already looking',`${num(Math.floor(impr/1000)*1000)}+`,'search and social impressions a month, producing about '+num(Math.round(clicks/100)*100)+' visits',
+  ['Pillar 1','Get Professional Skills in front of the people already looking',`${num(Math.floor(impr/1000)*1000)}+`,'impressions a month and about '+num(Math.round(clicks/100)*100)+' visits, at the click costs and click rates from our higher-ed Google Ads',
    `<p>Show up when working adults search for things like “generative AI course,” “data literacy certificate” or “online professional development,” and in the feeds of people who look like your current learners.</p><ul><li>Google Search on course and skill terms</li><li>Meta and LinkedIn prospecting, plus retargeting</li><li>AI search visibility, so ChatGPT and Google's AI answers name SNHU</li><li>Creators who already teach these skills, paid per sale</li></ul>`],
   ['Pillar 2','Turn that visibility into learners who raise their hand',`${num(Math.floor(r.v/5)*5)}+`,'valid leads a month, from about '+num(Math.round(r.leads/5)*5)+' total',
    `<p>Give a working adult a reason to act now: what they'll be able to do in six weeks, proof from people like them, and the credits it can earn toward a degree. Capture them even when they aren't ready to buy today.</p><ul><li>Course pages rebuilt and tested with Accipiter, against other schools' pages</li><li>Lead capture and HubSpot nurture as they come online</li><li>Learner stories, cohort results and LinkedIn badges as ad creative</li></ul>`],
-  ['Pillar 3','Turn those leads into paid enrollments, below the sticker price',`${num(r.enr,0)}`,`target enrollments a month, at about ${usd(r.mediaCPA)} in media per enrollment and ${usd(r.rev)} in course revenue`,
+  ['Pillar 3','Turn those leads into paid enrollments, below the sticker price',`${num(r.enr,0)}`,`target enrollments a month, at about ${usd(r.mediaCPA)} in media per enrollment and ${usd(r.rev)} in course revenue. This is the floor, and the following pages show different strategies for getting there.`,
    `<p>Track every enrollment back to the search, ad or creator that produced it, and move budget to what fills seats. At a ${Math.round(r.er*100)}% enrollment rate from valid leads, the target is more than 10 a month, so a single start could clear the goal.</p><ul><li>Purchase and lead events tied to source</li><li>Bundles, referral and friends-and-family offers when the site supports them</li><li>Second-course offers by email to every finisher</li></ul>`]
  ];
  const seats=n=>Array.from({length:16},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('');
@@ -733,7 +776,7 @@ function pillars(){
  $('#pillars-list').innerHTML=P.map((p,i)=>`<article class="pillar"><div><p class="pn">${p[0]}</p><h2>${p[1]}</h2><div class="fig0">${p[2]}<small>${p[3]}</small></div><div style="margin-top:18px">${p[4]}</div></div>${IL[i]}</article>`).join('');
 }
 
-cards();pillars();show();
+applyPick();cards();pillars();show();
 }
 </script>
 <script>try{localStorage.setItem("mason-mode","highered");}catch(e){}</script>
