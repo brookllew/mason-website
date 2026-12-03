@@ -231,7 +231,10 @@ details.sub.off .t,details.sub.off .d{color:var(--mute)}details.sub.off .ni{disp
 .tc .nm{font-family:"Playfair Display",serif;font-size:34px;line-height:1}
 .tcw.reco .tc .nm{color:var(--lime)}
 .tc .sb{color:var(--mute);font-size:15px;margin-top:4px}
-.tc .pr{font-family:"Playfair Display",serif;font-size:clamp(34px,3.6vw,46px);line-height:1}
+.lede .en{font-family:"Playfair Display",serif;font-size:clamp(44px,4.6vw,60px);line-height:1;color:var(--lime)}.lede .en small{display:block;font-family:"DM Sans",sans-serif;font-size:15px;color:var(--ink);margin-top:6px}
+.lede .cpe{margin-top:10px;font-size:14px;color:var(--mute)}.lede .cpe b{font-family:"Playfair Display",serif;font-weight:400;font-size:26px;margin-right:4px}
+.prw{border-top:1px solid var(--line);padding-top:14px}
+.tc .pr{font-family:"Playfair Display",serif;font-size:clamp(26px,2.6vw,32px);line-height:1}
 .tc .pr small{font-family:"DM Sans",sans-serif;font-size:15px;color:var(--mute)}
 .tc .ot{font-size:14px;color:var(--mute);margin-top:6px}
 .tc .ot b{color:var(--ink);font-weight:500}
@@ -291,7 +294,8 @@ body:has(dialog[open]){overflow:hidden}
 .medsel button[aria-pressed=true]{background:var(--lime);color:#fff;border-color:var(--lime)}
 .rcpt{position:sticky;top:0;align-self:start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
 .rcpt .lb{font:500 12px "DM Mono",monospace;color:var(--mute)}
-.rcpt .mo{font-family:"Playfair Display",serif;font-size:46px;line-height:1;color:var(--lime);margin-top:8px}
+.rcpt .lede{margin-top:8px}.rcpt .prw{margin-top:14px}
+.rcpt .mo{font-family:"Playfair Display",serif;font-size:30px;line-height:1;color:var(--ink)}
 .rcpt .mo small{font-family:"DM Sans",sans-serif;font-size:15px;color:var(--mute)}
 .rcpt .ot{font-size:14px;color:var(--mute);margin-top:6px}.rcpt .ot b{color:var(--ink);font-weight:500}
 .rcpt .ks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;border-top:1px solid var(--line);padding-top:14px}
@@ -313,7 +317,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 @media(max-width:960px){
  .md-body{grid-template-columns:minmax(0,1fr);padding:14px}
  .rcpt{position:sticky;top:auto;bottom:0;order:2;border-radius:12px 12px 0 0;padding:14px 16px;box-shadow:0 -10px 30px #2a2a2826;z-index:3}
- .rcpt .mo{font-size:30px;margin-top:0}.rcpt .det,.rcpt .lb{display:none}
+ .rcpt .lede{margin-top:0}.rcpt .lede .en{font-size:30px}.rcpt .lede .en small{display:inline;font-size:13px;margin:0 0 0 6px}.rcpt .lede .cpe{margin-top:4px;font-size:12px}.rcpt .lede .cpe b{font-size:18px}.rcpt .prw{margin-top:8px;padding-top:8px}.rcpt .mo{font-size:20px}.rcpt .det,.rcpt .lb{display:none}
  .rcpt .ks{margin:8px 0 0;padding-top:8px}.rcpt .ks b{font-size:18px}
  .el{grid-template-columns:minmax(0,1fr);padding:14px}
  dialog.md{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}
@@ -649,8 +653,8 @@ function cards(){
   const inc=[['setup',1],['media',1],['creative',P.creative],['accl',1],['yt',P.yt],['seo',P.seo],['aio',P.aio],['acc',P.acc],['aff',P.aff],['email',P.email],['com',P.com],['aware',P.aware]];
   return `<div class="tcw${t==='b'?' reco':''}"><button type="button" class="tc" data-t="${t}" aria-haspopup="dialog">
    <div><div class="nm">${META[t].name}${t==='b'?' <i class="rec">Recommended</i>':''}</div><div class="sb">${META[t].sub}</div></div>
-   <div><div class="pr">${usd(r.monthly)}<small> a month</small></div><div class="ot">+ <b>${usd(r.oneTime)}</b> one-time · <b>${usd(r.year)}</b> in year one</div></div>
-   <div class="ks"><div><b style="color:var(--lime)">${num(r.enr,1)}</b><span>target enrollments a month</span></div><div><b style="color:${r.mediaCPA<PRICE?'var(--lime)':'var(--org)'}">${usd(r.mediaCPA)}</b><span>target media cost per enrollment</span></div></div>
+   <div class="lede"><div class="en">${num(r.enr,1)}<small> target enrollments a month</small></div><div class="cpe"><b style="color:${r.mediaCPA<PRICE?'var(--lime)':'var(--org)'}">${usd(r.mediaCPA)}</b> target media cost per enrollment</div></div>
+   <div class="prw"><div class="pr">${usd(r.monthly)}<small> a month</small></div><div class="ot">+ <b>${usd(r.oneTime)}</b> one-time · <b>${usd(r.year)}</b> in year one</div></div>
    <span class="go">See everything in ${META[t].name} →</span>
   </button><div class="peek" aria-hidden="true"><ul>${inc.map(([k,on])=>`<li class="${on?'':'no'}"><i>${on?'✓':'–'}</i>${TITLE[k]}</li>`).join('')}</ul><p>Click to open, change and price it.</p></div></div>`;}).join('');
 }
@@ -683,9 +687,9 @@ function receipt(){
   ...(r.discMo?[[r.d?'15% off everything Mason charges':'10% off add-ons',-r.discMo,'disc']]:[]),
   ...(r.comm?[['Creator commissions, on sales only',r.comm]]:[])];
  $('#rcpt').innerHTML=`<div class="lb">${custom?'Your version, starting from '+META[t].name:META[t].name+' as proposed'}</div>
-  <div class="mo">${usd(r.monthly)}<small> a month</small></div>
-  <div class="ot">+ <b>${usd(r.oneTime)}</b> one-time · <b>${usd(r.year)}</b> in year one</div>
-  <div class="ks"><div><b style="color:var(--lime)">${num(r.enr,1)}</b><span>target enrollments a month</span></div><div><b style="color:${r.mediaCPA<PRICE?'var(--lime)':'var(--org)'}">${usd(r.mediaCPA)}</b><span>target media cost per enrollment</span></div></div>
+  <div class="lede"><div class="en">${num(r.enr,1)}<small> target enrollments a month</small></div><div class="cpe"><b style="color:${r.mediaCPA<PRICE?'var(--lime)':'var(--org)'}">${usd(r.mediaCPA)}</b> target media cost per enrollment</div></div>
+  <div class="prw"><div class="mo">${usd(r.monthly)}<small> a month</small></div>
+  <div class="ot">+ <b>${usd(r.oneTime)}</b> one-time · <b>${usd(r.year)}</b> in year one</div></div>
   <div class="det"><table><tbody>${rows.map(x=>`<tr class="${x[2]||''}"><td>${x[0]}</td><td class="n">${x[1]<0?'−'+usd(-x[1]):usd(x[1])}</td></tr>`).join('')}
    <tr class="tot"><td>A month</td><td class="n">${usd(r.monthly)}</td></tr>
    <tr class="sub"><td>Setup, one-time</td><td class="n">${usd(r.setup)}</td></tr>
