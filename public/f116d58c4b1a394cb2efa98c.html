@@ -784,6 +784,7 @@ function pillars(){
  $('#pillars-list').innerHTML=P.map((p,i)=>`<article class="pillar"><div><p class="pn">${p[0]}</p><h2>${p[1]}</h2><div class="fig0">${p[2]}<small>${p[3]}</small></div><div style="margin-top:18px">${p[4]}</div></div>${IL[i]}</article>`).join('');
 }
 
+try{if(!sessionStorage.getItem('snhu-opened')){sessionStorage.setItem('snhu-opened','1');navigator.sendBeacon('/api/proposal-open',JSON.stringify({p:location.pathname,pick:new URLSearchParams(location.search).get('pick')||''}))}}catch(e){}
 applyPick();cards();pillars();show();
 }
 </script>

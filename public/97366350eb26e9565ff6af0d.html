@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWAASA go-to-market | Mason</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ede8df;--bg2:#e4dfd6;--bg3:#f6f2eb;--ink:#2a2a28;--mute:#7a7a72;--line:#d3cdc2;--lime:#4f7a5a;--org:#a8572a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;font-weight:600}
+em{font-style:italic;color:var(--lime)}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:13px;color:var(--mute)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:24px;border-bottom:1px solid var(--line)}
+.logo{font-family:"Playfair Display",serif;font-weight:600;font-size:26px;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--lime);display:inline-block;transform:translateY(5px)}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:36px}
+.lede{max-width:760px;color:#3d3d39;font-size:17px;margin:18px 0 0}
+.flag{display:inline-block;background:var(--org);color:#fff;font:500 13px "DM Mono",monospace;padding:4px 10px;border-radius:3px}
+.assume{background:var(--bg2);border-bottom:1px solid var(--line)}
+.explain{border-bottom:1px solid var(--line)}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,3vw,40px);margin-top:22px}
+.xgrid h3{color:var(--lime);margin-bottom:8px}
+.xgrid p{margin:0 0 12px;color:#3d3d39;font-size:16px}
+.steps{padding-left:20px;margin:0;color:#3d3d39}.steps li{margin:0 0 10px}.steps b{color:var(--ink)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px;align-items:end}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input[type=number],select{width:100%;background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:16px "DM Sans",sans-serif;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{flex:1;background:var(--bg3);color:var(--ink);border:0;min-height:44px;font:500 14px "DM Sans",sans-serif;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--lime);color:#fff}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+nav.tabs a{flex:1 1 200px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg2);min-height:44px}
+nav.tabs a b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:22px}
+nav.tabs a span{font-size:14px;color:var(--mute)}
+nav.tabs a[aria-current=page]{border-color:var(--lime);background:#dfe8dc}
+nav.tabs a[aria-current=page] b{color:var(--lime)}
+.tier.off-yt [data-o=yt],.tier.off-acc [data-o=acc],.tier.off-aio [data-o=aio],.tier.off-aff [data-o=aff],.tier.off-com [data-o=com],.tier.off-aware [data-o=aware]{display:none}
+.tier{display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:14px}
+.tier.open{border-color:var(--lime)}
+.acc-hd{margin:0;font:inherit}
+.acc-h{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(3,minmax(110px,1fr)) 28px;gap:18px;align-items:center;width:100%;padding:18px 22px;border-radius:12px}
+.acc-h:hover{background:var(--bg2)}.acc-h:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.acc-n b{font-family:"Playfair Display",serif;font-weight:400;font-size:26px;color:var(--ink)}.acc-n>span{display:block;font-size:14px;color:var(--mute)}
+.tier.open .acc-n b{color:var(--lime)}
+.rec{font-style:normal;font-family:"DM Mono",monospace;font-size:11px;background:var(--lime);color:#fff;border-radius:4px;padding:2px 6px;margin-left:10px;vertical-align:middle}
+.acc-k b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:24px;color:var(--ink)}.acc-k span{font-size:12px;color:var(--mute)}
+.chev{font-size:26px;color:var(--mute);transition:transform .2s;justify-self:end}.tier.open .chev{transform:rotate(180deg);color:var(--lime)}
+.acc-b{padding:0 22px 22px}
+.pitch{font-family:"Playfair Display",serif;font-size:clamp(20px,2.2vw,26px);line-height:1.3;margin:8px 0 0}
+.build{margin-bottom:20px}.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:14px}
+.opt{color:var(--ink);display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg3);cursor:pointer;min-height:44px}
+.opt input{width:20px;height:20px;accent-color:#4f7a5a;margin:2px 0 0;flex:none}.opt b{display:block;font-weight:600}.opt em{font-style:normal;font-size:13px;color:var(--mute)}
+.opt:has(input:not(:checked)) b{color:var(--mute);text-decoration:line-through}.opt.dis{opacity:.5;cursor:not-allowed}
+@media(max-width:760px){.acc-h{grid-template-columns:1fr 1fr 28px;gap:10px 14px}.acc-n{grid-column:1/3}.chev{grid-row:1;grid-column:3}.acc-h>.acc-k:nth-child(4){display:none}.acc-b{padding:0 12px 14px}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,2.4vw,28px)}
+.big{font-family:"Playfair Display",serif;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--lime)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.kpis div{border-top:1px solid var(--line);padding-top:10px}
+.kpis b{display:block;font-size:24px;font-weight:500;white-space:nowrap}
+.kpis span{font-size:14px;color:var(--mute)}
+.funnel{margin-top:22px;display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:120px minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:14px}
+.fr .bar{height:26px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.fr .bar i{display:block;height:100%;background:var(--lime);border-radius:4px;transition:width .4s}
+.fr:nth-child(1) .bar i{background:#c9c3b7}.fr:nth-child(2) .bar i{background:#8f9a5c}.fr:nth-child(3) .bar i{background:#b2cf5c}
+.fr .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sub td{color:var(--mute);font-size:14px}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+tr.disc td{color:var(--lime)}
+.tag{font:500 12px "DM Mono",monospace;color:var(--org);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:24px}
+ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.note{border-left:3px solid var(--org);padding:4px 0 4px 14px;color:#3d3d39;font-size:15px}
+.bench td:first-child{white-space:normal}
+a{color:var(--lime)}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.bar0{padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.bar0 .top{margin:0;align-items:center}
+.accf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.accf li{background:var(--bg3,#e4dfd6);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4}.accf b{display:block;font-size:14px;color:var(--ink)}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:6px}.flow li{background:var(--bg3,#e4dfd6);border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:6px;padding:8px 10px;font-size:13px}.flow b{font-family:"DM Mono",monospace;font-weight:500;color:var(--lime);margin-right:8px}
+@media(max-width:600px){.accf{grid-template-columns:1fr}}
+.acc-node{border-color:var(--lime)!important;background:#e3eadf!important;font-weight:600}
+details.sub{grid-column:1/-1;border-top:1px dashed var(--line);margin-top:4px;padding-top:12px}details.sub summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;min-height:44px;list-style:none}details.sub summary::-webkit-details-marker{display:none}details.sub summary:before{content:'▸';color:var(--lime);transition:transform .15s}details.sub[open] summary:before{transform:rotate(90deg)}details.sub summary .t{font-weight:600}details.sub summary .p{font:500 13px "DM Mono",monospace;color:var(--lime)}
+.subb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;margin-top:10px}
+details.sub.off .t,details.sub.off .d{color:var(--mute)}details.sub.off .ni{display:block}details.sub.off .ex{filter:grayscale(1);opacity:.5}
+@media(max-width:960px){.subb{grid-template-columns:minmax(0,1fr)}}
+.proofband{padding-top:0}
+.proof{background:var(--bg2);border:2px solid var(--lime);border-radius:16px;padding:clamp(20px,3vw,36px)}
+.ph{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.05;margin:10px 0 22px}.ph em{color:var(--lime)}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.pstats b,.pmore b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1;color:var(--lime)}
+.pstats span,.pmore span{display:block;font-size:14px;color:#3d3d39;margin-top:6px}
+.ptab{font-size:16px}.ptab .n{text-align:right;white-space:nowrap}
+.pmore{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.pmore b{font-size:clamp(28px,3vw,38px)}
+@media(max-width:760px){.pstats{grid-template-columns:1fr 1fr}.pmore{grid-template-columns:1fr}.ptab{font-size:14px}.ptab th:nth-child(2),.ptab td:nth-child(2){display:none}.ptab th,.ptab td{padding:9px 5px}}
+.pteaser{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;background:var(--bg2);border:2px solid var(--lime);border-radius:14px;padding:16px 22px;color:var(--ink);text-decoration:none}.pteaser b{font-family:"Playfair Display",serif;font-weight:400;font-size:44px;line-height:1;color:var(--lime)}.pteaser span:last-child{flex:1;min-width:220px;font-size:15px}.pteaser u{color:var(--lime);text-underline-offset:3px;white-space:nowrap}.pteaser:hover{border-color:var(--ink)}.pteaser:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.medtab table{font-size:15px}.medtab .n{text-align:right;white-space:nowrap}
+.emails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.emails img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);box-shadow:0 6px 18px #0001}
+@media(max-width:600px){.emails{grid-template-columns:1fr 1fr}.emails img:nth-child(3){display:none}}
+.jst{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.psub{font-family:"DM Sans",sans-serif;font-weight:600;font-size:clamp(18px,2vw,24px);line-height:1.3;margin:-8px 0 22px;max-width:900px;color:var(--ink)}
+.tgt{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--lime);background:var(--bg2);border-radius:0 8px 8px 0;font-size:14px;color:var(--ink);max-width:760px}
+.cob{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0}.cob .x{font-size:20px;color:var(--mute)}.cob img{height:30px;width:auto;display:block}
+@media(max-width:600px){.cob{gap:8px}.cob .logo{font-size:21px}.cob .x{font-size:16px}.cob img{height:20px}}
+.steps0{display:flex;gap:6px;flex-wrap:wrap}
+.steps0 a{color:var(--mute);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center;gap:8px}
+.steps0 a span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font:500 12px "DM Mono",monospace}
+.steps0 a[aria-current=step]{color:var(--ink);background:var(--bg2)}
+.steps0 a[aria-current=step] span{background:var(--lime);color:#fff;border-color:var(--lime)}
+.step{display:none}.step.on{display:block}
+.huge{font-size:clamp(36px,6.2vw,72px);line-height:1.04;max-width:1000px;margin-top:14px}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.statrow div{border-top:2px solid var(--lime);padding-top:14px}
+.statrow b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(40px,5vw,56px);line-height:1;white-space:nowrap}
+.statrow span{color:var(--mute);font-size:15px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:36px;background:var(--lime);color:#fff;text-decoration:none;border-radius:12px;padding:clamp(20px,3vw,30px) clamp(22px,3vw,36px);font-family:"Playfair Display",serif;font-size:clamp(24px,3.4vw,40px);line-height:1.1}
+.next span{font-family:"DM Sans",sans-serif;font-size:clamp(36px,5vw,60px);transition:transform .2s}
+.next:hover span{transform:translateX(8px)}
+.back{display:inline-block;margin-top:16px;color:var(--mute);font-size:15px;min-height:44px;padding-top:10px}
+.pillars{display:grid;gap:18px}
+.pillar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,40px);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,36px);align-items:start}
+.pillar .pn{font:500 13px "DM Mono",monospace;color:var(--org)}
+.pillar h2{margin-top:8px}
+.pillar .fig0{font-family:"Playfair Display",serif;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--lime);margin-top:14px;white-space:nowrap}
+.pillar .fig0 small{display:block;font-family:"DM Sans",sans-serif;font-size:15px;color:var(--mute);margin-top:6px;white-space:normal}
+.pillar p{margin:0 0 12px;color:#3d3d39}
+.pillar ul{color:#3d3d39}
+/* pictures */
+.s1hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.map{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.map .url{font:500 13px "DM Mono",monospace;color:var(--mute);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.map .url i{width:10px;height:10px;border-radius:50%;background:#d3cdc2;display:inline-block}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mg div{background:var(--bg3);border-radius:6px;padding:12px 10px;font-size:13px;color:#55554f;min-height:64px}
+.mg .w2{grid-column:span 2}.mg .h2{grid-row:span 2}
+.mg .sk{background:transparent;border:1px dashed #c9c3b7;display:grid;place-items:center;position:relative}
+.mg .sk b{width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 8px #4f7a5a22,0 0 0 18px #4f7a5a0f}
+.callout:before{content:"";position:absolute;right:28px;top:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--lime)}
+.callout{position:relative;margin:16px 0 0 auto;background:var(--lime);color:#fff;border-radius:8px;padding:10px 12px;font-size:14px;max-width:230px;line-height:1.3;box-shadow:0 8px 24px #2a2a2826}
+.illo{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;align-content:start}
+.serp{background:#f4f1ea;color:#1b1b1b;border-radius:10px;padding:14px 16px;font-size:14px}
+.serp .q{border:1px solid #d6d1c6;border-radius:20px;padding:8px 14px;margin-bottom:12px;color:#555}
+.serp .sp{font-size:12px;color:#555}.serp .t{color:#1a3fa8;font-size:18px;margin:2px 0}.serp .d{color:#3b3b3b;line-height:1.4}
+.serp .o{margin-top:10px;opacity:.45}.serp .o div{height:9px;background:#cfcabd;border-radius:4px;margin:6px 0}
+.phone{width:160px;height:290px;border-radius:24px;border:2px solid #c9c3b7;background:linear-gradient(180deg,#26261f,#151513);position:relative;overflow:hidden;flex:none}
+.phone svg{position:absolute;left:50%;top:44%;width:120px;transform:translate(-50%,-50%);fill:#4f7a5a55}
+.phone .hk{position:absolute;left:12px;right:12px;top:16px;font-family:"Playfair Display",serif;font-size:16px;line-height:1.15}
+.phone .cp{position:absolute;left:12px;right:12px;bottom:12px;font-size:11px;color:#3d3d39;line-height:1.3}
+.phone .cp b{display:block}.phone .pp{display:inline-block;background:#2a2a28;color:#fff;font-size:10px;padding:2px 5px;border-radius:3px;margin-top:4px}
+.phone.o2{background:linear-gradient(180deg,#2a221c,#151513)}.phone.o2 svg{fill:#a8572a55}
+.phone.o3{background:linear-gradient(180deg,#1f2230,#151513)}.phone.o3 svg{fill:#9fb5ff55}
+.prow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.cpage{background:#f4f1ea;color:#1b1b1b;border-radius:10px;overflow:hidden;font-size:14px}
+.cpage .hd{background:#0a2a5c;color:#fff;padding:16px}.cpage .hd small{opacity:.75}
+.cpage .hd h4{font-family:"Playfair Display",serif;font-weight:400;font-size:22px;margin:4px 0 6px}
+.cpage .bd{padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:center}
+.cpage .btn{display:inline-block;background:#1b1b1b;color:#fff;border-radius:6px;padding:8px 12px;margin:8px 6px 0 0;font-size:13px}
+.cpage .btn.ol{background:transparent;color:#1b1b1b;border:1px solid #1b1b1b}
+.badge{width:92px;height:92px;border-radius:50%;border:5px solid #0a2a5c;display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.2;color:#0a2a5c;font-weight:700;background:#fff}
+.quote{border-left:3px solid #0a2a5c;padding-left:10px;color:#444;font-style:italic;margin-top:10px}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.starts div{background:var(--bg2);border-radius:10px;padding:14px;text-align:center}
+.starts b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:24px}
+.seats{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:10px 0 6px}
+.seats i{width:12px;height:12px;border-radius:3px;background:#d3cdc2}.seats i.f{background:var(--lime)}
+.goal{font-size:13px;color:var(--mute)}
+.ugc{display:flex;gap:10px;justify-content:center}.ugc video{width:46%;max-width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:2px solid #c9c3b7;background:#000}
+.ugcstat{text-align:center;margin-top:12px;font-family:'DM Sans',sans-serif;color:var(--cream,#2a2a28)}.ugcstat b{font-family:'Playfair Display',serif;font-size:34px;color:#4f7a5a;margin-right:4px}.ugcstat span{color:#7a7a72;font-size:13px}
+.yt{display:block;color:inherit;text-decoration:none}.ytv{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2a2a24,#151513)}.ytv img{width:100%;height:100%;object-fit:cover;display:block}
+.ytplay{position:absolute;left:50%;top:50%;width:54px;height:38px;margin:-19px 0 0 -27px;background:#ff0033;border-radius:10px}.ytplay:after{content:"";position:absolute;left:21px;top:11px;border-left:15px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.ytad{position:absolute;left:8px;bottom:12px;background:#ffcc00;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:3px}.ytskip{position:absolute;right:0;bottom:12px;background:#2a2a28b3;color:#fff;font-size:12px;padding:6px 10px;border:1px solid #fff5}
+.ytbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#fff3}.ytbar i{display:block;width:38%;height:100%;background:#ff0033}.ytt{font-size:13px;margin-top:8px;color:#2a2a28}
+.ytstats{display:flex;gap:14px;margin-top:10px;font-size:12px;color:#7a7a72}.ytstats b{display:block;font-family:"Playfair Display",serif;font-size:22px;color:#4f7a5a}
+.short{position:relative;width:170px;margin:0 auto;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:2px solid #c9c3b7;background:#000}.short video{width:100%;height:100%;object-fit:cover}
+.shui{position:absolute;inset:0;color:#fff;font-size:11px;text-shadow:0 1px 3px #000}.shui b{position:absolute;left:10px;top:8px;font-size:13px}.shui span{position:absolute;right:8px;bottom:70px;text-align:center;line-height:2}.shui em{position:absolute;left:10px;right:34px;bottom:34px;font-style:normal}.shui u{position:absolute;left:10px;right:10px;bottom:8px;text-decoration:none;background:#fff;color:#fff;text-align:center;border-radius:12px;padding:3px;text-shadow:none;font-weight:700}
+.crs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}.cr{display:flex;gap:12px;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:14px}
+.cr .av{flex:none;width:44px;height:44px;border-radius:50%;background:#4f7a5a;color:#fff;display:flex;align-items:center;justify-content:center;font-family:"DM Mono",monospace;font-weight:700}
+.cr b{display:block;font-size:16px}.cr .h{display:block;font-size:12px;color:#7a7a72}.cr .n{display:block;font-family:"Playfair Display",serif;font-size:20px;color:#4f7a5a;margin-top:4px}.cr .fit{display:inline-block;font-size:11px;font-family:"DM Mono",monospace;color:#a8572a;margin-top:2px}.cr p{font-size:13px;color:#55554f;margin:6px 0 0;line-height:1.4}
+.pics{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px}.pics figure{flex:1 1 260px}
+.pics figure{margin:0;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pics figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.stack{display:grid;gap:8px}
+.stack div{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.stack div span{font:500 12px "DM Mono",monospace;color:var(--lime)}
+.stack .ar{justify-content:center;border:0;background:none;padding:0;color:var(--mute)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{background:#f4f1ea;border-radius:8px;padding:10px;color:#1b1b1b;font-size:12px}
+.cmp .l{height:8px;background:#cfcabd;border-radius:3px;margin:5px 0}.cmp .hl{height:26px;background:#0a2a5c;border-radius:4px;margin-bottom:6px}
+.cmp .cta{height:20px;width:60%;background:#1b1b1b;border-radius:4px;margin-top:8px}
+.cmp .qs{margin-top:8px;font:500 13px "DM Mono",monospace}
+.cmp .bad .qs{color:#b3401a}.cmp .good .qs{color:#4d7a12}
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.story div{aspect-ratio:16/10;border-radius:6px;background:linear-gradient(160deg,#2a2a25,#151513);position:relative;overflow:hidden}
+.story div svg{position:absolute;left:50%;bottom:-6%;width:62%;transform:translateX(-50%);fill:#4f7a5a44}
+.story div:nth-child(2) svg{fill:#a8572a55}.story div:nth-child(3) svg{fill:#9fb5ff55}
+.story div span{position:absolute;left:6px;top:4px;font:500 10px "DM Mono",monospace;color:var(--mute)}
+.story div:last-child{background:#0a2a5c;display:grid;place-items:center;color:#fff;font-family:"Playfair Display",serif;font-size:13px;text-align:center;padding:4px}
+.bill{margin-top:14px;position:relative;height:170px;border-radius:8px;background:linear-gradient(180deg,#1d2433 0,#2b2f36 70%,#c9c3b7 70%);overflow:hidden}
+.bill .bd{position:absolute;left:12%;right:12%;top:14%;height:52%;background:#0a2a5c;border:4px solid #555;border-radius:4px;display:grid;place-items:center;color:#fff;font-family:"Playfair Display",serif;font-size:clamp(15px,2vw,22px);text-align:center;padding:6px}
+.bill .bd em{color:var(--lime)}
+.bill .pl{position:absolute;bottom:30%;width:6px;height:16%;background:#555}.bill .pl.a{left:30%}.bill .pl.b{right:30%}
+@media(max-width:860px){.hero,.pillar,.s1hero{grid-template-columns:minmax(0,1fr)}.flag{display:none}}
+@media(max-width:600px){.mg{grid-template-columns:repeat(2,minmax(0,1fr))}.callout{position:static;margin-top:12px;max-width:none}.story{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.next span{transition:none}}
+@media(max-width:600px){.fr{grid-template-columns:90px minmax(0,1fr) 72px}table{font-size:13px}.kpis b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.fr .bar i{transition:none}}
+/* screen 3: tier cards + pop-up menu */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.tcw{position:relative}
+.tc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:14px;width:100%;height:100%;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;transition:border-color .15s,transform .15s}
+.tc:hover{border-color:#c9c3b7;transform:translateY(-2px)}
+.tc:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.tcw.reco .tc{border-color:var(--lime);background:#e3eadf}
+.tc .nm{font-family:"Playfair Display",serif;font-size:34px;line-height:1}
+.tcw.reco .tc .nm{color:var(--lime)}
+.tc .sb{color:var(--mute);font-size:15px;margin-top:4px}
+.lede .en{font-family:"Playfair Display",serif;font-size:clamp(44px,4.6vw,60px);line-height:1;color:var(--lime)}.lede .en small{display:block;font-family:"DM Sans",sans-serif;font-size:15px;color:var(--ink);margin-top:6px}
+.lede .cpe{margin-top:10px;font-size:14px;color:var(--mute)}.lede .cpe b{font-family:"Playfair Display",serif;font-weight:400;font-size:26px;margin-right:4px}
+.prw{border-top:1px solid var(--line);padding-top:14px}
+.tc .pr{font-family:"Playfair Display",serif;font-size:clamp(26px,2.6vw,32px);line-height:1}
+.tc .pr small{font-family:"DM Sans",sans-serif;font-size:15px;color:var(--mute)}
+.tc .ot{font-size:14px;color:var(--mute);margin-top:6px}
+.tc .ot b{color:var(--ink);font-weight:500}
+.tc .ks{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.tc .ks b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:24px}
+.tc .ks span{font-size:12px;color:var(--mute)}
+.tc .go{margin-top:auto;color:var(--lime);font-weight:500}
+.peek{display:none;position:absolute;left:0;right:0;top:calc(100% - 8px);z-index:30;background:var(--bg3);border:1px solid #c9c3b7;border-radius:12px;padding:14px 16px;box-shadow:0 18px 40px #2a2a2826;font-size:14px;pointer-events:none}
+.peek ul{list-style:none;padding:0;margin:0}.peek li{display:flex;gap:8px;margin:3px 0}
+.peek li i{font-style:normal;width:14px;flex:none;color:var(--lime)}
+.peek li.no{color:#a8a398}.peek li.no i{color:#a8a398}
+.peek p{margin:8px 0 0;color:var(--mute);font-size:13px}
+@media(hover:hover) and (min-width:861px){.tcw:hover .peek{display:block}}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+dialog.md{width:min(1240px,96vw);max-width:none;max-height:94vh;margin:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog.md[open]{display:flex;flex-direction:column}
+dialog.md::backdrop{background:#2a2a28b3}
+body:has(dialog[open]){overflow:hidden}
+.md-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.md-hd h2{font-size:26px;margin-right:auto}
+.md-hd .seg{min-width:min(330px,100%)}
+.x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:8px;font-size:26px;color:var(--mute)}
+.x:hover{background:var(--bg3);color:var(--ink)}.x:focus-visible{outline:2px solid var(--lime)}
+.md-sc{overflow-y:auto;flex:1}
+.md-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:20px}
+.grp{margin:6px 0 12px}
+.grp h3{font-family:"DM Mono",monospace;font-weight:500;font-size:13px;color:var(--org);letter-spacing:.06em;text-transform:uppercase;margin:18px 0 10px}
+.grp:first-child h3{margin-top:0}
+.grp h3{line-height:20px}
+@media(min-width:961px){.rcpt{margin-top:36px}}
+.el{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg2);margin-bottom:12px;transition:opacity .2s}
+.el .eh{display:flex;gap:12px;align-items:flex-start}
+.el .eh input{width:22px;height:22px;accent-color:#4f7a5a;margin:3px 0 0;flex:none;cursor:pointer}
+.el .eh label{cursor:pointer}
+.el .t{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.el .p{display:block;font:500 13px "DM Mono",monospace;color:var(--lime);margin-top:4px}
+.el .d{color:#3d3d39;font-size:15px;margin:10px 0 0}
+.el .every{font:500 11px "DM Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:3px 6px;flex:none;margin-top:2px}
+.ni{display:none;font:500 12px "DM Mono",monospace;background:var(--org);color:#fff;border-radius:4px;padding:3px 8px;margin-top:10px;width:max-content}
+.el.off{background:var(--bg)}
+.el.off .t{color:var(--mute)}.el.off .p{color:#a8a398}.el.off .d{color:var(--mute)}
+.el.off .ni{display:block}
+.el.off .ex{filter:grayscale(1);opacity:.5}
+.el.dis .eh input{cursor:not-allowed}
+.need{display:inline-block;font:500 11px "DM Mono",monospace;color:var(--org);border:1px dashed var(--org);border-radius:4px;padding:2px 6px;margin-top:8px}
+.ex figure{margin:0}
+.ex figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.ex .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.lewis{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;display:block}
+.phases{list-style:none;counter-reset:ph;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.phases li{counter-increment:ph;background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0;font-size:12px;color:#55554f;line-height:1.35}
+.phases li b{display:block;font-size:13px;color:var(--ink)}
+.phases li b:before{content:counter(ph) ". ";color:var(--lime);font-family:"DM Mono",monospace}
+.medsel{display:flex;gap:6px;margin-top:10px}
+.medsel button{background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 12px;font:500 14px "DM Sans",sans-serif;cursor:pointer}
+.medsel button[aria-pressed=true]{background:var(--lime);color:#fff;border-color:var(--lime)}
+.rcpt{position:sticky;top:0;align-self:start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.rcpt .lb{font:500 12px "DM Mono",monospace;color:var(--mute)}
+.rcpt .lede{margin-top:8px}.rcpt .prw{margin-top:14px}
+.rcpt .mo{font-family:"Playfair Display",serif;font-size:30px;line-height:1;color:var(--ink)}
+.rcpt .mo small{font-family:"DM Sans",sans-serif;font-size:15px;color:var(--mute)}
+.rcpt .ot{font-size:14px;color:var(--mute);margin-top:6px}.rcpt .ot b{color:var(--ink);font-weight:500}
+.rcpt .ks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;border-top:1px solid var(--line);padding-top:14px}
+.rcpt .ks b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:24px}
+.rcpt .ks span{font-size:12px;color:var(--mute)}
+.rcpt table{font-size:13px}.rcpt td{padding:6px 4px}
+.rcpt .rs{all:unset;cursor:pointer;color:var(--mute);font-size:14px;text-decoration:underline;margin-top:12px;display:inline-block;min-height:24px}
+.rcpt .rs:focus-visible{outline:2px solid var(--lime)}
+.rcpt .band{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--lime)}
+.share{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.share .send{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;background:var(--lime);color:#fff;font-weight:600;text-decoration:none;text-align:center;padding:0 14px}
+.share .send:hover{filter:brightness(.95)}.share .send:focus-visible,.share .copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.share .copy{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink);text-align:center}
+.share .copy:hover{background:var(--bg3,#e4dfd6)}.share .hint{margin:0;font-size:12px}
+@media(max-width:960px){.share{grid-template-columns:1fr 1fr}.share .hint{display:none}.share .send,.share .copy{min-height:44px;font-size:13px}}
+details.how{margin-top:32px}
+details.how summary{cursor:pointer;font-family:"Playfair Display",serif;font-size:24px;min-height:44px;display:flex;align-items:center}
+details.how summary:focus-visible{outline:2px solid var(--lime)}
+@media(max-width:960px){
+ .md-body{grid-template-columns:minmax(0,1fr);padding:14px}
+ .rcpt{position:sticky;top:auto;bottom:0;order:2;border-radius:12px 12px 0 0;padding:14px 16px;box-shadow:0 -10px 30px #2a2a2826;z-index:3}
+ .rcpt .lede{margin-top:0}.rcpt .lede .en{font-size:30px}.rcpt .lede .en small{display:inline;font-size:13px;margin:0 0 0 6px}.rcpt .lede .cpe{margin-top:4px;font-size:12px}.rcpt .lede .cpe b{font-size:18px}.rcpt .prw{margin-top:8px;padding-top:8px}.rcpt .mo{font-size:20px}.rcpt .det,.rcpt .lb{display:none}
+ .rcpt .ks{margin:8px 0 0;padding-top:8px}.rcpt .ks b{font-size:18px}
+ .el{grid-template-columns:minmax(0,1fr);padding:14px}
+ dialog.md{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}
+ .md-hd{padding:10px 14px}.md-hd h2{font-size:22px}
+}
+
+/* Higher Ed look: keep the mock phones and video frames dark */
+.phone{color:#f0ebe0}.phone .cp{color:#d8d3c8}.phone .pp{background:#f0ebe0;color:#111}
+.cmp>div,.serp,.cpage{border:1px solid #d3cdc2}
+.ugc video,.short{border-color:#c9c3b7}
+.crv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start}
+.v45{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#000;display:block}
+.rep{width:100%;display:block;border-radius:8px}
+.ban{width:100%;border-radius:6px;display:block}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ba div{position:relative}.ba img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+.ba span{position:absolute;left:8px;top:8px;font:500 11px "DM Mono",monospace;background:var(--ink);color:var(--bg);border-radius:4px;padding:2px 6px}
+@media(max-width:600px){.crv,.ba{grid-template-columns:minmax(0,1fr)}}
+/* SWAASA additions */
+.wm{font-family:"Playfair Display",serif;font-weight:400;font-size:24px;letter-spacing:.28em;color:var(--ink)}
+@media(max-width:600px){.wm{font-size:17px;letter-spacing:.18em}}
+.site{background:var(--bg3);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.site .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.site .nav b{font-family:"Playfair Display",serif;font-weight:400;letter-spacing:.25em;color:var(--ink);font-size:16px}
+.site .hero0{padding:22px 16px;background:#dfe5d9;font-family:"Playfair Display",serif;font-size:22px;line-height:1.2}
+.site .hero0 small{display:block;font-family:"DM Sans",sans-serif;font-size:12px;color:var(--mute);margin-top:6px}
+.site .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px 16px}
+.site .grid div{font-size:11px;color:var(--mute)}
+.site .grid i{display:grid;place-items:center;aspect-ratio:1;border:1px dashed #c9c3b7;border-radius:6px;margin-bottom:4px;font-style:normal;font:500 10px "DM Mono",monospace;color:#a8a398;text-align:center;padding:4px}
+.site .grid b{display:block;color:var(--ink);font-weight:500}
+.sw{display:flex;gap:4px;margin-top:3px}.sw s{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid #0002}
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.arch div{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:14px}
+.arch b{display:block}.arch span{font:500 11px "DM Mono",monospace;color:var(--org)}.arch p{font-size:13px;color:#55554f;margin:6px 0 0;line-height:1.4}
+.pimg{width:100%;display:block;border-radius:10px;object-fit:cover}
+</style>
+</head>
+<body>
+<div class="bar0 band"><div class="wrap top">
+  <div class="cob"><div class="logo">MASON<i aria-hidden="true"></i></div><span class="x" aria-hidden="true">×</span><span class="wm">SWAASA</span></div>
+  <nav class="steps0" aria-label="Sections">
+    <a href="#problem" data-step="1"><span>1</span> Where you are</a>
+    <a href="#research" data-step="r"><span>2</span> Research</a>
+    <a href="#pillars" data-step="2"><span>3</span> Three pillars</a>
+    <a href="#tiers" data-step="3"><span>4</span> Three ways to launch</a>
+  </nav>
+</div></div>
+
+<!-- STEP 1 -->
+<section class="step" id="s1" aria-labelledby="h1a">
+ <div class="band"><div class="wrap">
+  <div class="s1hero">
+   <div>
+    <p class="mono">Pacific Cotton · SWAASA · Go-to-market plan, December 2026</p>
+    <h1 id="h1a" class="huge">SWAASA means <em>breath</em>. Almost nobody has heard it yet.</h1>
+    <p class="lede">Thiagarajar Mills has made cotton for generations. SWAASA is its first brand sold straight to the people who sleep on it. The brand, the identity and the Shopify store are nearly done. What's still missing is everything that makes a stranger buy sheets from a name they've never heard.</p>
+   </div>
+   <figure class="site" style="margin:0" aria-label="Illustration: the SWAASA store is built, but the product tiles have no photos yet">
+    <div class="nav"><b>SWAASA</b><span>Shop · Our mill · Care</span></div>
+    <div class="hero0">Breathe easier at night.<small>Hero image: waiting on the shoot</small></div>
+    <div class="grid">
+     <div><i>No photo yet</i><b>Gauze sheet set</b><span class="sw"><s style="background:#fff"></s><s style="background:#d9c9ae"></s><s style="background:#a9b8a0"></s></span></div>
+     <div><i>No photo yet</i><b>Linen duvet</b><span class="sw"><s style="background:#fff"></s><s style="background:#d9c9ae"></s><s style="background:#a9b8a0"></s></span></div>
+     <div><i>No photo yet</i><b>Cooling comforter</b><span class="sw"><s style="background:#fff"></s><s style="background:#d9c9ae"></s></span></div>
+    </div>
+   </figure>
+  </div>
+ </div></div>
+ <div class="band proofband"><div class="wrap">
+  <a class="pteaser" href="#research"><span class="mono">Mason in home goods</span><b>$3.0M</b><span>in sales from $714K of Meta ads we ran for home brands last holiday season, about 4.2× return. <u>See the research →</u></span></a>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="statrow">
+   <div><b>6</b><span>collections at launch, named by Mason</span></div>
+   <div><b>3</b><span>core colors: white, sand and sage, in queen and king</span></div>
+   <div><b>4</b><span>certifications on file: GOTS, OCS, Better Cotton and REGENAGRI</span></div>
+   <div><b>0</b><span>product photos today. The site can't launch blank.</span></div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+   <div class="card"><h3>What we heard</h3><ul>
+    <li>Lead with social and creators, with TikTok seeding for the cooling comforter.</li>
+    <li>Amazon and affiliates belong in the plan.</li>
+    <li>The look stays upscale, never salesy.</li>
+    <li>You want content that lasts longer than a four-week ad cycle: your own series for Instagram and the site.</li>
+    <li>New York deserves a closer look as the launch market.</li>
+   </ul></div>
+   <div class="card"><h3>What's already in place</h3><ul>
+    <li>Brand strategy, name, identity and the Shopify store, under the signed SOW #7220.</li>
+    <li>Catalog photography quoted in SOW #7266: $7,000 for 24 launch SKUs or $10,800 for all 48. That's Tier A.</li>
+    <li>Six collections, with the claims for each agreed on Nov 23.</li>
+    <li>Gauze and linen as the early best sellers.</li>
+    <li>Mill photographs from 1957 and 1996, and a social-impact story worth telling. We'll confirm the exact numbers with you before we publish them.</li>
+   </ul></div>
+   <div class="card"><h3>What success looks like</h3><ul>
+    <li>First orders at a cost per order you can live with.</li>
+    <li>A clear path to 2× return on ad spend.</li>
+    <li>Content that keeps working long after launch week.</li>
+    <li>A brand that looks premium everywhere it shows up: feed, search, Amazon and inbox.</li>
+   </ul></div>
+  </div>
+  <a class="next" href="#research">Next: our research <span aria-hidden="true">→</span></a>
+ </div></div>
+</section>
+
+<!-- RESEARCH -->
+<section class="step" id="sr" aria-labelledby="hproof">
+ <div class="band"><div class="wrap">
+  <div class="proof" aria-labelledby="hproof">
+   <p class="mono">Mason in home goods · Meta ads we ran, Nov 1, 2025 to Jan 2, 2026 · brands not named</p>
+   <h1 id="hproof" class="ph">We sell home goods online. <em>Here's the proof.</em></h1>
+   <h2 class="psub">$714,396 in Meta ads for home brands last holiday season, returning $3.02 million in sales.</h2>
+   <div class="pstats">
+    <div><b>$714K</b><span>spent, Nov 1 to Jan 2</span></div>
+    <div><b>11,755</b><span>orders from those ads</span></div>
+    <div><b>$61</b><span>average cost per order across every home brand</span></div>
+    <div><b>$139</b><span>cost per order for the newer home brand, the closest match to yours, and the number the base case starts from</span></div>
+   </div>
+   <div class="scroll"><table class="ptab"><thead><tr><th>Mason home-goods clients</th><th class="n">Spend</th><th class="n">Orders</th><th class="n">Cost per order</th><th class="n">Return</th></tr></thead><tbody>
+    <tr><td>A newer luxury home brand, the closest match to yours</td><td class="n">$111,683</td><td class="n">806</td><td class="n">$139</td><td class="n">2.1×</td></tr>
+    <tr><td>A heritage textile and print brand</td><td class="n">$161,194</td><td class="n">2,051</td><td class="n">$79</td><td class="n">2.8×</td></tr>
+    <tr><td>An established luxury home-decor brand</td><td class="n">$321,537</td><td class="n">6,472</td><td class="n">$50</td><td class="n">6.7×</td></tr>
+    <tr class="tot"><td>All Mason home brands</td><td class="n">$714,396</td><td class="n">11,755</td><td class="n">$61</td><td class="n">4.2×</td></tr>
+   </tbody></table></div>
+   <div class="pmore">
+    <div><b>1.6× → 2.1×</b><span>the newer brand's return on ad spend, its first holiday with Mason compared with its second</span></div>
+    <div><b>~3.6×</b><span>return on a five-hour Black Friday live shopping stream Mason ran this year for a luggage brand</span></div>
+   </div>
+   <p class="hint" style="margin-top:16px">Purchases and revenue as reported by Meta. The total also includes a smaller home-goods brand not listed by name.</p>
+  </div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <a class="next" href="#pillars">Next: how we'd launch it <span aria-hidden="true">→</span></a>
+  <a class="back" href="#problem">← Back</a>
+ </div></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" id="s2" aria-labelledby="h2a">
+ <div class="band"><div class="wrap">
+  <p class="mono">The plan in three pillars · targets shown for Tier B, base case</p>
+  <h1 id="h2a" class="huge">From <em>unknown</em> to reordered, in three steps</h1>
+  <p class="lede">Every target below comes from the same model as the pricing on the next page, built on what Mason's own home-goods clients paid for orders last holiday season.</p>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap pillars" id="pillars-list"></div>
+  <div class="wrap"><a class="next" href="#tiers">Next: three ways to launch <span aria-hidden="true">→</span></a>
+  <a class="back" href="#research">← Back</a></div>
+ </div>
+</section>
+
+<!-- STEP 3 -->
+<div class="step" id="s3">
+<main class="band"><div class="wrap">
+  <p class="mono">Three ways to launch · open any one to see everything in it</p>
+  <h1 class="huge" id="h3a">Three ways to launch <em>SWAASA</em></h1>
+  <p class="lede jst">Tier A is the catalog photography from SOW #7266. Tiers B and C build on it with brand content and ads. Open a tier to see every piece, with real Mason work for each. Uncheck what you don't want, add what you do, and the price and order targets update as you go.</p>
+  <p class="tgt jst">Every order number on this page is a target built from Mason's own campaign data, not a guarantee. Results depend on the product, the prices, the photos and the site, and we'll report against these targets every month.</p>
+  <div class="cards" id="cards"></div>
+
+  <details class="how card">
+    <summary>How we set these targets</summary>
+    <div class="xgrid">
+      <div>
+        <h3>The chain, one month at a time</h3>
+        <ol class="steps">
+          <li><b>Ads buy orders.</b> The base case starts at $139 per order, what Mason's newest home brand paid on Meta last holiday season.</li>
+          <li><b>Content that lasts makes the ads cheaper.</b> With the brand content library, the model lowers the cost per order by 15%.</li>
+          <li><b>Creators sell on their own.</b> The creator program is modeled at 30 orders a month, paid at 15% commission.</li>
+          <li><b>Orders average $150.</b> That's our working number until we have your final prices.</li>
+          <li><b>The shoot, setup, film and New York flight are one-time</b> and sit outside the monthly math.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Cost per order</h3>
+        <p>This is the least certain number, because SWAASA has no sales history yet. Switch it and every tier recalculates.</p>
+        <div class="seg" id="scen" role="group" aria-label="Cost per order scenario">
+          <button data-s="low" aria-pressed="false">Cautious $177</button><button data-s="base" aria-pressed="true">Base $139</button><button data-s="high" aria-pressed="false">Strong $79</button>
+        </div>
+        <p class="hint">Cautious is the newer home brand's first holiday with Mason. Base is the same brand a year later. Strong is the heritage textile brand. The New York flight is modeled as a 20% lift on paid orders while it runs, measured against the rest of the country. Organic social, SEO, Amazon and email aren't counted in the targets.</p>
+      </div>
+    </div>
+  </details>
+  <a class="back" href="#pillars">← Back to the pillars</a>
+</div></main>
+</div>
+
+<dialog class="md" id="md" aria-labelledby="md-t">
+  <div class="md-hd">
+    <h2 id="md-t">Tier B</h2>
+    <div class="seg" id="md-seg" role="group" aria-label="Start from tier">
+      <button data-t="a">Start from A</button><button data-t="b">Start from B</button><button data-t="c">Start from C</button>
+    </div>
+    <button class="x" id="md-x" aria-label="Close">×</button>
+  </div>
+  <div class="md-sc"><div class="md-body">
+    <div id="menu"></div>
+    <aside class="rcpt" id="rcpt" aria-live="polite"></aside>
+  </div></div>
+</dialog>
+
+<footer class="band"><div class="wrap">Mason Interactive · 20 Jay Street, Suite 1115, Brooklyn, NY · Prepared for Pacific Cotton and SWAASA, December 2026.</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const num=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const SCEN={low:177,base:139,high:79}; /* cost per order on Meta, Mason home clients, holiday 2025 */
+let scen='base';
+const AOV=150,CRATE=500,AFF_ORDERS=30,NYC_MEDIA=180000,CPM=29.88;
+const MEDIA=[0,10000,20000,30000];
+const CAT={24:{p:7000,img:38,name:'Priority launch catalog'},48:{p:10800,img:62,name:'Complete catalog'}};
+
+/* Tier presets. m = Meta and Google ad spend a month. */
+const PRESET={
+ a:{t:'a',m:0,cat:24,creative:0,brand:0,org:0,aff:0,amz:0,email:0,seo:0,film:0,nyc:0,pop:0},
+ b:{t:'b',m:20000,cat:48,creative:1,brand:1,org:1,aff:1,amz:1,email:1,seo:0,film:0,nyc:0,pop:0},
+ c:{t:'c',m:30000,cat:48,creative:1,brand:1,org:1,aff:1,amz:1,email:1,seo:1,film:1,nyc:1,pop:1}};
+const META={
+ a:{name:'Tier A',sub:'The photography, as quoted in SOW #7266'},
+ b:{name:'Tier B',sub:'The recommendation: $30K of creative, then ads'},
+ c:{name:'Tier C',sub:'Shoot for the moon: a New York launch'}};
+const KEYS=['creative','brand','org','aff','amz','email','seo','film','nyc','pop'];
+
+function calc(s){
+ const base=SCEN[scen], cpo=base*(s.brand?.85:1);
+ const film=!!s.film, nyc=film&&s.nyc;
+ const paid=s.m/cpo, aff=s.aff?AFF_ORDERS:0, orders=paid+aff, lift=nyc?paid*.2:0;
+ const media=s.m, ads=media>0, cat=CAT[s.cat]||CAT[48];
+ const assets=s.creative&&ads?Math.round(4*s.m/5000):0, creativeRaw=assets*CRATE;
+ const addons=[s.org&&['Organic social',2500],s.aff&&['Creator and affiliate program',3000],s.amz&&['Amazon',2500],s.email&&['Email, SMS and reviews',1500],s.seo&&['SEO and AI search',3000]].filter(Boolean);
+ const addGross=addons.reduce((a,x)=>a+x[1],0);
+ const size=(ads?Math.max(5000,.05*media):0)+creativeRaw+addGross+(film?7500:0);
+ const band=size>=30000?3:size>=15000?2:1, next=band===1?15000-size:band===2?30000-size:0;
+ const feeRaw=!ads?0:band===3?Math.max(3500,.04*media):Math.max(5000,.05*media);
+ const d=band===3?.15:0, addD=band===3?.15:band===2?.10:0;
+ const fee=feeRaw*(1-d), creative=creativeRaw*(1-d), addNet=addGross*(1-addD), comm=aff*AOV*.15;
+ const setup=!ads?0:band===3?3750:band===2?4250:5000;
+ const ones=[s.brand&&['Brand content library',19200],s.email&&['Email and SMS build',3000],film&&['Campaign film',90000],s.pop&&['New York pop-up',20000]].filter(Boolean);
+ const onesRaw=ones.reduce((a,x)=>a+x[1],0), onesNet=onesRaw*(1-d), nycMedia=nyc?NYC_MEDIA:0, catP=cat.p;
+ const monthly=media+fee+creative+addNet+comm, oneTime=setup+catP+onesNet+nycMedia;
+ const discMo=(feeRaw+creativeRaw)*d+addGross*addD, discOne=onesRaw*d;
+ return {s,ads,cat,catP,size,band,next,media,feeRaw,fee,assets,creativeRaw,creative,addons,addGross,addNet,comm,setup,ones,onesRaw,onesNet,nycMedia,
+  monthly,oneTime,year:monthly*12+oneTime,discMo,discOne,d,addD,cpo,paid,aff,orders,lift,
+  cpoAll:orders?media/orders:0,roas:media?paid*AOV/media:0,rev:orders*AOV};
+}
+
+const SIL='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="36" r="17"/><path d="M14 100c2-24 17-37 36-37s34 13 36 37z"/></svg>';
+const phone=(c,hk,who,cp)=>`<div class="phone ${c}">${SIL}<div class="hk">${hk}</div><div class="cp"><b>${who}</b>${cp}<br><span class="pp">Paid partnership</span></div></div>`;
+
+/* ---------- examples ---------- */
+const D='97366350eb26e9565ff6af0d';
+const NEED='<span class="need">Real example needed</span>';
+const LEWIS='lewisuniversity.mp4';
+const PHASES=[
+ ['Discovery','The SWAASA platform from SOW #7220, boiled down to one idea and one line.'],
+ ['Storyboards','A frame-by-frame plan of the :30 and :15.'],
+ ['Animatic','The storyboards cut to timing with temporary audio, so you can react before the shoot.'],
+ ['Script','Final voiceover, on-screen text and claims review.'],
+ ['Locations','A New York apartment or studio set, scouted and permitted.'],
+ ['Production','Shoot days with crew and talent, cleared for TV, out-of-home and social.'],
+ ['Post production','Edit, color, sound, music and every cutdown: :30, :15, :06, 9:16, 1:1 and 4:5.']];
+const ARCH=[
+ ['Hot sleepers','TikTok','Cooling comforter','Night-sweat and sleep-hack creators. Sample: "I stopped kicking the covers off at 3 a.m."'],
+ ['Small-space New York','Instagram, TikTok','Gauze and linen','Apartment styling and renter makeovers, about a third of the roster in New York.'],
+ ['Slow and sustainable','Instagram, YouTube','GOTS and REGENAGRI collections','Creators who read labels. Sample: "What GOTS on a sheet set actually means."'],
+ ['Sleep and wellness','Podcasts, YouTube','The breath story','Hosts who talk about rest and recovery, a natural home for a brand named for breath.'],
+ ['Heritage and craft','Instagram','The mill story','Design and textile creators who can tell the story from the 1957 mill photos to your bed.']];
+
+const EL=[
+ {g:'The foundation',k:'setup',fixed:1,ads:1,t:'Setup: wire every order into Accipiter',
+  p:s=>{const L=calc(s).setup;return L<5000?`${usd(L)} one-time · ${Math.round((1-L/5000)*100)}% off the $5,000 list price, based on the size of the plan`:'$5,000 one-time';},
+  d:()=>'SOW #7220 already sets up the store\'s analytics. This adds what advertising needs on top: the Meta pixel and Conversions API, Google Ads conversions, creator links and promo codes, and Klaviyo, all piped into Accipiter. From day one, Accipiter sees every order and the ad or creator that made it.',
+  ex:()=>`<figure><div class="stack"><div>SWAASA Shopify checkout<span>ORDER</span></div><div class="ar">↓</div><div>GA4 + Google Tag Manager<span>SOURCE OF TRUTH</span></div><div class="ar">↓</div><div>Creator links + promo codes<span>WHO SENT THE ORDER</span></div><div class="ar">↓</div><div>Meta, Google, Amazon<span>CONVERSIONS SENT BACK</span></div><div class="ar">↓</div><div class="acc-node">Accipiter<span>SEES EVERY ORDER · STEERS THE BUDGET</span></div></div></figure>${NEED}`},
+ {g:'The foundation',k:'shoot',fixed:1,t:'Catalog photography: SOW #7266',
+  p:s=>{const c=CAT[s.cat]||CAT[48];return `${usd(c.p)} one-time · ${c.name}, ${c.img} finished images, as quoted in SOW #7266`;},
+  d:s=>`The store can't launch with empty tiles. Mason photographs the actual products: one catalog image per SKU, 6 close-ups of the weave and construction, 4 bedroom photographs across two bed setups, and 4 AI-assisted lifestyle variations built from those photographs without changing the product. Still photography for digital use only. Video, talent and out-of-home usage aren't included.<div class="medsel" role="group" aria-label="Catalog package">${[24,48].map(v=>`<button type="button" data-cat="${v}" aria-pressed="${(s.cat||48)===v}">${v} SKUs · ${usd(CAT[v].p)}</button>`).join('')}</div>`,
+  ex:()=>`<figure><img class="pimg" src="${D}/floof-9.jpg" alt="A person holding a green bouclé pillow in a field under a rainbow" loading="lazy" style="aspect-ratio:4/5"><figcaption>Imagery from Mason's work with FLOOF, a luxury pillow brand.</figcaption></figure>${NEED}`},
+ {g:'The foundation',k:'media',fixed:1,ads:1,t:'Meta and Google ads',
+  p:s=>!s.m?'No ads yet':`${usd(s.m)} a month of ad spend + a media fee of ${calc(s).band===3?'$3,500 or 4%':'$5,000 or 5%'} of spend, whichever is greater`,
+  d:s=>`Meta prospecting and retargeting, creator content run as partnership ads, plus Google Search, Shopping and Performance Max on bedding terms like "organic cotton sheets" and "cooling comforter." National from day one.<div class="medsel" role="group" aria-label="Monthly ad spend">${MEDIA.map(v=>`<button type="button" data-m="${v}" aria-pressed="${s.m===v}">${v?usd(v)+' a month':'No ads yet'}</button>`).join('')}</div>`,
+  ex:()=>`<div class="ugcstat" style="margin-top:12px"><b>$61</b> average cost per order <span>across every Mason home brand on Meta last holiday season</span></div>`,
+  after:()=>`<figure class="medtab"><div class="scroll"><table><thead><tr><th>Mason home-goods clients</th><th class="n">Spend</th><th class="n">Orders</th><th class="n">Cost per order</th></tr></thead><tbody>
+   <tr><td>A newer luxury home brand, the closest match to yours</td><td class="n">$111,683</td><td class="n">806</td><td class="n">$139</td></tr>
+   <tr><td>A heritage textile and print brand</td><td class="n">$161,194</td><td class="n">2,051</td><td class="n">$79</td></tr>
+   <tr><td>An established luxury home-decor brand</td><td class="n">$321,537</td><td class="n">6,472</td><td class="n">$50</td></tr>
+   <tr class="tot"><td>All Mason home brands</td><td class="n">$714,396</td><td class="n">11,755</td><td class="n">$61</td></tr>
+  </tbody></table></div><figcaption>Meta ads run by Mason, Nov 1, 2025 to Jan 2, 2026, as reported by Meta. The $139 is where the base case starts.</figcaption></figure>`},
+ {g:'The foundation',k:'creative',sub:1,t:'Performance creative',
+  p:s=>`${Math.round(4*s.m/5000)} new ads a month at $500 each`,
+  d:()=>'Short, fast-turn ads cut from the shoot, the brand library and creator videos: statics, carousels and 9:16 video. Four new ads for every $5,000 of spend keeps them from going stale. These are the supporting ads, not the whole personality of the brand. That\'s what the brand content library is for.',
+  ex:()=>`<div class="crv"><figure><video class="v45" src="roam-video.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>Video from Mason's work with ROAM Luggage.</figcaption></figure><figure><img class="ban" src="${D}/floof-6.jpg" alt="A person with a cherry for a head holding an embroidered pillow against a blue sky" loading="lazy"><figcaption>A FLOOF ad from Mason's creative program. The top variations ran at about 6× return on ad spend.</figcaption></figure></div>`},
+ {g:'The foundation',k:'mgmt',fixed:1,ads:1,t:'Weekly optimization and monthly reporting',
+  p:()=>'Included in the media fee',
+  d:()=>'A Mason team on the account every week, and a monthly report against the targets: orders, cost per order and return on ad spend.',
+  ex:()=>`<figure><img class="rep" src="${D}/report-forecast.jpg" alt="Accipiter end-of-month forecast: a written summary, spend pacing bars by campaign type, and a forecast table" loading="lazy"><figcaption>The end-of-month forecast in Accipiter, Mason's own software: where spend and orders will land, in plain English. Client numbers blurred.</figcaption></figure>`},
+
+ {g:'Runs on Accipiter · with ads',k:'accl',fixed:1,ads:1,t:'Accipiter: the software that runs your account',
+  p:()=>'Included with any ad plan, at no extra charge',
+  d:()=>'Mason ran ads for 18 years, then built Accipiter to do what no agency team can do by hand: watch every dollar, every ad and every order, every day. It paces your budget daily, tells us which ads are tiring before results drop, ties every change we make to what happened next, and forecasts the month before it ends.',
+  ex:()=>`<ul class="accf"><li><b>Daily pacing</b>Spend steered toward the monthly goal every day, not fixed at month end.</li><li><b>Change log</b>Every change we make, tied to what happened to orders after it.</li><li><b>Creative fatigue</b>Flags ads losing steam and the ones ready to scale.</li><li><b>Forecast</b>Where spend, orders and revenue will land this month.</li><li><b>Ask Accipiter</b>Ask any question about your results and get an answer from your own data.</li></ul><figure style="margin-top:14px"><img class="rep" src="${D}/report-fatigue.jpg" alt="Accipiter creative fatigue chart: click-through rate by ad over 120 days, with lists of winners, fatigued ads and replacement candidates" loading="lazy"><figcaption>The creative fatigue review: which ads to keep, which to rotate out and which to scale up.</figcaption></figure>`},
+
+ {g:'Content that lasts',k:'brand',t:'Brand content library',
+  p:s=>{const r=calc(s);return r.d?`${usd(19200*(1-r.d))} one-time · 15% off`:'$19,200 one-time';},
+  d:()=>'What SOW #7266 leaves out: a styled lifestyle and video day with talent. A season of premium content that SWAASA posts as its own on Instagram and the site: about 30 finished photographs and 6 short films about breath, the weave and the mill, edited from the shoot. It lasts months, not a four-week ad cycle, and it gives the ads something better to point to. Modeled as a 15% lower cost per order.',
+  ex:()=>`<figure><img class="pimg" src="${D}/floof-6.jpg" alt="Editorial image of an embroidered pillow against a blue sky" loading="lazy" style="aspect-ratio:1;object-position:center 30%"><figcaption>Editorial-style imagery from Mason's work with FLOOF: the kind of picture a brand keeps posting for a season.</figcaption></figure>`},
+ {g:'Content that lasts',k:'org',t:'Organic social',
+  p:()=>'$2,500 a month',
+  d:()=>'Mason plans and publishes the SWAASA Instagram and TikTok calendar from the brand library, answers comments and reposts the best creator content. Not counted in the order targets.',
+  ex:()=>`<figure><ol class="flow"><li><b>Mon</b>The weave, close up: why gauze breathes</li><li><b>Wed</b>A creator's night with the cooling comforter</li><li><b>Fri</b>From the mill: a 1957 photograph and the story behind it</li><li><b>Sun</b>A short film from the brand library</li></ol><figcaption>A sample week.</figcaption></figure>${NEED}`},
+
+ {g:'Let other people sell it',k:'aff',t:'Creator and affiliate program',
+  p:()=>'$3,000 a month + 15% commission per order',
+  d:()=>'50+ creators across the country, about a third in New York, seeded with product, posting on launch day and paid by commission. TikTok seeding leads with the cooling comforter. The best videos become partnership ads. Modeled at 30 orders a month. Product and shipping for about 60 seeding kits are on you.',
+  ex:()=>`<div class="ugcstat"><b>~3.6×</b> return <span>on a five-hour Black Friday live shopping stream Mason ran this year for a luggage brand</span></div><div class="prow" style="margin-top:14px">${phone('','I stopped kicking the covers off','@sleep.hacks','Cooling comforter, 30 nights in')}${phone('o2','My 400 sq ft bedroom reset','@small.space.ny','Gauze in sage')}</div>`,
+  after:()=>`<div class="arch">${ARCH.map(a=>`<div><b>${a[0]}</b><span>${a[1]} · Fits: ${a[2]}</span><p>${a[3]}</p></div>`).join('')}</div><p class="hint">The kinds of creators we'd recruit first. None have been contacted; fit, rates and availability get vetted with you.</p>`},
+ {g:'Let other people sell it',k:'amz',t:'Amazon',
+  p:()=>'$2,500 a month',
+  d:()=>'Listings, A+ content built from the shoot, Sponsored Products and the Amazon affiliate program, managed in the same weekly rhythm as Meta and Google. Needs a SWAASA listing or storefront at launch. Amazon media is billed separately and isn\'t counted in the targets.',
+  ex:()=>NEED},
+
+ {g:'Keep customers coming back',k:'email',t:'Email, SMS and reviews',
+  p:()=>'$3,000 one-time build + $1,500 a month',
+  d:()=>'A waitlist before launch, welcome flows with a founding-member offer, and a reviews program, so the first buyers become the proof for the next ones. Sheets wear out and guests need a set, so the second order is the cheapest one. Tools run about $300 to $500 a month.',
+  ex:()=>`<figure><ol class="flow"><li><b>Pre-launch</b>Join the waitlist → first look and founding-member pricing</li><li><b>Day 0</b>Left checkout → a reminder with a close-up of the weave</li><li><b>Day 21</b>Three weeks of sleep → ask for a review and a photo</li><li><b>Month 6</b>Time for a second set → the matching duvet or a new color</li></ol><figcaption>The four flows we'd build first. Not counted in the order targets.</figcaption></figure>${NEED}`},
+
+ {g:'Get found without paying',k:'seo',t:'SEO and AI search visibility',
+  p:()=>'$3,000 a month',
+  d:()=>'Content and product-feed work so SWAASA ranks on its own for "GOTS certified sheets" and "best cooling comforter," and gets named when people ask ChatGPT or Google\'s AI for bedding advice. Builds on the launch SEO in SOW #7220.',
+  ex:()=>`<figure><img class="pimg" src="${D}/Dagne-Bannersw.jpg" alt="Dagne Dover bag product banners" loading="lazy" style="aspect-ratio:16/10"><figcaption>Mason's Google Shopping optimization for Dagne Dover: purchases up 156% in the categories we optimized.</figcaption></figure>`},
+
+ {g:'Make New York notice',k:'film',t:'A :30 and :15 campaign film',
+  p:()=>'$90,000 one-time',
+  d:()=>'A two-day New York production with talent, cleared for TV, out-of-home and social, with every cutdown. Its cost counts toward your plan size, which unlocks 15% off everything Mason charges.',
+  ex:()=>`<figure><video class="lewis" src="${LEWIS}" controls muted playsinline preload="metadata"></video><figcaption>Mason's commercial work for Lewis University. Yours would be made the same way:</figcaption></figure><ol class="phases">${PHASES.map(p=>`<li><b>${p[0]}</b>${p[1]}</li>`).join('')}</ol>`},
+ {g:'Make New York notice',k:'nyc',t:'New York launch flight: CTV, out-of-home and wheatpaste',
+  p:()=>`${usd(NYC_MEDIA)} of media over 8 weeks, one-time`,
+  d:s=>`Connected TV in priority New York ZIP codes, plus transit, street and wild posting concentrated in two or three neighborhoods, all live in launch week. Below this level the placements are too scattered to be noticed. Meta and Google capture the demand nationally. Modeled as a 20% lift on paid orders while it runs.${s.film?'':' <b>Needs the campaign film.</b>'}`,
+  ex:()=>`<div class="two"><figure><img class="rep" src="${D}/dd-mntn.jpg" alt="Dagne Dover backpack being packed on a bed" loading="lazy"><figcaption>Dagne Dover on connected TV, a Mason program with MNTN: about 9× return on ad spend.</figcaption></figure><figure><video class="rep" src="${D}/lewis-led.mp4" autoplay muted loop playsinline preload="metadata" style="aspect-ratio:1632/476;background:#000"></video><img class="rep" style="margin-top:8px" src="${D}/ohare-led.jpg" alt="Lewis University ad on the giant LED wall over an O'Hare escalator" loading="lazy"><figcaption>Out-of-home Mason made for Lewis University on the LED wall at Chicago O'Hare.</figcaption></figure></div>`},
+ {g:'Make New York notice',k:'pop',t:'New York launch pop-up',
+  p:s=>{const r=calc(s);return r.d?`${usd(20000*(1-r.d))} one-time to plan and run it · 15% off`:'$20,000 one-time to plan and run it';},
+  d:()=>'Two days in launch week where New Yorkers can touch the sheets, with content captured for creators and ads. Venue, build and staffing run about $30,000 to $50,000, paid directly to the vendors.',
+  ex:()=>NEED}
+];
+const TITLE=Object.fromEntries(EL.map(e=>[e.k,e.t]));
+
+/* ---------- state ---------- */
+let SEL={a:{...PRESET.a},b:{...PRESET.b},c:{...PRESET.c}};
+try{const v=JSON.parse(localStorage.getItem('pc-sel')||'null');if(v&&v.a&&v.b&&v.c){['a','b','c'].forEach(t=>{KEYS.forEach(k=>{if(v[t][k]===undefined)v[t][k]=PRESET[t][k];});if(!CAT[v[t].cat])v[t].cat=PRESET[t].cat;if(!MEDIA.includes(v[t].m))v[t].m=PRESET[t].m;v[t].t=t;});SEL=v;}}catch(e){}
+const save=()=>{try{localStorage.setItem('pc-sel',JSON.stringify(SEL));}catch(e){}};
+let cur=null;
+const same=(x,y)=>x.m===y.m&&x.cat===y.cat&&KEYS.every(k=>!!x[k]===!!y[k]);
+const good=r=>r.roas>=1;
+
+const lede=(r,lbl)=>r.ads||r.aff?`<div class="lede"><div class="en">${num(r.orders)}<small> target orders a month</small></div><div class="cpe"><b style="color:${good(r)?'var(--lime)':'var(--org)'}">${num(r.roas,1)}×</b> target return on ad spend · ${usd(r.cpoAll)} ${lbl}</div></div>`:`<div class="lede"><div class="en">${r.cat.img}<small> finished product images</small></div><div class="cpe">Every launch tile filled, ready for ads whenever you are</div></div>`;
+const price=(r,c)=>r.monthly?`<div class="${c}">${usd(r.monthly)}<small> a month</small></div><div class="ot">+ <b>${usd(r.oneTime)}</b> one-time · <b>${usd(r.year)}</b> in year one</div>`:`<div class="${c}">${usd(r.oneTime)}<small> one-time</small></div><div class="ot">No monthly fees</div>`;
+/* ---------- cards ---------- */
+function cards(){
+ $('#cards').innerHTML=['a','b','c'].map(t=>{
+  const r=calc(PRESET[t]),P=PRESET[t];
+  const A=P.m>0,inc=[['shoot',1],['setup',A],['media',A],['creative',P.creative&&A],['accl',A],['brand',P.brand],['org',P.org],['aff',P.aff],['amz',P.amz],['email',P.email],['seo',P.seo],['film',P.film],['nyc',P.nyc],['pop',P.pop]];
+  return `<div class="tcw${t==='b'?' reco':''}"><button type="button" class="tc" data-t="${t}" aria-haspopup="dialog">
+   <div><div class="nm">${META[t].name}${t==='b'?' <i class="rec">Recommended</i>':''}</div><div class="sb">${META[t].sub}</div></div>
+   ${lede(r,'ad cost per order')}
+   <div class="prw">${price(r,'pr')}</div>
+   <span class="go">See everything in ${META[t].name} →</span>
+  </button><div class="peek" aria-hidden="true"><ul>${inc.map(([k,on])=>`<li class="${on?'':'no'}"><i>${on?'✓':'–'}</i>${TITLE[k]}</li>`).join('')}</ul><p>Click to open, change and price it.</p></div></div>`;}).join('');
+}
+
+/* ---------- pop-up ---------- */
+function subEl(e,s){const on=!!s[e.k];return `<details class="sub${on?'':' off'}" open><summary><span class="t">${e.t}</span><span class="p">${e.p(s)}</span></summary><div class="subb"><div><div class="eh"><input type="checkbox" id="k-${e.k}" data-k="${e.k}" ${on?'checked':''}><label for="k-${e.k}"><span class="t">Include performance creative</span></label></div><div class="d">${e.d(s)}</div><div class="ni">Not included</div></div><div class="ex">${e.ex(s)}</div></div></details>`;}
+function menu(){
+ const t=cur,s=SEL[t];
+ $('#md-t').textContent=META[t].name+(same(s,PRESET[t])?'':' · your version');
+ document.querySelectorAll('#md-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+ let g='',h='';
+ EL.forEach(e=>{
+  if(e.sub)return;
+  if(e.g!==g){h+=(g?'</section>':'')+`<section class="grp"><h3>${e.g}</h3>`;g=e.g;}
+  const dis=e.k==='nyc'&&!s.film, on=e.fixed?(e.k==='media'||!e.ads||s.m>0):(!!s[e.k]&&!dis);
+  h+=`<article class="el${on?'':' off'}${dis?' dis':''}"><div><div class="eh">${e.fixed?'':`<input type="checkbox" id="k-${e.k}" data-k="${e.k}" ${on?'checked':''} ${dis?'disabled':''}>`}<label ${e.fixed?'':`for="k-${e.k}"`}><span class="t">${e.t}</span><span class="p">${e.p(s)}</span></label>${e.fixed?`<span class="every">${e.ads&&e.k!=='media'?'With ads':'Every tier'}</span>`:''}</div><div class="d">${e.d(s)}</div><div class="ni">Not included</div></div><div class="ex">${e.ex(s)}</div>${e.after?`<div class="ex" style="grid-column:1/-1">${e.after(s)}</div>`:''}${e.k==='media'&&s.m?subEl(EL.find(x=>x.k==='creative'),s):''}</article>`;
+ });
+ $('#menu').innerHTML=h+'</section>';
+ receipt();
+}
+function receipt(){
+ const t=cur,s=SEL[t],r=calc(s),custom=!same(s,PRESET[t]);
+ const rows=[
+  ...(r.ads?[['Meta and Google ad spend',r.media],['Media fee',r.feeRaw]]:[]),
+  ...(r.assets?[[`Performance creative (${r.assets} ads)`,r.creativeRaw]]:[]),
+  ...r.addons,
+  ...(r.discMo?[[r.d?'15% off everything Mason charges':'10% off add-ons',-r.discMo,'disc']]:[]),
+  ...(r.comm?[['Creator commissions, on orders only',r.comm]]:[])];
+ const ones=[...(r.setup?[['Setup',r.setup]]:[]),[`Catalog photography, SOW #7266 (${r.s.cat||48} SKUs)`,r.catP],...r.ones.map(x=>[x[0],x[1]*(1-r.d)]),...(r.nycMedia?[['New York flight media (8 weeks)',r.nycMedia]]:[])];
+ $('#rcpt').innerHTML=`<div class="lb">${custom?'Your version, starting from '+META[t].name:META[t].name+' as proposed'}</div>
+  ${lede(r,'per order')}
+  <div class="prw">${price(r,'mo')}</div>
+  <div class="det"><table><tbody>${rows.map(x=>`<tr class="${x[2]||''}"><td>${x[0]}</td><td class="n">${x[1]<0?'−'+usd(-x[1]):usd(x[1])}</td></tr>`).join('')}
+   ${r.monthly?`<tr class="tot"><td>A month</td><td class="n">${usd(r.monthly)}</td></tr>`:''}
+   ${ones.map(x=>`<tr class="sub"><td>${x[0]}, one-time</td><td class="n">${usd(x[1])}</td></tr>`).join('')}
+  </tbody></table>
+  <p class="band"${r.ads?'':' hidden'}>${r.band===3?'Top discount level: setup $3,750 and 15% off everything Mason charges.':`Add ${usd(r.next)} a month in Mason fees to unlock ${r.band===1?'a $4,250 setup and 10% off add-ons':'a $3,750 setup and 15% off everything Mason charges'}.`}</p>
+  <p class="hint">${!r.ads&&!r.aff?'No ads in this version, so no order targets. Add ads above to see them.':''}${r.ads||r.aff?'':'<!--'}${num(r.paid)} orders from ads at about ${usd(r.cpo)} each${r.aff?`, plus ${r.aff} from creators`:''}, at a $${AOV} average order. Targets, not guarantees.${r.ads||r.aff?'':'-->'}${r.lift?` About ${num(r.lift)} more a month while the New York flight runs.`:''}</p></div>
+  ${custom?`<button type="button" class="rs" id="rs">Reset to ${META[t].name} as proposed</button>`:''}
+  <div class="share"><a class="send" id="send" href="${mailHref(t)}">Send my version to Mason</a><button type="button" class="copy" id="copy">Copy a link to this version</button><p class="hint" id="copied" aria-live="polite">The link keeps every choice above, so anyone you send it to sees the same version.</p></div>`;
+}
+const MAILTO='';/* set the To address here */
+const pickStr=s=>[s.t,s.m,KEYS.filter(k=>s[k]).join('.')||'none',scen,s.cat||48].join('-');
+function parsePick(v){
+ const [t,m,ks,sc,ct]=(v||'').split('-');
+ if(!['a','b','c'].includes(t))return null;
+ const o={t,m:MEDIA.includes(+m)?+m:20000,cat:CAT[+ct]?+ct:48};
+ KEYS.forEach(k=>o[k]=0);
+ (ks||'').split('.').forEach(k=>{if(KEYS.includes(k))o[k]=1;});
+ if(!o.film)o.nyc=0;
+ return {o,sc:SCEN[sc]!==undefined?sc:null};
+}
+const linkFor=t=>location.origin+location.pathname+'?pick='+pickStr(SEL[t])+'#tier-'+t;
+function mailHref(t){
+ const s=SEL[t],r=calc(s),custom=!same(s,PRESET[t]);
+ const inc=[],out=[];
+ EL.forEach(e=>{if(e.ads&&!s.m)out.push(e.t);else if(e.fixed||(s[e.k]&&!(e.k==='nyc'&&!s.film)))inc.push(e.t);else out.push(e.t);});
+ const L=['Hi Mason team,','',`Here's the version of the SWAASA launch plan I'd like to talk about.`,'',
+  `Starting from: ${META[t].name}${custom?' (my version)':' as proposed'}`,
+  `Monthly: ${usd(r.monthly)}`,`One-time: ${usd(r.oneTime)}`,`Year one: ${usd(r.year)}`,
+  `Target orders a month: ${num(r.orders)} (at ${usd(SCEN[scen])} per order before the brand library)`,'',
+  'Included:',...inc.map(x=>'- '+x),'',...(out.length?['Not included:',...out.map(x=>'- '+x),'']:[]),
+  'See it: '+linkFor(t),'',''];
+ return 'mailto:'+MAILTO+'?subject='+encodeURIComponent(`SWAASA launch: my version of ${META[t].name}`)+'&body='+encodeURIComponent(L.join('\n'));
+}
+function applyPick(){
+ let q=null;try{q=new URLSearchParams(location.search).get('pick');}catch(e){}
+ if(!q)return;
+ const p=parsePick(q);
+ if(p){SEL[p.o.t]=p.o;save();if(p.sc){scen=p.sc;document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===scen));}}
+ history.replaceState(null,'',location.pathname+(location.hash||(p?'#tier-'+p.o.t:'')));
+}
+function openTier(t,push=true){
+ cur=t;menu();
+ const md=$('#md');if(!md.open)md.showModal();
+ $('.md-sc').scrollTop=0;
+ if(push&&location.hash!=='#tier-'+t)history.replaceState(null,'','#tier-'+t);
+}
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.tc');if(b)openTier(b.dataset.t);});
+$('#md-x').addEventListener('click',()=>$('#md').close());
+$('#md').addEventListener('close',()=>{if(location.hash.startsWith('#tier-'))history.replaceState(null,'','#tiers');const b=document.querySelector('.tc[data-t="'+cur+'"]');b&&b.focus();});
+$('#md').addEventListener('click',e=>{if(e.target===$('#md'))$('#md').close();});
+$('#md-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openTier(b.dataset.t);});
+$('#menu').addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(!i)return;SEL[cur][i.dataset.k]=i.checked?1:0;save();const y=$('.md-sc').scrollTop;menu();$('.md-sc').scrollTop=y;const ni=document.getElementById(i.id);ni&&ni.focus({preventScroll:true});});
+$('#menu').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c){SEL[cur].cat=+c.dataset.cat;save();const y=$('.md-sc').scrollTop;menu();$('.md-sc').scrollTop=y;return;}const b=e.target.closest('[data-m]');if(!b)return;SEL[cur].m=+b.dataset.m;save();const y=$('.md-sc').scrollTop;menu();$('.md-sc').scrollTop=y;});
+$('#rcpt').addEventListener('click',e=>{if(e.target.id==='rs'){SEL[cur]={...PRESET[cur]};save();menu();}
+ if(e.target.id==='copy'){const u=linkFor(cur),done=()=>{$('#copied').textContent='Link copied. Paste it anywhere.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>window.prompt('Copy this link:',u));else window.prompt('Copy this link:',u);}});
+$('#scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scen=b.dataset.s;document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards();pillars();if($('#md').open)menu();});
+
+/* ---------- steps ---------- */
+function show(){
+ const h=(location.hash||'#problem').slice(1);
+ const step=h==='research'?'r':h==='pillars'?'2':(h==='tiers'||h.startsWith('tier-'))?'3':'1';
+ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.id==='s'+step));
+ document.querySelectorAll('.steps0 a').forEach(a=>a.setAttribute('aria-current',a.dataset.step===step?'step':'false'));
+ const t=h.replace('tier-','');
+ if(!h.startsWith('tier-')&&$('#md').open)$('#md').close();
+ if(h.startsWith('tier-')&&['a','b','c'].includes(t)&&!($('#md').open&&cur===t))openTier(t,false);
+}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h.startsWith('tier-'))window.scrollTo(0,0);show();});
+
+function pillars(){
+ const r=calc(PRESET.b),impr=r.media/CPM*1000;
+ const P=[
+  ['Pillar 1','Give people something worth stopping for',`${r.assets} + 36`,'new ads a month, plus a season of brand content (about 30 photographs and 6 short films) that SWAASA posts as its own',
+   `<p>A stranger decides in a second whether a bedding brand is premium. Today there's nothing to show them. One shoot fixes the store, and the brand library gives Instagram and the site something that lasts longer than an ad.</p><ul><li>Every launch SKU on white, in white, sand and sage</li><li>Bedroom scenes and close-ups of the weave</li><li>Short films about breath, the fabric and the mill</li><li>Fast-turn ads cut from all of it</li></ul>`],
+  ['Pillar 2','Put SWAASA in front of the right people',`${num(Math.floor(impr/10000)*10000)}+`,'paid impressions a month, at the cost per thousand Mason paid for luxury home brands on Meta last holiday season, plus 50+ creators posting',
+   `<p>Creators make the first introduction, because people trust a person in their own bed more than a brand's ad. Meta and Google follow up with everyone who showed interest, and Amazon catches the people who shop there first.</p><ul><li>50+ creators, TikTok seeding for the cooling comforter</li><li>Meta prospecting, retargeting and partnership ads</li><li>Google Search, Shopping and Performance Max</li><li>Amazon listings and the Amazon affiliate program</li></ul>`],
+  ['Pillar 3','Turn first orders into repeat customers',`${num(r.orders)}`,`target orders a month, about ${usd(r.rev)} in sales at a ${num(r.roas,1)}× return on ad spend. The strong case is the shot at 2×. The next page shows different ways to get there.`,
+   `<p>Track every order back to the creator, ad or search that produced it, and move budget to what sells. Then make the second order easy.</p><ul><li>Every order tied to its source in Accipiter</li><li>A waitlist and a founding-member offer before launch</li><li>Reviews and photos from the first buyers</li><li>A second-set offer when it's time</li></ul>`]
+ ];
+ const seats=n=>Array.from({length:16},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('');
+ const wk=Math.round(r.orders/4.3/2);
+ const IL=[
+  `<div class="illo"><img class="pimg" src="${D}/floof-6.jpg" alt="" loading="lazy" style="aspect-ratio:16/10;object-position:center 35%"><p class="hint" style="margin:0">Imagery from Mason's work with FLOOF, a luxury pillow brand. SWAASA's would be shot around breath and calm.</p></div>`,
+  `<div class="illo"><div class="serp"><div class="q">organic cotton sheets gots certified</div><div class="sp">Sponsored · swaasa.com</div><div class="t">Breathable Organic Cotton Sheets | SWAASA</div><div class="d">GOTS-certified gauze and linen from our own mill. White, sand and sage, in queen and king.</div><div class="o"><div></div><div style="width:70%"></div></div></div>
+   <div class="prow">${phone('','I stopped kicking the covers off','@sleep.hacks','Cooling comforter, 30 nights in')}${phone('o2','What GOTS on a sheet set means','@slow.home','From a mill I visited')}</div></div>`,
+  `<div class="illo"><div class="starts">${['Month 1','Month 2','Month 3'].map((m,i)=>`<div><b>${m}</b><div class="seats">${seats(Math.min(16,Math.round(wk*[.5,.8,1][i])))}</div><div class="goal">each square ≈ 2 orders a week</div></div>`).join('')}</div><p class="hint" style="margin:0">Tier B at the base case, ramping while the ads learn and the creator posts land.</p></div>`
+ ];
+ $('#pillars-list').innerHTML=P.map((p,i)=>`<article class="pillar"><div><p class="pn">${p[0]}</p><h2>${p[1]}</h2><div class="fig0">${p[2]}<small>${p[3]}</small></div><div style="margin-top:18px">${p[4]}</div></div>${IL[i]}</article>`).join('');
+}
+
+try{if(!sessionStorage.getItem('pc-opened')){sessionStorage.setItem('pc-opened','1');navigator.sendBeacon('/api/proposal-open',JSON.stringify({p:location.pathname,pick:new URLSearchParams(location.search).get('pick')||''}))}}catch(e){}
+applyPick();cards();pillars();show();
+}
+</script>
+</body>
+</html>

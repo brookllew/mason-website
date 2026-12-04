@@ -160,9 +160,69 @@ function proxyToWordPress(req, res) {
   req.pipe(upstream);
 }
 
+// --- Private proposal pages: Slack ping when one is opened ---
+// The page itself sends a beacon from JS, so link previewers (Slack, iMessage,
+// Gmail scanners) that fetch the HTML but never run scripts don't trigger it.
+const PROPOSALS = {
+  '/f116d58c4b1a394cb2efa98c': 'SNHU Professional Skills proposal',
+  '/97366350eb26e9565ff6af0d': 'Pacific Cotton (SWAASA) go-to-market proposal',
+};
+const ALERT_CHANNEL = process.env.PROPOSAL_ALERT_CHANNEL || 'UJFBER41Y'; // Brook (DM)
+const recentOpens = new Map(); // ip|page -> last ping time; one ping per 30 min
+
+function deviceOf(ua) {
+  if (/iPhone/.test(ua)) return 'iPhone';
+  if (/iPad/.test(ua)) return 'iPad';
+  if (/Android/.test(ua)) return 'Android';
+  if (/Macintosh/.test(ua)) return 'Mac';
+  if (/Windows/.test(ua)) return 'Windows';
+  return 'unknown device';
+}
+
+function pingSlack(text) {
+  const token = process.env.SLACK_BOT_TOKEN;
+  if (!token) return console.log('[proposal-open] no SLACK_BOT_TOKEN:', text);
+  const body = JSON.stringify({ channel: ALERT_CHANNEL, text });
+  const r = https.request({
+    hostname: 'slack.com', path: '/api/chat.postMessage', method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8', Authorization: `Bearer ${token}`, 'Content-Length': Buffer.byteLength(body) },
+  }, (up) => {
+    let out = '';
+    up.on('data', (c) => (out += c));
+    up.on('end', () => { try { if (!JSON.parse(out).ok) console.log('[proposal-open] slack error:', out); } catch (e) { console.log('[proposal-open] slack bad response'); } });
+  });
+  r.on('error', (e) => console.log('[proposal-open] slack request failed:', e.message));
+  r.end(body);
+}
+
+function handleProposalOpen(req, res) {
+  let raw = '';
+  req.on('data', (c) => { if (raw.length < 2000) raw += c; });
+  req.on('end', () => {
+    res.writeHead(204);
+    res.end();
+    let d = {};
+    try { d = JSON.parse(raw); } catch (e) { return; }
+    const page = String(d.p || '').replace(/\.html$/, '').replace(/\/$/, '');
+    const label = PROPOSALS[page];
+    if (!label) return;
+    const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    const key = ip + '|' + page;
+    const now = Date.now();
+    if (recentOpens.has(key) && now - recentOpens.get(key) < 30 * 60 * 1000) return;
+    recentOpens.set(key, now);
+    const time = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+    const pick = String(d.pick || '').slice(0, 80);
+    const how = pick ? ` from a shared plan link (Tier ${pick.charAt(0).toUpperCase()})` : '';
+    pingSlack(`:eyes: ${label} opened${how} · ${time} ET · ${deviceOf(String(req.headers['user-agent'] || ''))}`);
+  });
+}
+
 http.createServer((req, res) => {
   let url = req.url.split('?')[0];
   try { url = decodeURIComponent(url); } catch (e) { /* leave url as-is on malformed input */ }
+
+  if (req.method === 'POST' && url === '/api/proposal-open') return handleProposalOpen(req, res);
 
   // 1. Paths WordPress always owns (blog index, archives, wp-admin, media).
   if (WP_ORIGIN_HOST && isWordPressPath(url)) {
