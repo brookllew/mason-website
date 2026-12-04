@@ -354,6 +354,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 .pimg{width:100%;display:block;border-radius:10px;object-fit:cover}
 
 .bnr{display:flex;gap:10px;align-items:flex-start;margin-top:12px;flex-wrap:wrap}.bnr img{border-radius:6px;border:1px solid var(--line);height:180px;width:auto;max-width:100%;object-fit:contain}
+.fdr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fdr video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
 </style>
 </head>
 <body>
@@ -622,7 +623,7 @@ const EL=[
  {g:'Content that lasts',k:'brand',t:'Brand content library',
   p:s=>{const r=calc(s);return r.d?`${usd(19200*(1-r.d))} one-time · 15% off`:'$19,200 one-time';},
   d:()=>'What SOW #7266 leaves out: a styled lifestyle and video day with talent. A season of premium content that SWAASA posts as its own on Instagram and the site: about 30 finished photographs and 6 short films about breath, the weave and the mill, edited from the shoot. It lasts months, not a four-week ad cycle, and it gives the ads something better to point to. Modeled as a 15% lower cost per order.',
-  ex:()=>`<div class="crv"><figure><video class="v45" src="${D}/dvkap-brand.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>Brand film Mason made for D.V. Kap, a home textiles brand.</figcaption></figure><figure><img class="ban" src="${D}/dvkap-pillow.jpg" alt="A model in sunglasses holding a large patterned D.V. Kap pillow in front of the sea" loading="lazy" style="aspect-ratio:4/5;object-fit:cover"><figcaption>D.V. Kap editorial imagery. FLOOF's ran the same way: pictures a brand keeps posting for a season.</figcaption></figure></div>`},
+  ex:()=>`<figure><div class="fdr">${['one-textile-can-completely-change','blue-fluffy','50-years-short'].map((v,i)=>`<video src="${D}/${v}.mp4" ${i?'controls':'autoplay loop'} muted playsinline preload="metadata"></video>`).join('')}</div><figcaption>The "Factory founder" series Mason makes for FLOOF: the founder answers real customer questions from the factory floor. SWAASA's version comes from your mill: why gauze breathes, what GOTS means, how a sheet gets woven.</figcaption></figure><div class="crv" style="margin-top:12px"><figure><video class="v45" src="${D}/dvkap-brand.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>Brand film Mason made for D.V. Kap, a home textiles brand.</figcaption></figure><figure><img class="ban" src="${D}/dvkap-pillow.jpg" alt="A model in sunglasses holding a large patterned D.V. Kap pillow in front of the sea" loading="lazy" style="aspect-ratio:4/5;object-fit:cover"><figcaption>D.V. Kap editorial imagery. FLOOF's ran the same way: pictures a brand keeps posting for a season.</figcaption></figure></div>`},
  {g:'Content that lasts',k:'org',t:'Organic social',
   p:()=>'$2,500 a month',
   d:()=>'Mason plans and publishes the SWAASA Instagram and TikTok calendar from the brand library, answers comments and reposts the best creator content. Not counted in the order targets.',
