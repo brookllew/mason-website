@@ -353,6 +353,42 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 .arch b{display:block}.arch span{font:500 11px "DM Mono",monospace;color:var(--org)}.arch p{font-size:13px;color:#55554f;margin:6px 0 0;line-height:1.4}
 .pimg{width:100%;display:block;border-radius:10px;object-fit:cover}
 
+.keep{margin-top:22px}.keep h2{margin:0}
+.kin{display:flex;flex-wrap:wrap;gap:14px 28px;margin-bottom:18px}
+.kin label{display:grid;gap:4px;font-size:14px;color:#3d3d39;max-width:190px;margin:0}
+.kin label span{font:400 22px "Playfair Display",Georgia,serif;color:var(--ink)}
+.kf{display:inline-flex;align-items:baseline;gap:2px;background:#fff;border:1px solid #b9b5a8;border-radius:6px;padding:6px 10px;width:max-content;cursor:text}
+.kf:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px rgba(60,110,70,.15)}
+.kin input[type=number]{font:inherit;width:72px;border:0;background:transparent;padding:0;outline:none;color:var(--ink)}
+.kconv{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.kpre{display:grid;gap:8px;align-content:start;padding-top:22px}.kpre .seg button{white-space:nowrap;padding:0 12px}
+.kcpo{margin:0;font-size:14px;color:#3d3d39}.kcpo b{font:400 22px "Playfair Display",Georgia,serif;color:var(--ink)}
+.kin small{font-size:12px;color:var(--mute)}
+.ktw{overflow-x:auto}
+.ktab{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}
+.ktab th{text-align:right;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+.ktab th:first-child,.ktab td:first-child{text-align:left;padding-left:0}
+.ktab td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right;color:#3d3d39}
+.ktab td b{display:block;font:400 17px "Playfair Display",Georgia,serif;color:var(--ink)}
+.ktab td small{font-size:12px;color:var(--mute)}
+.ktab tr.tot td{border-top:2px solid var(--ink)}.ktab tr.tot td b{font-size:24px}
+.ktab .neg{color:var(--org)!important}
+.kch{position:relative;--c-media:#2f6fa3;--c-ops:#c99a1e;--c-cogs:#8a8478;--c-first:#5fb878;--c-rep:#1f6b3d;margin:30px 0 22px}
+.kch h3{font:600 17px "DM Sans",system-ui,sans-serif;margin:0}
+.klg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#3d3d39;margin-bottom:10px}
+.klg span{display:inline-flex;align-items:center;gap:6px}
+.klg i{width:10px;height:10px;border-radius:2px;display:inline-block}.klg i.ln{width:16px;height:2px;background:var(--ink);border-radius:1px}
+.kpan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kpan figure{margin:0;padding:12px;border:1px solid transparent;border-radius:10px}
+.kpan figure.reco{border-color:var(--lime);background:rgba(79,122,90,.07)}
+.kpan figcaption{font:500 13px "DM Sans",sans-serif;margin-bottom:4px}
+.kpan .kp{font-size:13px;color:#3d3d39;margin-top:6px}.kpan .kp b{font:400 20px "Playfair Display",Georgia,serif;color:var(--ink)}
+.kch svg{width:100%;height:auto;display:block;overflow:visible}
+.kch svg text{font-family:"DM Sans",system-ui,sans-serif;font-size:11px;fill:var(--mute)}
+.kch svg .lbl{fill:var(--ink);font-weight:500}
+.ktip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:12px;line-height:1.5;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.08);z-index:5;min-width:200px}
+.ktip b{font-weight:600}.ktip .r{display:flex;justify-content:space-between;gap:12px}.ktip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+@media(max-width:860px){.kpan{grid-template-columns:1fr}}
 .bnr{display:flex;gap:10px;align-items:flex-start;margin-top:12px;flex-wrap:wrap}.bnr img{border-radius:6px;border:1px solid var(--line);height:260px;width:auto;max-width:100%;object-fit:contain}
 .fdr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fdr video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
 </style>
@@ -477,6 +513,32 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
   <p class="lede jst">Tier A is the catalog photography from SOW #7266, then ads from launch using the same photos. Tiers B and C add a planned campaign, and the difference between them is how much planning the channels need. Open a tier to see every piece, with real Mason work for each. Uncheck what you don't want, add what you do, and the price and order targets update as you go.</p>
   <p class="tgt jst">Every order number on this page is a target built from Mason's own campaign data, not a guarantee. Results depend on the product, the prices, the photos and the site, and we'll report against these targets every month.</p>
   <div class="cards" id="cards"></div>
+  <section class="keep card" aria-labelledby="keep-h">
+   <h2 id="keep-h">What SWAASA keeps each month</h2>
+   <p class="hint" style="margin:6px 0 16px">Every number in the boxes is editable. Type yours and the whole page updates.</p>
+   <div class="kin kconv">
+    <label>Cost per click<span class="kf">$<input type="number" id="in-cpc" min="0.1" step="0.1" value="1.20"></span><small>What the ads pay for each visitor</small></label>
+    <label>Conversion rate<span class="kf"><input type="number" id="in-cvr" min="0.1" step="0.1" value="2.0">%</span><small>Share of visitors who buy</small></label>
+    <div class="kpre"><div class="seg" id="scen" role="group" aria-label="Scenario"><button data-s="low" aria-pressed="false">Cautious</button><button data-s="base" aria-pressed="true">Base</button><button data-s="high" aria-pressed="false">Strong</button></div><p class="kcpo">= <b id="o-cpo">$60</b> in ads per order</p></div>
+   </div>
+   <div class="kin">
+    <label>Average order<span class="kf">$<input type="number" id="in-aov" min="1" step="10" value="200"></span><small>A sheet set and pillowcases. Our working number until we have your prices</small></label>
+    <label>Margin<span class="kf"><input type="number" id="in-mg" min="0" max="100" step="1" value="65">%</span><small>What's left after making and shipping it. Higher because you own the mill</small></label>
+    <label>Orders per customer<span class="kf"><input type="number" id="in-rep" min="1" max="10" step="0.5" value="3"></span><small>Over three years: the first order, then a second set, a gift, a guest room</small></label>
+    <label>Remarketing<span class="kf"><input type="number" id="in-rm" min="0" max="90" step="5" value="25">%</span><small>Share of the ad budget spent on past buyers from year two</small></label>
+   </div>
+   <h3 style="font:600 17px 'DM Sans',sans-serif;margin:0 0 4px">A month at full pace, first orders only</h3>
+   <div class="ktw"><table class="ktab"><thead><tr><th></th><th>Tier A</th><th>Tier B</th><th>Tier C</th></tr></thead><tbody id="keep"></tbody></table></div>
+   <div class="kch">
+    <h3>Three years, with repeat orders</h3>
+    <p class="hint" style="margin:2px 0 10px">Year one is three months of planning and production, then nine months live. Repeat orders arrive over the two years after each first order. Same scale on all three.</p>
+    <div class="klg"><span><i style="background:var(--c-media)"></i>Ads</span><span><i style="background:var(--c-ops)"></i>Mason</span><span><i style="background:var(--c-cogs)"></i>Making and shipping (yours)</span><span><i style="background:var(--c-first)"></i>First orders</span><span><i style="background:var(--c-rep)"></i>Repeat orders</span><span><i class="ln"></i>Running profit</span></div>
+    <div class="kpan" id="kpan"></div>
+    <div class="ktip" id="ktip" hidden></div>
+   </div>
+   <div class="ktw"><table class="ktab"><thead><tr><th></th><th>Tier A</th><th>Tier B</th><th>Tier C</th></tr></thead><tbody id="keep3"></tbody></table></div>
+   <p class="hint" style="margin:12px 0 0">Repeat orders come from email, SMS and remarketing. Remarketing money comes out of the ad budget, so from year two there are fewer new customers. Organic social, SEO and Amazon aren't counted. Card fees, returns and taxes aren't counted either. Targets, not guarantees.</p>
+  </section>
 
   <details class="how card">
     <summary>How we set these targets</summary>
@@ -484,20 +546,17 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
       <div>
         <h3>The chain, one month at a time</h3>
         <ol class="steps">
-          <li><b>Ads buy orders.</b> The base case starts at $139 per order, what Mason's newest home brand paid on Meta last holiday season.</li>
+          <li><b>Ads buy orders.</b> The base case is $1.20 a click with 2% of visitors buying, about $60 an order. Mason's home brands averaged $61 an order on Meta last holiday season.</li>
           <li><b>A planned campaign makes the ads cheaper.</b> With campaign planning and production, the model lowers the cost per order by 15%.</li>
           <li><b>Creators sell on their own.</b> The creator program is modeled at 30 orders a month, paid at 15% commission.</li>
-          <li><b>Orders average $150.</b> That's our working number until we have your final prices.</li>
+          <li><b>Orders average $200,</b> a sheet set and pillowcases. That's our working number until we have your final prices.</li>
           <li><b>Nothing monthly starts until launch,</b> about month 4. Before then you pay only the one-time work: setup, the shoot, the brand library and any email build. First-12-month totals count 9 months of ads and fees.</li>
         </ol>
       </div>
       <div>
         <h3>Cost per order</h3>
-        <p>This is the least certain number, because SWAASA has no sales history yet. Switch it and every tier recalculates.</p>
-        <div class="seg" id="scen" role="group" aria-label="Cost per order scenario">
-          <button data-s="low" aria-pressed="false">Cautious $177</button><button data-s="base" aria-pressed="true">Base $139</button><button data-s="high" aria-pressed="false">Strong $79</button>
-        </div>
-        <p class="hint">Cautious is the newer home brand's first holiday with Mason. Base is the same brand a year later. Strong is the heritage textile brand. The New York flight is modeled as a 20% lift on paid orders while it runs, measured against the rest of the country. Organic social, SEO, Amazon and email aren't counted in the targets.</p>
+        <p>This is the least certain number, because SWAASA has no sales history yet. Change the cost per click or conversion rate above and every tier recalculates. Cautious is $1.40 a click at 1.6%, about $87 an order. Strong is $1.00 a click at 2.5%, about $40.</p>
+        <p class="hint">The New York flight is modeled as a 20% lift on paid orders while it runs, measured against the rest of the country. Organic social, SEO, Amazon and email aren't counted in the targets.</p>
       </div>
     </div>
   </details>
@@ -525,9 +584,11 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 const $=s=>document.querySelector(s);
 const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 const num=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
-const SCEN={low:177,base:139,high:79}; /* cost per order on Meta, Mason home clients, holiday 2025 */
-let scen='base';
-const AOV=150,CRATE=250,AFF_ORDERS=30,NYC_MEDIA=180000,CPM=29.88;
+const CVRP={low:[1.40,1.6],base:[1.20,2.0],high:[1.00,2.5]}; /* cost per click, conversion %; base ≈ $60/order, in line with Mason home brands' $61 on Meta, holiday 2025 */
+const SCEN={low:1,base:1,high:1,custom:1};
+let scen='base',CPC=1.20,CVR=2.0,AOV=200,MARGIN=65,REP=3,RM=25;
+const cpoBase=()=>CPC/(CVR/100);
+const CRATE=250,AFF_ORDERS=30,NYC_MEDIA=180000,CPM=29.88;
 const MEDIA=[0,10000,20000,30000];
 const LAUNCH=4, MOS=13-LAUNCH; /* ads and monthly fees start at launch, about month 4: 9 months in year one */
 const CAT={24:{p:7000,img:38,name:'Priority launch catalog'},48:{p:10800,img:62,name:'Complete catalog'}};
@@ -545,7 +606,7 @@ const KEYS=['creative','plan','org','aff','amz','email','seo','geo','nyc'];
 const RATE=200, H={p1:263,p1aff:142,p1nyc:137,p2:254,p2aff:96,p2nyc:376}, FLIGHT=78400, VEND=145200;
 
 function calc(s){
- const base=SCEN[scen], plan=!!s.plan, cpo=base*(plan?.85:1);
+ const base=cpoBase(), plan=!!s.plan, cpo=base*(plan?.85:1);
  const nyc=plan&&!!s.nyc;
  const paid=s.m/cpo, aff=s.aff?AFF_ORDERS:0, orders=paid+aff, lift=nyc?paid*.2:0;
  const media=s.m, ads=media>0, cat=CAT[s.cat]||CAT[48];
@@ -684,7 +745,82 @@ function cards(){
    <div class="prw">${price(r,'pr')}</div>
    <span class="go">See everything in ${META[t].name} →</span>
   </button><div class="peek" aria-hidden="true"><ul>${inc.map(([k,on])=>`<li class="${on?'':'no'}"><i>${on?'✓':'–'}</i>${TITLE[k]}</li>`).join('')}</ul><p>Click to open, change and price it.</p></div></div>`;}).join('');
+ keep();
 }
+function keep(){
+ const T=['a','b','c'].map(t=>{const r=calc(PRESET[t]),sales=r.orders*AOV,prod=sales*(1-MARGIN/100),net=sales-prod-r.monthly,pb=net>0&&r.oneTime/net<=36?Math.ceil(r.oneTime/net):null;return {r,sales,prod,net,pb,y1:net*MOS-r.oneTime};});
+ const m=v=>`<b class="${v<0?'neg':''}">${v<0?'−'+usd(-v):usd(v)}</b>`;
+ const row=(l,f,c='')=>`<tr class="${c}"><td>${l}</td>${T.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`;
+ const B=t=>`<b style="font:600 15px DM Sans,sans-serif">${t}</b>`;
+ $('#keep').innerHTML=
+  row('Orders a month',x=>`<b>${num(x.r.orders)}</b><small>${usd(x.r.cpo)} in ads per order${x.r.aff?' + creator orders':''}</small>`)+
+  row('Sales',x=>`${m(x.sales)}<small>${num(x.r.orders)} × ${usd(AOV)}</small>`)+
+  row('Making and shipping them',x=>`${m(-x.prod)}<small>${num(100-MARGIN)}% of sales</small>`)+
+  row('Ads and Mason, a month',x=>`${m(-x.r.monthly)}<small>${usd(x.r.media)} ads + ${usd(x.r.monthly-x.r.media)} Mason</small>`)+
+  row(B('What you keep, a month'),x=>m(x.net),'tot')+
+  row('One-time, before and at launch',x=>`${m(-x.r.oneTime)}<small>${x.r.nycMedia?'Includes the New York flight':'Setup, shoot'+(x.r.p1?', plan and production':'')}</small>`);
+ $('#o-cpo').textContent=usd(cpoBase());
+ const S={a:series('a'),b:series('b'),c:series('c')};KS=S;
+ const Q=['a','b','c'].map(t=>S[t]);
+ const yr=(x,y,k)=>x.M.slice(y*12,y*12+12).reduce((z,o)=>z+o[k],0);
+ const row3=(l,f,c='')=>`<tr class="${c}"><td>${l}</td>${Q.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`;
+ $('#keep3').innerHTML=
+  row3('Customers over three years',x=>`<b>${num(x.cust)}</b><small>${num(x.reps)} repeat orders on top</small>`)+
+  [0,1,2].map(y=>row3(`Year ${y+1} profit`,x=>`${m(yr(x,y,'rev')-yr(x,y,'cost'))}<small>${num(yr(x,y,'nFirst'))} first + ${num(yr(x,y,'nRep'))} repeat orders</small>`)).join('')+
+  row3(B('Profit after three years'),x=>`${m(x.M[35].cum)}<small>${x.pay?'Pays back in month '+x.pay+', '+(x.pay-LAUNCH+1)+' months after launch':'Not paid back in three years'}</small>`,'tot');
+ kcharts(S);
+}
+function series(t){
+ const r=calc(PRESET[t]),gp=AOV*MARGIN/100,per=Math.max(REP-1,0)/24,M=[],coh=[];
+ const masonMo=r.monthly-r.media,masonOne=r.oneTime-r.nycMedia;
+ let cum=0,cust=0,reps=0;
+ for(let i=1;i<=36;i++){
+  const live=i>=LAUNCH,rm=i>12?RM/100:0;
+  const nFirst=live?r.paid*(1-rm)+r.aff:0;
+  const nRep=coh.reduce((z,c)=>z+(i>c.i&&i-c.i<=24?c.n*per:0),0);
+  if(nFirst)coh.push({i,n:nFirst});cust+=nFirst;reps+=nRep;
+  const o={i,nFirst,nRep,
+   media:(live?r.media:0)+(i===LAUNCH?r.nycMedia:0),
+   ops:(live?masonMo:0)+(i<LAUNCH?masonOne/(LAUNCH-1):0),
+   cogs:(nFirst+nRep)*AOV*(1-MARGIN/100),
+   first:nFirst*AOV,rep:nRep*AOV};
+  o.cost=o.media+o.ops+o.cogs;o.rev=o.first+o.rep;cum+=o.rev-o.cost;o.cum=cum;M.push(o);
+ }
+ let pay=null;for(let k=0;k<36;k++){if(M.slice(k).every(x=>x.cum>=0)){pay=k+1;break}}
+ return {r,M,pay,cust,reps};
+}
+const kfmt=v=>{const a=Math.abs(v),s=v<0?'−':'';return a>=1e6?s+'$'+(a/1e6).toFixed(1).replace(/\.0$/,'')+'M':a>=1e3?s+'$'+Math.round(a/1e3)+'K':s+'$'+Math.round(a)};
+function ticks(lo,hi,n=4){const span=hi-lo||1,raw=span/n,p=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw);const out=[];for(let v=Math.floor(lo/st)*st;;v+=st){out.push(v);if(v>=hi-1e-6)break}return out}
+let KS={},KY={};
+const KC=[['media','var(--c-media)','Ads'],['ops','var(--c-ops)','Mason'],['cogs','var(--c-cogs)','Making and shipping']];
+const KR=[['first','var(--c-first)','First orders'],['rep','var(--c-rep)','Repeat orders']];
+function kcharts(S){
+ const Y={};['a','b','c'].forEach(t=>{Y[t]=[0,1,2].map(yi=>{const ms=S[t].M.slice(yi*12,yi*12+12),o={};[...KC,...KR].forEach(([k])=>o[k]=ms.reduce((z,m)=>z+m[k],0));o.cost=KC.reduce((z,[k])=>z+o[k],0);o.rev=KR.reduce((z,[k])=>z+o[k],0);return o})});KY=Y;
+ const W=340,H=230,L=46,Rm=6,Tp=18,Bt=24,pw=W-L-Rm,ph=H-Tp-Bt;
+ const hi=Math.max(...['a','b','c'].flatMap(t=>[...Y[t].flatMap(o=>[o.cost,o.rev]),...S[t].M.map(m=>m.cum)])),lo=Math.min(0,...['a','b','c'].flatMap(t=>S[t].M.map(m=>m.cum)));
+ const tk=ticks(lo,hi,5),bot=tk[0],top=tk[tk.length-1],y=v=>Tp+ph-((v-bot)/(top-bot))*ph,gw=pw/3,bw=Math.min(34,gw*.32);
+ const stack=(o,keys,x)=>{let b=0,out='';keys.forEach(([k,c])=>{const v=o[k];if(v<=0)return;const y0=y(b+v),h=Math.max(y(b)-y0-1.5,.5);b+=v;out+=`<rect x="${x}" y="${y0}" width="${bw}" height="${h}" fill="${c}"/>`});return {out,tot:b}};
+ $('#kpan').innerHTML=['a','b','c'].map(t=>{
+  let g=tk.map(v=>`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${v?1:1.5}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${kfmt(v)}</text>`).join('');
+  Y[t].forEach((o,yi)=>{const cx=L+gw*yi+gw/2,xc=cx-bw-2,xr=cx+2;
+   const c=stack(o,KC,xc),r=stack(o,KR,xr);g+=c.out+r.out;
+   g+=`<text x="${xc+bw/2}" y="${y(c.tot)-5}" text-anchor="middle" class="lbl">${kfmt(c.tot)}</text><text x="${xr+bw/2}" y="${y(r.tot)-5}" text-anchor="middle" class="lbl">${kfmt(r.tot)}</text><text x="${cx}" y="${H-6}" text-anchor="middle">Year ${yi+1}</text><rect class="hit" data-t="${t}" data-y="${yi}" x="${L+gw*yi}" y="${Tp}" width="${gw}" height="${ph}" fill="transparent"/>`;});
+  const mx=k=>L+(k+1)*pw/36,pts=[[L,y(0)],...S[t].M.map((m,k)=>[mx(k),y(m.cum)])];
+  g+=`<path d="M${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' L')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`+[11,23,35].map(k=>`<circle cx="${mx(k)}" cy="${y(S[t].M[k].cum)}" r="4.5" fill="var(--ink)" stroke="var(--bg2)" stroke-width="2"/>`).join('');
+  const x=S[t],P=x.M[35].cum;
+  return `<figure class="${t==='b'?'reco':''}"><figcaption>${META[t].name}${t==='b'?' · recommended':''}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${META[t].name}: costs and revenue by year">${g}</svg><p class="kp">Profit over three years<br><b class="${P<0?'neg':''}">${P<0?'−'+usd(-P):usd(P)}</b>${x.pay?` · pays back in month ${x.pay}`:''}</p></figure>`;}).join('');
+}
+(()=>{const tip=$('#ktip'),box=document.querySelector('.kch');if(!tip||!box)return;
+ box.addEventListener('mousemove',e=>{const h=e.target.closest('.hit');if(!h){tip.hidden=true;return}
+  const t=h.dataset.t,yi=+h.dataset.y,o=KY[t][yi],row=([k,c,n])=>o[k]?`<div class="r"><span><i style="background:${c}"></i>${n}</span><span>${usd(o[k])}</span></div>`:'',cu=KS[t].M[yi*12+11].cum;
+  tip.innerHTML=`<b>${META[t].name} · Year ${yi+1}</b>${KC.map(row).join('')}<div class="r"><span><b>Costs</b></span><span><b>${usd(o.cost)}</b></span></div>${KR.map(row).join('')}<div class="r"><span><b>Sales</b></span><span><b>${usd(o.rev)}</b></span></div><div class="r"><span><b>Running profit, end of year ${yi+1}</b></span><span><b>${cu<0?'−'+usd(-cu):usd(cu)}</b></span></div>`;
+  tip.hidden=false;const br=box.getBoundingClientRect();let lx=e.clientX-br.left+14;if(lx+230>br.width)lx-=258;tip.style.left=lx+'px';tip.style.top=(e.clientY-br.top+12)+'px';});
+ box.addEventListener('mouseleave',()=>tip.hidden=true);})();
+
+document.addEventListener('input',e=>{const id=e.target.id,v=+e.target.value||0;
+ if(id==='in-cpc'||id==='in-cvr'){if(v<=0)return;if(id==='in-cpc')CPC=v;else CVR=v;scen=Object.keys(CVRP).find(k=>CVRP[k][0]===CPC&&CVRP[k][1]===CVR)||'custom';document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===scen));}
+ else if(id==='in-aov'){if(v<=0)return;AOV=v;}else if(id==='in-mg')MARGIN=Math.min(v,100);else if(id==='in-rep'){if(v<1)return;REP=v;}else if(id==='in-rm')RM=Math.min(v,90);else return;
+ cards();pillars();if($('#md').open)menu();});
 
 /* ---------- pop-up ---------- */
 function subEl(e,s){const on=!!s[e.k];return `<details class="sub${on?'':' off'}" open><summary><span class="t">${e.t}</span><span class="p">${e.p(s)}</span></summary><div class="subb"><div><div class="eh"><input type="checkbox" id="k-${e.k}" data-k="${e.k}" ${on?'checked':''}><label for="k-${e.k}"><span class="t">Include performance creative</span></label></div><div class="d">${e.d(s)}</div><div class="ni">Not included</div></div><div class="ex">${e.ex(s)}</div></div></details>`;}
@@ -745,7 +881,7 @@ function mailHref(t){
  const L=['Hi Mason team,','',`Here's the version of the SWAASA launch plan I'd like to talk about.`,'',
   `Starting from: ${META[t].name}${custom?' (my version)':' as proposed'}`,
   `Before launch, one-time: ${usd(r.pre)}`,`From launch (about month ${LAUNCH}), a month: ${usd(r.monthly)}`,`First 12 months: ${usd(r.year)}`,
-  `Target orders a month: ${num(r.orders)} (at ${usd(SCEN[scen])} per order before the brand library)`,'',
+  `Target orders a month: ${num(r.orders)} (at ${usd(cpoBase())} per order before the brand library)`,'',
   'Included:',...inc.map(x=>'- '+x),'',...(out.length?['Not included:',...out.map(x=>'- '+x),'']:[]),
   'See it: '+linkFor(t),'',''];
  return 'mailto:'+MAILTO+'?subject='+encodeURIComponent(`SWAASA launch: my version of ${META[t].name}`)+'&body='+encodeURIComponent(L.join('\n'));
@@ -754,7 +890,7 @@ function applyPick(){
  let q=null;try{q=new URLSearchParams(location.search).get('pick');}catch(e){}
  if(!q)return;
  const p=parsePick(q);
- if(p){SEL[p.o.t]=p.o;save();if(p.sc){scen=p.sc;document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===scen));}}
+ if(p){SEL[p.o.t]=p.o;save();if(p.sc){scen=p.sc;if(CVRP[scen])[CPC,CVR]=CVRP[scen];document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===scen));}}
  history.replaceState(null,'',location.pathname+(location.hash||(p?'#tier-'+p.o.t:'')));
 }
 function openTier(t,push=true){
@@ -773,7 +909,7 @@ $('#menu').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');i
 $('#rcpt').addEventListener('click',e=>{if(e.target.id==='rs'){SEL[cur]={...PRESET[cur]};save();menu();}
  if(e.target.id==='copy'){const u=linkFor(cur),done=()=>{$('#copied').textContent='Link copied. Paste it anywhere.';};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>window.prompt('Copy this link:',u));else window.prompt('Copy this link:',u);}});
-$('#scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scen=b.dataset.s;document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards();pillars();if($('#md').open)menu();});
+$('#scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scen=b.dataset.s;[CPC,CVR]=CVRP[scen];$('#in-cpc').value=CPC.toFixed(2);$('#in-cvr').value=CVR.toFixed(1);document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards();pillars();if($('#md').open)menu();});
 
 /* ---------- steps ---------- */
 function show(){
