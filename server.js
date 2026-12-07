@@ -166,6 +166,7 @@ function proxyToWordPress(req, res) {
 const PROPOSALS = {
   '/f116d58c4b1a394cb2efa98c': 'SNHU Professional Skills proposal',
   '/97366350eb26e9565ff6af0d': 'Pacific Cotton (SWAASA) go-to-market proposal',
+  '/f5bbc3a9ee070aa3febc5099': 'sensea US launch proposal',
 };
 const ALERT_CHANNEL = process.env.PROPOSAL_ALERT_CHANNEL || 'UJFBER41Y'; // Brook (DM)
 const recentOpens = new Map(); // ip|page -> last ping time; one ping per 30 min
