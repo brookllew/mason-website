@@ -97,7 +97,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(max-width:600px){.accf{grid-template-columns:1fr}}
 .acc-node{border-color:var(--lime)!important;background:#e3eadf!important;font-weight:600}
 details.sub{grid-column:1/-1;border-top:1px dashed var(--line);margin-top:4px;padding-top:12px}details.sub summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;min-height:44px;list-style:none}details.sub summary::-webkit-details-marker{display:none}details.sub summary:before{content:'▸';color:var(--lime);transition:transform .15s}details.sub[open] summary:before{transform:rotate(90deg)}details.sub summary .t{font-weight:600}details.sub summary .p{font:500 13px "DM Mono",monospace;color:var(--lime)}
-.subb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;margin-top:10px}
+.subb{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:20px;margin-top:10px}
 details.sub.off .t,details.sub.off .d{color:var(--mute)}details.sub.off .ni{display:block}details.sub.off .ex{filter:grayscale(1);opacity:.5}
 @media(max-width:960px){.subb{grid-template-columns:minmax(0,1fr)}}
 .proofband{padding-top:0}
@@ -266,7 +266,7 @@ body:has(dialog[open]){overflow:hidden}
 .grp:first-child h3{margin-top:0}
 .grp h3{line-height:20px}
 @media(min-width:961px){.rcpt{margin-top:36px}}
-.el{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg2);margin-bottom:12px;transition:opacity .2s}
+.el{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:20px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg2);margin-bottom:12px;transition:opacity .2s}
 .el .eh{display:flex;gap:12px;align-items:flex-start}
 .el .eh input{width:22px;height:22px;accent-color:#4f7a5a;margin:3px 0 0;flex:none;cursor:pointer}
 .el .eh label{cursor:pointer}
@@ -353,7 +353,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 .arch b{display:block}.arch span{font:500 11px "DM Mono",monospace;color:var(--org)}.arch p{font-size:13px;color:#55554f;margin:6px 0 0;line-height:1.4}
 .pimg{width:100%;display:block;border-radius:10px;object-fit:cover}
 
-.bnr{display:flex;gap:10px;align-items:flex-start;margin-top:12px;flex-wrap:wrap}.bnr img{border-radius:6px;border:1px solid var(--line);height:180px;width:auto;max-width:100%;object-fit:contain}
+.bnr{display:flex;gap:10px;align-items:flex-start;margin-top:12px;flex-wrap:wrap}.bnr img{border-radius:6px;border:1px solid var(--line);height:260px;width:auto;max-width:100%;object-fit:contain}
 .fdr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fdr video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
 </style>
 </head>
@@ -630,7 +630,7 @@ const EL=[
  {g:'Content that lasts',k:'org',t:'Organic social',
   p:()=>'$2,500 a month',
   d:()=>'Mason plans and publishes the SWAASA Instagram and TikTok calendar from the brand library, answers comments and reposts the best creator content. Not counted in the order targets.',
-  ex:()=>`<figure><ol class="flow"><li><b>Mon</b>The weave, close up: why gauze breathes</li><li><b>Wed</b>A creator's night with the cooling comforter</li><li><b>Fri</b>From the mill: a 1957 photograph and the story behind it</li><li><b>Sun</b>A short film from the brand library</li></ol><figcaption>A sample week.</figcaption></figure><figure style="margin-top:12px"><img class="pimg" src="${D}/floof-6.jpg" alt="Editorial image of an embroidered pillow against a blue sky" loading="lazy" style="aspect-ratio:16/10;object-position:center 30%"><figcaption>Editorial imagery from Mason's work with FLOOF, built to post for a season, not a week.</figcaption></figure>`},
+  ex:()=>`<figure><ol class="flow"><li><b>Mon</b>The weave, close up: why gauze breathes</li><li><b>Wed</b>A creator's night with the cooling comforter</li><li><b>Fri</b>From the mill: a 1957 photograph and the story behind it</li><li><b>Sun</b>A short film from the brand library</li></ol><figcaption>A sample week.</figcaption></figure><figure style="margin-top:12px"><img class="pimg" src="${D}/dvkap-fabric-2.jpg" alt="DV Kap velvet jacquard fabric, close up" loading="lazy" style="aspect-ratio:16/10;object-position:center 30%"><figcaption>Fabric photography from Mason's work with DV Kap, built to post for a season, not a week.</figcaption></figure>`},
 
  {g:'Let other people sell it',k:'aff',t:'Creator and affiliate program',
   p:()=>'$3,000 a month + 15% commission per order',
@@ -800,7 +800,7 @@ function pillars(){
  const seats=n=>Array.from({length:16},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('');
  const wk=Math.round(r.orders/4.3/2);
  const IL=[
-  `<div class="illo"><img class="pimg" src="${D}/floof-6.jpg" alt="" loading="lazy" style="aspect-ratio:16/10;object-position:center 35%"><p class="hint" style="margin:0">Imagery from Mason's work with FLOOF, a luxury pillow brand. SWAASA's would be shot around breath and calm.</p></div>`,
+  `<div class="illo"><img class="pimg" src="${D}/dvkap-fabric-1.jpg" alt="DV Kap fringed woven fabric, close up" loading="lazy" style="aspect-ratio:16/10;object-position:center 40%"><p class="hint" style="margin:0">Fabric photography from Mason's work with DV Kap, a luxury textile brand. SWAASA's would be shot around breath and calm.</p></div>`,
   `<div class="illo"><div class="serp"><div class="q">organic cotton sheets gots certified</div><div class="sp">Sponsored · swaasa.com</div><div class="t">Breathable Organic Cotton Sheets | SWAASA</div><div class="d">GOTS-certified gauze and linen from our own mill. White, sand and sage, in queen and king.</div><div class="o"><div></div><div style="width:70%"></div></div></div>
    <div class="prow">${phone('','I stopped kicking the covers off','@sleep.hacks','Cooling comforter, 30 nights in')}${phone('o2','What GOTS on a sheet set means','@slow.home','From a mill I visited')}</div></div>`,
   `<div class="illo"><div class="starts">${['Month 1','Month 2','Month 3'].map((m,i)=>`<div><b>${m}</b><div class="seats">${seats(Math.min(16,Math.round(wk*[.5,.8,1][i])))}</div><div class="goal">each square ≈ 2 orders a week</div></div>`).join('')}</div><p class="hint" style="margin:0">Tier B at the base case, ramping while the ads learn and the creator posts land.</p></div>`
