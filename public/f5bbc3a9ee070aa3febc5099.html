@@ -603,7 +603,7 @@ h1,h2,.huge,.ph,.statrow b,.pstats b,.pmore b,.big,.fig0,.nm,.pr,.en,.mo{font-we
         <ol class="steps">
           <li><b>Ads buy device orders.</b> Cost per order is the cost of a click divided by the share of clicks that buy. At a <span class="v-cpc">$3.60</span> click and <span class="v-cvr">1.2%</span> conversion, that's <span class="v-cpo">$300</span> an order.</li>
           <li><b>Fresh UGC makes the ads cheaper.</b> With the monthly creator UGC program, the model lowers the cost per order by 15%.</li>
-          <li><b>Creators sell on their own.</b> The creator program is modeled at 10 orders a month, paid at 15% commission.</li>
+          <li><b>Creators sell on their own.</b> Commission creators are modeled at 10 orders a month, with 15% of each to Mason.</li>
           <li><b>Each order is one $750 device.</b> Multi-device homes are upside the model doesn't count.</li>
           <li><b>Memberships follow the device.</b> Our assumption, until you share yours: <span class="v-att">90%</span> of buyers keep a <span class="v-memb">$49</span> membership (the price you gave us) and <span class="v-ch">3%</span> a month cancel. That makes each month of orders worth about <span class="v-m12">$450</span> per order in first-year membership revenue.</li>
           <li><b>The shoot, setup, film and TV flight are one-time</b> and sit outside the monthly math.</li>
@@ -667,7 +667,7 @@ function calc(s){
  const media=s.m, ads=media>0;
  const paid=ads?media/cpo:0, aff=s.aff?AFF_ORDERS:0, orders=paid+aff, lift=ctv?paid*.2:0;
  const assets=s.creative&&ads?Math.round(4*media/5000):0, creativeRaw=assets*CRATE;
- const addons=[s.ugc&&['Creator UGC program',3000],s.aff&&['Creator and affiliate program',3000],s.email&&['Email and SMS',1500],s.aio&&['AI search and SEO',3000]].filter(Boolean);
+ const addons=[s.ugc&&['Paid creator videos',3000],s.email&&['Email and SMS',1500],s.aio&&['AI search and SEO',3000]].filter(Boolean);
  const addGross=addons.reduce((a,x)=>a+x[1],0);
  const size=(ads?Math.max(5000,.05*media):0)+creativeRaw+addGross+(film?7500:0);
  const band=size>=30000?3:size>=15000?2:1, next=band===1?15000-size:band===2?30000-size:0;
@@ -675,7 +675,7 @@ function calc(s){
  const d=band===3?.15:0, addD=band===3?.15:band===2?.10:0;
  const fee=feeRaw*(1-d), creative=creativeRaw*(1-d), addNet=addGross*(1-addD), comm=aff*PRICE*.15;
  const setup=!ads?0:band===3?3750:band===2?4250:5000;
- const ones=[['Launch content shoot',SHOOT],s.email&&['Email and SMS build',3000],film&&['Television commercial, :30 and :15',90000]].filter(Boolean);
+ const ones=[['Launch content shoot',SHOOT],s.aff&&['Commission creator program setup',3000],s.email&&['Email and SMS build',3000],film&&['Television commercial, :30 and :15',90000]].filter(Boolean);
  const onesRaw=ones.reduce((a,x)=>a+x[1],0), onesNet=onesRaw*(1-d), ctvMedia=ctv?CTV_MEDIA:0;
  const monthly=media+fee+creative+addNet+comm, oneTime=setup+onesNet+ctvMedia;
  const discMo=(feeRaw+creativeRaw)*d+addGross*addD, discOne=onesRaw*d;
@@ -735,20 +735,20 @@ const EL=[
   d:()=>'Mason ran ads for 18 years, then built Accipiter to do what no agency team can do by hand: watch every dollar, every ad and every order, every day. It paces your budget daily, tells us which ads are tiring before results drop, ties every change we make to what happened next, and forecasts the month before it ends. It\'s how the testing and iterating you asked for happens every day, not once a month.',
   ex:()=>`<ul class="accf"><li><b>Daily pacing</b>Spend steered toward the monthly goal every day, not fixed at month end.</li><li><b>Change log</b>Every change we make, tied to what happened to orders after it.</li><li><b>Creative fatigue</b>Flags ads losing steam and the ones ready to scale.</li><li><b>Forecast</b>Where spend, orders and revenue will land this month.</li><li><b>Ask Accipiter</b>Ask any question about your results and get an answer from your own data.</li></ul>`},
 
- {g:'Content every month',k:'ugc',t:'Creator UGC program',
+ {g:'Content every month',k:'ugc',t:'Paid creator videos (for our ads)',
   p:()=>'$3,000 a month',
   d:()=>'Six new UGC videos a month from paid creators who look and sound like your buyer: a daughter unboxing it at her father\'s place, a son explaining why he chose no camera, a parent who didn\'t want it and now likes it. Mason writes the briefs, books the creators, gets the usage rights and turns the best ones into ads. Modeled as a 15% lower cost per order.',
   ex:()=>`<figure><div class="fdr">${['one-textile-can-completely-change','blue-fluffy','50-years-short'].map((v,i)=>`<video src="${D}/${v}.mp4" ${i?'controls':'autoplay loop'} muted playsinline preload="metadata"></video>`).join('')}</div><figcaption>The "Factory founder" series Mason makes for FLOOF: the founder answers real customer questions on camera. sensea's version: you, explaining what radar and thermal see, and why there's no camera.</figcaption></figure>`},
 
- {g:'Let other people sell it',k:'aff',t:'Creator and affiliate program',
-  p:()=>'$3,000 a month + 15% commission per order',
-  d:()=>'Creators and caregiving voices seeded with a device, posting and paid by commission, so you only pay when they sell. The best videos become partnership ads. Modeled at 10 orders a month. Devices for about 25 seeding kits are on you.',
+ {g:'Let other people sell it',k:'aff',t:'Commission creators (posting to their followers)',
+  p:()=>'$3,000 one-time setup + 15% commission to Mason per creator order',
+  d:()=>'Different from the paid videos above: these creators post to their own followers, not as our ads. Mason recruits them, seeds each with a device and runs the program; Mason earns 15% of every order a creator drives, so there is nothing to pay month to month when they don\'t sell. Modeled at 10 orders a month. Devices for about 25 seeding kits are on you.',
   ex:()=>`<div class="ugcstat"><b>~3.6×</b> return <span>on a five-hour Black Friday live shopping stream Mason ran this year for a luggage brand</span></div><div class="crv" style="margin-top:14px"><figure><img class="ban" src="${D}/cara-woods-1.jpg" alt="Two cream FLOOF pillows on a boucle sofa in a styled living room" loading="lazy" style="aspect-ratio:3/4;object-fit:cover"></figure><figure><img class="ban" src="${D}/cara-woods-2.jpg" alt="FLOOF pillows on a sofa in a designer's dining and living room" loading="lazy" style="aspect-ratio:3/4;object-fit:cover"></figure></div><p class="hint" style="margin:6px 0 0">An interior designer styling FLOOF pillows in her own home, from Mason's creator program.</p>`,
   after:()=>`<div class="arch">${ARCH.map(a=>`<div><b>${a[0]}</b><span>${a[1]} · Fits: ${a[2]}</span><p>${a[3]}</p></div>`).join('')}</div><p class="hint">The kinds of creators we'd recruit first. None have been contacted; fit, rates and availability get vetted with you.</p>`},
 
  {g:'Turn interest into members',k:'email',t:'Email and SMS',
   p:()=>'$3,000 one-time build + $1,500 a month',
-  d:()=>'You\'re already buying sign-ups at about $7. This turns them into pre-orders, and pre-orders into members: a waitlist flow before March 1, founding-member offers for the first 300 devices, setup help in the first week so the device is working before the parent loses patience, and win-back for memberships that lapse. Not counted in the order targets.',
+  d:()=>'You\'re already collecting double opt-in sign-ups. This turns them into pre-orders, and pre-orders into members: a waitlist flow before March 1, founding-member offers for the first 300 devices, setup help in the first week so the device is working before the parent loses patience, and win-back for memberships that lapse. Not counted in the order targets.',
   ex:()=>`<figure><ol class="flow"><li><b>Sign-up</b>Joined the list → how sensea works, in three emails</li><li><b>Day 10</b>Still deciding → a founding-member offer, before the first 300 are gone</li><li><b>Delivered</b>Setup help → the first routine learned, the first quiet "all normal"</li><li><b>Lapsed</b>Membership ended → what alerts you're missing, and an easy way back</li></ol><figcaption>The four flows we'd build first.</figcaption></figure>${NEED}`},
 
  {g:'Get found without paying',k:'aio',t:'AI search visibility and SEO',
@@ -792,8 +792,8 @@ function cards(){
 }
 function series(t){
  const r=calc(PRESET[t]),P=PRESET[t],d=r.d,q=1-CHURN;
- const ugcNet=P.ugc?3000*(1-r.addD):0,prodMo=r.creative+ugcNet,opsMo=r.fee+r.addNet-ugcNet,mediaMo=r.media+r.comm;
- const shoot=SHOOT*(1-d),film=P.film?90000*(1-d):0,ebuild=P.email?3000*(1-d):0;
+ const ugcNet=P.ugc?3000*(1-r.addD):0,prodMo=r.creative+ugcNet,opsMo=r.fee+r.addNet-ugcNet+r.comm,mediaMo=r.media;
+ const shoot=SHOOT*(1-d),film=P.film?90000*(1-d):0,ebuild=((P.email?3000:0)+(P.aff?3000:0))*(1-d);
  const M=[];let cum=0,act=0;
  for(let i=1;i<=36;i++){
   const y1=i<=12;
@@ -897,7 +897,7 @@ function receipt(){
   ...(r.assets?[[`Performance creative (${r.assets} ads)`,r.creativeRaw]]:[]),
   ...r.addons,
   ...(r.discMo?[[r.d?'15% off everything Mason charges':'10% off add-ons',-r.discMo,'disc']]:[]),
-  ...(r.comm?[['Creator commissions, on orders only',r.comm]]:[])];
+  ...(r.comm?[['15% commission to Mason on creator orders',r.comm]]:[])];
  const ones=[['Setup',r.setup],...r.ones.map(x=>[x[0],x[1]*(1-r.d)]),...(r.ctvMedia?[['Connected TV media (8 weeks)',r.ctvMedia]]:[])];
  $('#rcpt').innerHTML=`<div class="lb">${custom?'Your version, starting from '+META[t].name:META[t].name+' as proposed'}</div>
   ${lede(r,'per order')}
