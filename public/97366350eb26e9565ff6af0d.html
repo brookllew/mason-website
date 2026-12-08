@@ -357,7 +357,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 .kin{display:flex;flex-wrap:wrap;gap:14px 28px;margin-bottom:18px}
 .kin label{display:grid;gap:4px;font-size:14px;color:#3d3d39;max-width:190px;margin:0}
 .kin label span{font:400 22px "Playfair Display",Georgia,serif;color:var(--ink)}
-.kf{display:inline-flex;align-items:baseline;gap:2px;background:#fff;border:1px solid #b9b5a8;border-radius:6px;padding:6px 10px;width:max-content;cursor:text}
+.kf{display:inline-flex;align-items:center;height:58px;gap:2px;background:#fff;border:1px solid #b9b5a8;border-radius:6px;padding:6px 10px;width:max-content;cursor:text}
 .kf:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px rgba(60,110,70,.15)}
 .kin input[type=number]{font:inherit;width:72px;border:0;background:transparent;padding:0;outline:none;color:var(--ink)}
 .kconv{padding-bottom:16px;border-bottom:1px solid var(--line)}
@@ -524,14 +524,16 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
    <div class="kin">
     <label>Average order<span class="kf">$<input type="number" id="in-aov" min="1" step="10" value="200"></span><small>A sheet set and pillowcases. Our working number until we have your prices</small></label>
     <label>Margin<span class="kf"><input type="number" id="in-mg" min="0" max="100" step="1" value="65">%</span><small>What's left after making and shipping it. Higher because you own the mill</small></label>
-    <label>Orders per customer<span class="kf"><input type="number" id="in-rep" min="1" max="10" step="0.5" value="3"></span><small>Over three years: the first order, then a second set, a gift, a guest room</small></label>
-    <label>Remarketing<span class="kf"><input type="number" id="in-rm" min="0" max="90" step="5" value="25">%</span><small>Share of the ad budget spent on past buyers from year two</small></label>
    </div>
    <h3 style="font:600 17px 'DM Sans',sans-serif;margin:0 0 4px">A month at full pace, first orders only</h3>
    <div class="ktw"><table class="ktab"><thead><tr><th></th><th>Tier A</th><th>Tier B</th><th>Tier C</th></tr></thead><tbody id="keep"></tbody></table></div>
    <div class="kch">
     <h3>Three years, with repeat orders</h3>
     <p class="hint" style="margin:2px 0 10px">Year one is three months of planning and production, then nine months live. Repeat orders arrive over the two years after each first order. Same scale on all three.</p>
+    <div class="kin" style="margin-top:12px">
+    <label>Orders per customer<span class="kf"><input type="number" id="in-rep" min="1" max="10" step="0.5" value="3"></span><small>Over three years: the first order, then a second set, a gift, a guest room</small></label>
+    <label>Remarketing<span class="kf"><input type="number" id="in-rm" min="0" max="90" step="5" value="25">%</span><small>Share of the ad budget spent on past buyers from year two</small></label>
+    </div>
     <div class="klg"><span><i style="background:var(--c-media)"></i>Ads</span><span><i style="background:var(--c-ops)"></i>Mason</span><span><i style="background:var(--c-cogs)"></i>Making and shipping (yours)</span><span><i style="background:var(--c-first)"></i>First orders</span><span><i style="background:var(--c-rep)"></i>Repeat orders</span><span><i class="ln"></i>Running profit</span></div>
     <div class="kpan" id="kpan"></div>
     <div class="ktip" id="ktip" hidden></div>
@@ -659,7 +661,7 @@ const EL=[
  {g:'The foundation',k:'shoot',fixed:1,t:'Catalog photography: SOW #7266',
   p:s=>{const c=CAT[s.cat]||CAT[48];return `${usd(c.p)} one-time · ${c.name}, ${c.img} finished images, as quoted in SOW #7266`;},
   d:s=>`The store can't launch with empty tiles. Mason photographs the actual products: one catalog image per SKU, 6 close-ups of the weave and construction, 4 bedroom photographs across two bed setups, and 4 AI-assisted lifestyle variations built from those photographs without changing the product. Still photography for digital use only. Video, talent and out-of-home usage aren't included.`,
-  ex:()=>`<figure><img class="pimg" src="${D}/floof-9.jpg" alt="A person holding a green bouclé pillow in a field under a rainbow" loading="lazy" style="aspect-ratio:4/5"><figcaption>Imagery from Mason's work with FLOOF, a luxury pillow brand.</figcaption></figure>${NEED}`},
+  ex:()=>`<figure><div style="display:grid;grid-template-columns:1.2fr 1fr;gap:8px"><img class="pimg" src="${D}/dvkap-pillow-model.jpg" alt="A model holding a cream D.V. Kap pillow with a black line pattern against the sea" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;height:100%"><div style="display:grid;gap:8px">${['dvkap-fabric-3','dvkap-fabric-2','dvkap-fabric-1'].map(f=>`<img class="pimg" src="${D}/${f}.jpg" alt="D.V. Kap fabric, close up" loading="lazy" style="aspect-ratio:16/10;object-fit:cover">`).join('')}</div></div><figcaption>Product and fabric photography Mason shot for D.V. Kap, a luxury textile brand. SWAASA's catalog gets the same treatment: every product styled, then the weave up close.</figcaption></figure>`},
  {g:'The foundation',k:'media',fixed:1,ads:1,t:'Meta and Google ads',
   p:s=>!s.m?'No ads yet':`${usd(s.m)} a month of ad spend + a media fee of ${calc(s).band===3?'$3,500 or 4%':'$5,000 or 5%'} of spend, whichever is greater`,
   d:s=>`Meta prospecting and retargeting, creator content run as partnership ads, plus Google Search, Shopping and Performance Max on bedding terms like "organic cotton sheets" and "cooling comforter." National from day one.<div class="medsel" role="group" aria-label="Monthly ad spend">${MEDIA.map(v=>`<button type="button" data-m="${v}" aria-pressed="${s.m===v}">${v?usd(v)+' a month':'No ads yet'}</button>`).join('')}</div>`,
@@ -701,12 +703,12 @@ const EL=[
  {g:'Let other people sell it',k:'amz',t:'Amazon',
   p:()=>'$2,500 a month',
   d:()=>'Listings, A+ content built from the shoot, Sponsored Products and the Amazon affiliate program, managed in the same weekly rhythm as Meta and Google. Needs a SWAASA listing or storefront at launch. Amazon media is billed separately and isn\'t counted in the targets.',
-  ex:()=>NEED},
+  ex:()=>`<figure><div class="serp"><div class="q">organic cotton gauze sheets queen</div><div style="display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start"><img src="${D}/dvkap-fabric-1.jpg" alt="" style="width:110px;aspect-ratio:1;object-fit:cover;border-radius:6px"><div><div class="sp">Sponsored · SWAASA</div><div class="t">SWAASA Organic Cotton Gauze Sheet Set, GOTS Certified, Queen, Sand</div><div class="d">From our own mill. Breathable gauze that softens with every wash.</div><div class="o"><div style="width:40%"></div><div style="width:65%"></div></div></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px">${['The weave, up close','Made in our own mill','Hot sleeper? Start here'].map((x,i)=>`<div style="background:#e8e3d8;border-radius:6px;padding:10px;font-size:12px;min-height:64px"><b style="display:block;font-size:11px;color:#7a7a72;font-weight:500">A+ module ${i+1}</b>${x}</div>`).join('')}</div></div><figcaption>A sketch of how a SWAASA listing would come together: the shoot's photos in the listing, the brand story in A+ content, Sponsored Products on top. Not live work.</figcaption></figure>`},
 
  {g:'Keep customers coming back',k:'email',t:'Email, SMS and reviews',
   p:()=>'$3,000 one-time build + $1,500 a month',
   d:()=>'A waitlist before launch, welcome flows with a founding-member offer, and a reviews program, so the first buyers become the proof for the next ones. Sheets wear out and guests need a set, so the second order is the cheapest one. Tools run about $300 to $500 a month.',
-  ex:()=>`<figure><ol class="flow"><li><b>Pre-launch</b>Join the waitlist → first look and founding-member pricing</li><li><b>Day 0</b>Left checkout → a reminder with a close-up of the weave</li><li><b>Day 21</b>Three weeks of sleep → ask for a review and a photo</li><li><b>Month 6</b>Time for a second set → the matching duvet or a new color</li></ol><figcaption>The four flows we'd build first. Not counted in the order targets.</figcaption></figure>${NEED}`},
+  ex:()=>`<figure><ol class="flow"><li><b>Pre-launch</b>Join the waitlist → first look and founding-member pricing</li><li><b>Day 0</b>Left checkout → a reminder with a close-up of the weave</li><li><b>Day 21</b>Three weeks of sleep → ask for a review and a photo</li><li><b>Month 6</b>Time for a second set → the matching duvet or a new color</li></ol><figcaption>The four flows we'd build first. Not counted in the order targets.</figcaption></figure><figure style="margin-top:14px"><div class="emails">${[1,2,3].map(i=>`<img src="${D}/caldrea-email-${i}.jpg" alt="Caldrea email Mason designed" loading="lazy" style="aspect-ratio:1/1.9;object-fit:cover;object-position:top">`).join('')}</div><figcaption>Emails Mason designs and sends for Caldrea, a home-scent brand: a back-in-stock offer, a color of the month, a seasonal story.</figcaption></figure>`},
 
  {g:'Get found without paying',k:'seo',t:'SEO',
   p:()=>'$3,000 a month',
