@@ -272,7 +272,7 @@ body:has(dialog[open]){overflow:hidden}
 .el .eh label{cursor:pointer}
 .el .t{display:block;font-weight:600;font-size:17px;line-height:1.3}
 .el .p{display:block;font:500 13px "DM Mono",monospace;color:var(--lime);margin-top:4px}
-.el .d{color:#3d3d39;font-size:15px;margin:10px 0 0}
+.el .d{color:#3d3d39;font-size:15px;margin:10px 0 0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .el .every{font:500 11px "DM Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:3px 6px;flex:none;margin-top:2px}
 .ni{display:none;font:500 12px "DM Mono",monospace;background:var(--org);color:#fff;border-radius:4px;padding:3px 8px;margin-top:10px;width:max-content}
 .el.off{background:var(--bg)}
@@ -289,8 +289,8 @@ body:has(dialog[open]){overflow:hidden}
 .phases li{counter-increment:ph;background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0;font-size:12px;color:#55554f;line-height:1.35}
 .phases li b{display:block;font-size:13px;color:var(--ink)}
 .phases li b:before{content:counter(ph) ". ";color:var(--lime);font-family:"DM Mono",monospace}
-.medsel{display:flex;gap:6px;margin-top:10px}
-.medsel button{background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 12px;font:500 14px "DM Sans",sans-serif;cursor:pointer}
+.medsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+.medsel button{background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 10px;font:500 14px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap}
 .medsel button[aria-pressed=true]{background:var(--lime);color:#fff;border-color:var(--lime)}
 .rcpt{position:sticky;top:0;align-self:start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
 .rcpt .lb{font:500 12px "DM Mono",monospace;color:var(--mute)}
@@ -664,7 +664,7 @@ const EL=[
   ex:()=>`<figure><div style="display:grid;grid-template-columns:1.2fr 1fr;gap:8px"><img class="pimg" src="${D}/dvkap-pillow-model.jpg" alt="A model holding a cream D.V. Kap pillow with a black line pattern against the sea" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;height:100%"><div style="display:grid;gap:8px">${['dvkap-fabric-3','dvkap-fabric-2','dvkap-fabric-1'].map(f=>`<img class="pimg" src="${D}/${f}.jpg" alt="D.V. Kap fabric, close up" loading="lazy" style="aspect-ratio:16/10;object-fit:cover">`).join('')}</div></div><figcaption>Product and fabric photography Mason shot for D.V. Kap, a luxury textile brand. SWAASA's catalog gets the same treatment: every product styled, then the weave up close.</figcaption></figure>`},
  {g:'The foundation',k:'media',fixed:1,ads:1,t:'Meta and Google ads',
   p:s=>!s.m?'No ads yet':`${usd(s.m)} a month of ad spend + a media fee of ${calc(s).band===3?'$3,500 or 4%':'$5,000 or 5%'} of spend, whichever is greater`,
-  d:s=>`Meta prospecting and retargeting, creator content run as partnership ads, plus Google Search, Shopping and Performance Max on bedding terms like "organic cotton sheets" and "cooling comforter." National from day one.<div class="medsel" role="group" aria-label="Monthly ad spend">${MEDIA.map(v=>`<button type="button" data-m="${v}" aria-pressed="${s.m===v}">${v?usd(v)+' a month':'No ads yet'}</button>`).join('')}</div>`,
+  d:s=>`Meta prospecting and retargeting, creator content run as partnership ads, plus Google Search, Shopping and Performance Max on bedding terms like "organic cotton sheets" and "cooling comforter." National from day one.<div class="medsel" role="group" aria-label="Monthly ad spend">${MEDIA.map(v=>`<button type="button" data-m="${v}" aria-pressed="${s.m===v}">${v?'$'+v/1000+'K a month':'No ads yet'}</button>`).join('')}</div>`,
   ex:()=>`<div class="ugcstat" style="margin-top:12px"><b>$61</b> average cost per order <span>across every Mason home brand on Meta last holiday season</span></div>`,
   after:()=>`<figure class="medtab"><div class="scroll"><table><thead><tr><th>Mason home-goods clients</th><th class="n">Spend</th><th class="n">Orders</th><th class="n">Cost per order</th></tr></thead><tbody>
    <tr><td>A newer luxury home brand, the closest match to yours</td><td class="n">$111,683</td><td class="n">806</td><td class="n">$139</td></tr>
@@ -717,7 +717,7 @@ const EL=[
  {g:'Get found without paying',k:'geo',t:'AI search visibility',
   p:()=>'$2,500 a month',
   d:()=>'Getting SWAASA named when people ask ChatGPT, Google\'s AI Overviews or Perplexity for bedding advice: which sheets breathe, what GOTS means, the best cooling comforter. We track which questions mention SWAASA, then build the pages, reviews and third-party mentions those answers draw from.',
-  ex:()=>NEED},
+  ex:()=>`<figure><img class="pimg" src="${D}/profound-shopping.jpg" alt="Profound dashboard showing a brand's visibility score in AI shopping answers, ranked against competitors" loading="lazy" style="border-radius:8px;border:1px solid var(--line)"><figcaption>Profound, the AI search platform Mason licenses. It shows how often a brand and its products come up in ChatGPT shopping answers, and who ranks above them. Shown with Profound's demo data; SWAASA's would track bedding questions against the brands you compete with.</figcaption></figure>`},
 
  {g:'Make New York notice',k:'nyc',t:'The New York launch: connected TV, out-of-home, wheatpasting and a pop-up',
   p:()=>`Adds ${usd((H.p1nyc+H.p2nyc)*RATE)} to planning and production, ${usd(FLIGHT)} to run the 8-week launch flight, and about ${usd(VEND)} paid to vendors`,
