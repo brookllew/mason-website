@@ -534,7 +534,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
     <label>Orders per customer<span class="kf"><input type="number" id="in-rep" min="1" max="10" step="0.5" value="3"></span><small>Over three years: the first order, then a second set, a gift, a guest room</small></label>
     <label>Remarketing<span class="kf"><input type="number" id="in-rm" min="0" max="90" step="5" value="25">%</span><small>Share of the ad budget spent on past buyers from year two</small></label>
     </div>
-    <div class="klg"><span><i style="background:var(--c-media)"></i>Ads</span><span><i style="background:var(--c-ops)"></i>Mason</span><span><i style="background:var(--c-cogs)"></i>Making and shipping (yours)</span><span><i style="background:var(--c-first)"></i>First orders</span><span><i style="background:var(--c-rep)"></i>Repeat orders</span><span><i class="ln"></i>Running profit</span></div>
+    <div class="klg"><span><i style="background:var(--c-media)"></i>Ads</span><span><i style="background:var(--c-ops)"></i>Mason</span><span><i style="background:var(--c-cogs)"></i>Making and shipping (yours)</span><span><i style="background:var(--c-first)"></i>First orders</span><span><i style="background:var(--c-rep)"></i>Repeat orders</span><span><i class="ln"></i>Cumulative profit</span></div>
     <div class="kpan" id="kpan"></div>
     <div class="ktip" id="ktip" hidden></div>
    </div>
@@ -815,7 +815,7 @@ function kcharts(S){
 (()=>{const tip=$('#ktip'),box=document.querySelector('.kch');if(!tip||!box)return;
  box.addEventListener('mousemove',e=>{const h=e.target.closest('.hit');if(!h){tip.hidden=true;return}
   const t=h.dataset.t,yi=+h.dataset.y,o=KY[t][yi],row=([k,c,n])=>o[k]?`<div class="r"><span><i style="background:${c}"></i>${n}</span><span>${usd(o[k])}</span></div>`:'',cu=KS[t].M[yi*12+11].cum;
-  tip.innerHTML=`<b>${META[t].name} · Year ${yi+1}</b>${KC.map(row).join('')}<div class="r"><span><b>Costs</b></span><span><b>${usd(o.cost)}</b></span></div>${KR.map(row).join('')}<div class="r"><span><b>Sales</b></span><span><b>${usd(o.rev)}</b></span></div><div class="r"><span><b>Running profit, end of year ${yi+1}</b></span><span><b>${cu<0?'−'+usd(-cu):usd(cu)}</b></span></div>`;
+  tip.innerHTML=`<b>${META[t].name} · Year ${yi+1}</b>${KC.map(row).join('')}<div class="r"><span><b>Costs</b></span><span><b>${usd(o.cost)}</b></span></div>${KR.map(row).join('')}<div class="r"><span><b>Sales</b></span><span><b>${usd(o.rev)}</b></span></div><div class="r"><span><b>Cumulative profit, end of year ${yi+1}</b></span><span><b>${cu<0?'−'+usd(-cu):usd(cu)}</b></span></div>`;
   tip.hidden=false;const br=box.getBoundingClientRect();let lx=e.clientX-br.left+14;if(lx+230>br.width)lx-=258;tip.style.left=lx+'px';tip.style.top=(e.clientY-br.top+12)+'px';});
  box.addEventListener('mouseleave',()=>tip.hidden=true);})();
 
