@@ -510,7 +510,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 <main class="band"><div class="wrap">
   <p class="mono">Three ways to launch · open any one to see everything in it</p>
   <h1 class="huge" id="h3a">Three ways to launch <em>SWAASA</em></h1>
-  <p class="lede jst">Tier A is the catalog photography from SOW #7266, then ads from launch using the same photos. Tiers B and C add a planned campaign, and the difference between them is how much planning the channels need. Open a tier to see every piece, with real Mason work for each. Uncheck what you don't want, add what you do, and the price and order targets update as you go.</p>
+  <p class="lede jst">Tier A is the catalog photography from SOW #7266, then ads from launch using the same photos. Tier B, the one we recommend, adds creators, affiliates, Amazon, SEO and AI search. Tier C adds a campaign, planned and produced, and a New York launch. The bigger the plan, the bigger the discount: 10% off every Mason fee past $15,000 a month, 15% past $25,000. Open a tier to see every piece, with real Mason work for each. Uncheck what you don't want, add what you do, and the price and order targets update as you go.</p>
   <p class="tgt jst">Every order number on this page is a target built from Mason's own campaign data, not a guarantee. Results depend on the product, the prices, the photos and the site, and we'll report against these targets every month.</p>
   <div class="cards" id="cards"></div>
   <section class="keep card" aria-labelledby="keep-h">
@@ -596,38 +596,49 @@ const LAUNCH=4, MOS=13-LAUNCH; /* ads and monthly fees start at launch, about mo
 const CAT={24:{p:7000,img:38,name:'Priority launch catalog'},48:{p:10800,img:62,name:'Complete catalog'}};
 
 /* Tier presets. m = Meta and Google ad spend a month. */
+const KEYS=['creative','aff','amz','seo','geo','org','email','plan','prod','nyshoot','nyrun','ooh','wheat','ctv','popup'];
+const P0=Object.fromEntries(KEYS.map(k=>[k,0]));
 const PRESET={
- a:{t:'a',m:10000,cat:48,creative:1,plan:0,org:0,aff:0,amz:0,email:0,seo:0,geo:0,nyc:0},
- b:{t:'b',m:20000,cat:48,creative:1,plan:1,org:1,aff:1,amz:1,email:1,seo:0,geo:0,nyc:0},
- c:{t:'c',m:30000,cat:48,creative:1,plan:1,org:1,aff:1,amz:1,email:1,seo:1,geo:1,nyc:1}};
+ a:{...P0,t:'a',m:10000,cat:48,creative:1},
+ b:{...P0,t:'b',m:20000,cat:48,creative:1,aff:1,amz:1,seo:1,geo:1},
+ c:{...P0,t:'c',m:30000,cat:48,creative:1,aff:1,amz:1,seo:1,geo:1,plan:1,prod:1,nyshoot:1,nyrun:1,ooh:1,wheat:1,ctv:1,popup:1}};
 const META={
- a:{name:'Tier A',sub:'The photography, then ads from the same photos'},
- b:{name:'Tier B',sub:'The recommendation: a planned launch with creators'},
- c:{name:'Tier C',sub:'Shoot for the moon: the full New York launch'}};
-const KEYS=['creative','plan','org','aff','amz','email','seo','geo','nyc'];
-const RATE=200, H={p1:263,p1aff:142,p1nyc:137,p2:254,p2aff:96,p2nyc:376}, FLIGHT=78400, VEND=145200;
+ a:{name:'Tier A',sub:'Catalog photography, then ads from the same photos'},
+ b:{name:'Tier B',sub:'The recommendation: ads, creators, Amazon and search'},
+ c:{name:'Tier C',sub:'Everything in B, plus a campaign and a New York launch'}};
+/* Hours at $200 from the SWAASA scope draft. New York: 137 planning + 376 production hours; the 8-week flight is 392 hours. Vendor mid estimates include 10% contingency. */
+const RATE=200, H={p1:263,p1aff:142,p2:254,p2aff:96,nys:513}, NYRUN=78400, OOH=110000, WHEAT=33000;
+const NYK=['nyshoot','nyrun','ooh','wheat','ctv','popup'], NEEDSHOOT=['ooh','wheat','ctv'];
+const camp=s=>!!s.plan&&!!s.prod;
+const avail=(s,k)=>!NYK.includes(k)||(camp(s)&&(!NEEDSHOOT.includes(k)||!!s.nyshoot));
+const has=(s,k)=>!!s[k]&&avail(s,k);
+const hPlan=s=>H.p1+(s.aff?H.p1aff:0), hProd=s=>H.p2+(s.aff?H.p2aff:0);
+const less=(v,d)=>d?`${usd(v*(1-d))} one-time · ${usd(v)} less the ${Math.round(d*100)}% volume discount`:`${usd(v)} one-time`;
 
 function calc(s){
- const base=cpoBase(), plan=!!s.plan, cpo=base*(plan?.85:1);
- const nyc=plan&&!!s.nyc;
- const paid=s.m/cpo, aff=s.aff?AFF_ORDERS:0, orders=paid+aff, lift=nyc?paid*.2:0;
+ const C=camp(s), ny=k=>has(s,k);
+ const base=cpoBase(), cpo=base*(C?.85:1);
  const media=s.m, ads=media>0, cat=CAT[s.cat]||CAT[48];
- const assets=s.creative&&ads?Math.round(4*s.m/5000):0, creativeRaw=assets*CRATE;
- const addons=[s.org&&['Organic social',2500],s.aff&&['Creator and affiliate program',3000],s.amz&&['Amazon',2500],s.email&&['Email, SMS and reviews',1500],s.seo&&['SEO',3000],s.geo&&['AI search visibility',2500]].filter(Boolean);
+ const paid=media/cpo, aff=s.aff?AFF_ORDERS:0, orders=paid+aff, lift=(ny('ooh')||ny('wheat')||ny('ctv'))?paid*.2:0;
+ const assets=s.creative&&ads?Math.round(4*media/5000):0, creativeRaw=assets*CRATE;
+ const feeRaw=ads?Math.max(5000,.05*media):0;
+ const addons=[s.aff&&['Creator and affiliate program',3000],s.amz&&['Amazon',2500],s.seo&&['SEO',3000],s.geo&&['AI search visibility',2500],s.org&&['Organic social',2500],s.email&&['Email, SMS and reviews',1500]].filter(Boolean);
  const addGross=addons.reduce((a,x)=>a+x[1],0);
- const size=(ads?Math.max(5000,.05*media):0)+creativeRaw+addGross;
+ const h1=s.plan?hPlan(s):0, h2=s.prod?hProd(s):0, p1=h1*RATE, p2=h2*RATE;
+ const setupRaw=ads?5000:0, catRaw=cat.p;
+ const ones=[s.plan&&['Campaign planning',p1],s.prod&&['Campaign production',p2],ny('nyshoot')&&['New York shoot: spots and poster art',H.nys*RATE],s.email&&['Email and SMS build',3000]].filter(Boolean);
+ const onesRaw=ones.reduce((a,x)=>a+x[1],0);
+ const runRaw=ny('nyrun')?NYRUN:0, vendors=[ny('ooh')&&['Out-of-home vendors, mid estimate',OOH],ny('wheat')&&['Wheatpasting vendors, mid estimate',WHEAT]].filter(Boolean), vend=vendors.reduce((a,x)=>a+x[1],0);
+ const moRaw=feeRaw+creativeRaw+addGross, preRaw=setupRaw+catRaw+onesRaw;
+ const size=moRaw+(preRaw+runRaw)/12; /* one-time Mason fees count as a twelfth a month */
  const band=size>=25000?3:size>=15000?2:1, next=band===1?15000-size:band===2?25000-size:0;
- const feeRaw=!ads?0:band===3?Math.max(3500,.04*media):Math.max(5000,.05*media);
- const d=band===3?.15:0, addD=band===3?.15:band===2?.10:0;
- const fee=feeRaw*(1-d), creative=creativeRaw*(1-d), addNet=addGross*(1-addD), comm=aff*AOV*.15;
- const setup=!ads?0:band===3?3750:band===2?4250:5000;
- const h1=plan?H.p1+(s.aff?H.p1aff:0)+(nyc?H.p1nyc:0):0, h2=plan?H.p2+(s.aff?H.p2aff:0)+(nyc?H.p2nyc:0):0, p1=h1*RATE, p2=h2*RATE;
- const ones=[plan&&[`Phase 1: plan, ${h1} hours`,p1],plan&&[`Phase 2: produce, ${h2} hours`,p2],s.email&&['Email and SMS build',3000]].filter(Boolean);
- const onesRaw=ones.reduce((a,x)=>a+x[1],0), onesNet=onesRaw, catP=cat.p, flight=nyc?FLIGHT:0, vend=nyc?VEND:0, nycMedia=flight+vend;
+ const d=band===3?.15:band===2?.10:0, k=1-d;
+ const fee=feeRaw*k, creative=creativeRaw*k, addNet=addGross*k, comm=aff*AOV*.15;
+ const setup=setupRaw*k, catP=catRaw*k, onesNet=onesRaw*k, nycMason=runRaw*k, nycMedia=nycMason+vend;
  const monthly=media+fee+creative+addNet+comm, oneTime=setup+catP+onesNet+nycMedia;
- const discMo=(feeRaw+creativeRaw)*d+addGross*addD, discOne=0;
- return {s,ads,cat,catP,size,band,next,media,feeRaw,fee,assets,creativeRaw,creative,addons,addGross,addNet,comm,setup,ones,onesRaw,onesNet,nycMedia,flight,vend,h1,h2,p1,p2,
-  monthly,oneTime,year:monthly*MOS+oneTime,pre:oneTime-nycMedia,discMo,discOne,d,addD,cpo,paid,aff,orders,lift,
+ const discMo=moRaw*d, discPre=preRaw*d;
+ return {s,ads,cat,catP,catRaw,size,band,next,media,feeRaw,fee,assets,creativeRaw,creative,addons,addGross,addNet,comm,setupRaw,setup,ones,onesRaw,onesNet,runRaw,nycMason,vendors,vend,nycMedia,h1,h2,p1,p2,
+  monthly,oneTime,year:monthly*MOS+oneTime,pre:oneTime-nycMedia,preRaw,discMo,discPre,d,cpo,paid,aff,orders,lift,
   cpoAll:orders?media/orders:0,roas:media?paid*AOV/media:0,rev:orders*AOV};
 }
 
@@ -639,7 +650,7 @@ const D='97366350eb26e9565ff6af0d';
 const NEED='<span class="need">Real example needed</span>';
 const LEWIS='lewisuniversity.mp4';
 const PHASES=[
- ['Discovery','The SWAASA platform from SOW #7220, boiled down to one idea and one line.'],
+ ['Discovery','The campaign line from planning, turned into one idea for the spot.'],
  ['Storyboards','A frame-by-frame plan of the :30 and :15.'],
  ['Animatic','The storyboards cut to timing with temporary audio, so you can react before the shoot.'],
  ['Script','Final voiceover, on-screen text and claims review.'],
@@ -654,16 +665,16 @@ const ARCH=[
  ['Heritage and craft','Instagram','The mill story','Design and textile creators who can tell the story from the 1957 mill photos to your bed.']];
 
 const EL=[
- {g:'The foundation',k:'setup',fixed:1,ads:1,t:'Launch setup: accounts, pixels and the AI creative workflow',
-  p:s=>{const L=calc(s).setup;return L<5000?`${usd(L)} one-time · ${Math.round((1-L/5000)*100)}% off the $5,000 list price, based on the size of the plan`:'$5,000 one-time';},
-  d:()=>'The most important money in the plan, and it\'s spent before a dollar of media. Mason opens and connects your Meta, Google, TikTok and Amazon accounts, then installs the Meta pixel and Conversions API, Google Ads conversions, creator links, promo codes and Klaviyo, all piped into Accipiter alongside the analytics from SOW #7220. We also build the AI creative workflow: your products, colors and claims loaded once, so every future edit and variation stays true to the real product. When ads start, no data is lost to missing tracking.',
-  ex:()=>`<figure><div class="stack"><div>SWAASA Shopify checkout<span>ORDER</span></div><div class="ar">↓</div><div>GA4 + Google Tag Manager<span>SOURCE OF TRUTH</span></div><div class="ar">↓</div><div>Creator links + promo codes<span>WHO SENT THE ORDER</span></div><div class="ar">↓</div><div>Meta, Google, Amazon<span>CONVERSIONS SENT BACK</span></div><div class="ar">↓</div><div class="acc-node">Accipiter<span>SEES EVERY ORDER · STEERS THE BUDGET</span></div><div class="ar">+</div><div>AI creative workflow<span>PRODUCT-ACCURATE VARIATIONS</span></div></div></figure>`},
  {g:'The foundation',k:'shoot',fixed:1,t:'Catalog photography: SOW #7266',
-  p:s=>{const c=CAT[s.cat]||CAT[48];return `${usd(c.p)} one-time · ${c.name}, ${c.img} finished images, as quoted in SOW #7266`;},
+  p:s=>{const c=CAT[s.cat]||CAT[48];return `${less(c.p,calc(s).d)} · ${c.name}, ${c.img} finished images, as quoted in SOW #7266`;},
   d:s=>`The store can't launch with empty tiles. Mason photographs the actual products: one catalog image per SKU, 6 close-ups of the weave and construction, 4 bedroom photographs across two bed setups, and 4 AI-assisted lifestyle variations built from those photographs without changing the product. Still photography for digital use only. Video, talent and out-of-home usage aren't included.`,
   ex:()=>`<figure><div style="display:grid;grid-template-columns:1.2fr 1fr;gap:8px"><img class="pimg" src="${D}/dvkap-pillow-model.jpg" alt="A model holding a cream D.V. Kap pillow with a black line pattern against the sea" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;height:100%"><div style="display:grid;gap:8px">${['dvkap-fabric-3','dvkap-fabric-2','dvkap-fabric-1'].map(f=>`<img class="pimg" src="${D}/${f}.jpg" alt="D.V. Kap fabric, close up" loading="lazy" style="aspect-ratio:16/10;object-fit:cover">`).join('')}</div></div><figcaption>Product and fabric photography Mason shot for D.V. Kap, a luxury textile brand. SWAASA's catalog gets the same treatment: every product styled, then the weave up close.</figcaption></figure>`},
+ {g:'The foundation',k:'setup',fixed:1,ads:1,t:'Launch setup: accounts, pixels and the AI creative workflow',
+  p:s=>less(5000,calc(s).d),
+  d:()=>'The most important money in the plan, and it\'s spent before a dollar of media. Mason opens and connects your Meta, Google, TikTok and Amazon accounts, then installs the Meta pixel and Conversions API, Google Ads conversions, creator links, promo codes and Klaviyo, all piped into Accipiter alongside the analytics from SOW #7220. We also build the AI creative workflow: your products, colors and claims loaded once, so every future edit and variation stays true to the real product. When ads start, no data is lost to missing tracking.',
+  ex:()=>`<figure><div class="stack"><div>SWAASA Shopify checkout<span>ORDER</span></div><div class="ar">↓</div><div>GA4 + Google Tag Manager<span>SOURCE OF TRUTH</span></div><div class="ar">↓</div><div>Creator links + promo codes<span>WHO SENT THE ORDER</span></div><div class="ar">↓</div><div>Meta, Google, Amazon<span>CONVERSIONS SENT BACK</span></div><div class="ar">↓</div><div class="acc-node">Accipiter<span>SEES EVERY ORDER · STEERS THE BUDGET</span></div><div class="ar">+</div><div>AI creative workflow<span>PRODUCT-ACCURATE VARIATIONS</span></div></div></figure>`},
  {g:'The foundation',k:'media',fixed:1,ads:1,t:'Meta and Google ads',
-  p:s=>!s.m?'No ads yet':`${usd(s.m)} a month of ad spend + a media fee of ${calc(s).band===3?'$3,500 or 4%':'$5,000 or 5%'} of spend, whichever is greater`,
+  p:s=>!s.m?'No ads yet':`${usd(s.m)} a month of ad spend, paid to Meta and Google · Mason's fee is media management, below`,
   d:s=>`Meta prospecting and retargeting, creator content run as partnership ads, plus Google Search, Shopping and Performance Max on bedding terms like "organic cotton sheets" and "cooling comforter." National from day one.<div class="medsel" role="group" aria-label="Monthly ad spend">${MEDIA.map(v=>`<button type="button" data-m="${v}" aria-pressed="${s.m===v}">${v?'$'+v/1000+'K a month':'No ads yet'}</button>`).join('')}</div>`,
   ex:()=>`<div class="ugcstat" style="margin-top:12px"><b>$61</b> average cost per order <span>across every Mason home brand on Meta last holiday season</span></div>`,
   after:()=>`<figure class="medtab"><div class="scroll"><table><thead><tr><th>Mason home-goods clients</th><th class="n">Spend</th><th class="n">Orders</th><th class="n">Cost per order</th></tr></thead><tbody>
@@ -675,25 +686,16 @@ const EL=[
  {g:'The foundation',k:'creative',sub:1,t:'Performance creative',
   p:s=>`${Math.round(4*s.m/5000)} new ads a month at ${usd(CRATE)} each`,
   d:()=>'Short, fast-turn ads cut from the catalog photos, campaign content and creator videos: statics, carousels and 9:16 video. Four new ads for every $5,000 of spend keeps them from going stale. In Tier A they come straight from the SOW #7266 photos, the same ones on the site.',
-  ex:()=>`<div class="crv"><figure><video class="v45" src="roam-video.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>Video from Mason's work with ROAM Luggage.</figcaption></figure><figure><img class="ban" src="${D}/floof-carousel.jpg" alt="FLOOF story ad: two embroidered pillows with a quote from Dwell's executive editor" loading="lazy" style="aspect-ratio:9/16;object-fit:cover"><figcaption>A FLOOF story ad from Mason's creative program. The top variations ran at about 6× return on ad spend.</figcaption></figure></div><figure><div class="bnr"><img src="${D}/floof-300x250.gif" alt="FLOOF display banner: As seen in Elle Decor, Better Homes and Gardens and House Beautiful" loading="lazy"><img src="${D}/marimekko-300x600.jpg" alt="Marimekko Black Friday display banner" loading="lazy"><img src="${D}/vosges-300x600.jpg" alt="Vosges Haut-Chocolat spring display banner" loading="lazy"></div><figcaption>Display banners Mason made for FLOOF, Marimekko and Vosges Haut-Chocolat.</figcaption></figure>`},
- {g:'The foundation',k:'mgmt',fixed:1,ads:1,t:'Weekly optimization and monthly reporting',
-  p:()=>'Included in the media fee',
-  d:()=>'A Mason team on the account every week, and a monthly report against the targets: orders, cost per order and return on ad spend.',
+  ex:()=>`<div class="crv"><figure><video class="v45" src="${D}/floof-ugc.mp4" autoplay muted loop playsinline preload="metadata" style="aspect-ratio:9/16"></video><figcaption>A FLOOF creator video from Mason's performance program, cut as a 9:16 ad.</figcaption></figure><figure><img class="ban" src="${D}/floof-carousel.jpg" alt="FLOOF story ad: two embroidered pillows with a quote from Dwell's executive editor" loading="lazy" style="aspect-ratio:9/16;object-fit:cover"><figcaption>A FLOOF story ad from Mason's creative program. The top variations ran at about 6× return on ad spend.</figcaption></figure></div><figure><div class="bnr"><img src="${D}/floof-300x250.gif" alt="FLOOF display banner: As seen in Elle Decor, Better Homes and Gardens and House Beautiful" loading="lazy"><img src="${D}/marimekko-300x600.jpg" alt="Marimekko Black Friday display banner" loading="lazy"><img src="${D}/vosges-300x600.jpg" alt="Vosges Haut-Chocolat spring display banner" loading="lazy"></div><figcaption>Display banners Mason made for FLOOF, Marimekko and Vosges Haut-Chocolat.</figcaption></figure>`},
+ {g:'The foundation',k:'mgmt',fixed:1,ads:1,t:'Media management',
+  p:s=>{const r=calc(s);return r.ads?`${usd(r.fee)} a month · $5,000 or 5% of ad spend, whichever is greater${r.d?`, less the ${Math.round(r.d*100)}% volume discount`:''}`:'With ads';},
+  d:()=>'Mason runs the ads. A team on the account every week, building campaigns, testing creative and moving budget to what sells, then a monthly report against the targets: orders, cost per order and return on ad spend.',
   ex:()=>`<figure><img class="rep" src="${D}/report-forecast.jpg" alt="Accipiter end-of-month forecast: a written summary, spend pacing bars by campaign type, and a forecast table" loading="lazy"><figcaption>The end-of-month forecast in Accipiter, Mason's own software: where spend and orders will land, in plain English. Client numbers blurred.</figcaption></figure>`},
 
  {g:'Runs on Accipiter · with ads',k:'accl',fixed:1,ads:1,t:'Accipiter: the software that runs your account',
   p:()=>'Included with any ad plan, at no extra charge',
   d:()=>'Mason ran ads for 18 years, then built Accipiter to do what no agency team can do by hand: watch every dollar, every ad and every order, every day. It paces your budget daily, tells us which ads are tiring before results drop, ties every change we make to what happened next, and forecasts the month before it ends.',
   ex:()=>`<ul class="accf"><li><b>Daily pacing</b>Spend steered toward the monthly goal every day, not fixed at month end.</li><li><b>Change log</b>Every change we make, tied to what happened to orders after it.</li><li><b>Creative fatigue</b>Flags ads losing steam and the ones ready to scale.</li><li><b>Forecast</b>Where spend, orders and revenue will land this month.</li><li><b>Ask Accipiter</b>Ask any question about your results and get an answer from your own data.</li></ul><figure style="margin-top:14px"><img class="rep" src="${D}/report-fatigue.jpg" alt="Accipiter creative fatigue chart: click-through rate by ad over 120 days, with lists of winners, fatigued ads and replacement candidates" loading="lazy"><figcaption>The creative fatigue review: which ads to keep, which to rotate out and which to scale up.</figcaption></figure>`},
-
- {g:'Phases 1 and 2: plan and produce the campaign',k:'plan',t:'Campaign planning and production',
-  p:s=>{const r=calc(s);return `${usd(r.p1+r.p2)} one-time · Phase 1 plan ${usd(r.p1)} + Phase 2 produce ${usd(r.p2)}, at $200 an hour`;},
-  d:s=>`Phased like SOW #7220. <b>Phase 1 is the recipe:</b> campaign strategy, the campaign line and messaging, personas, the KPI and measurement plan, and the Meta and Google plan${s.aff?', plus the creator and affiliate program: tiers and commissions, tracked links and codes, recruiting 50+ creators and seeding them product':''}${s.nyc?', plus the New York plan: a ZIP-code audience map and vetted connected TV, out-of-home, wheatpasting and pop-up vendors':''}. <b>Phase 2 makes it:</b> the campaign concept, the paid social and search ad suite, tracking QA and the launch runbook${s.aff?', plus creator briefs, content approvals and launch-day scheduling':''}${s.nyc?', plus a two-day New York shoot with talent, :30 and :15 spots, out-of-home and wheatpaste design, and pop-up creative':''}. <b>Phase 3 goes live</b> with the monthly fees above. How much planning a launch needs depends on where SWAASA shows up, and that's the real difference between the tiers. Modeled as a 15% lower cost per order.`,
-  ex:()=>`<figure><div class="fdr">${['one-textile-can-completely-change','blue-fluffy','50-years-short'].map((v,i)=>`<video src="${D}/${v}.mp4" ${i?'controls':'autoplay loop'} muted playsinline preload="metadata"></video>`).join('')}</div><figcaption>The "Factory founder" series Mason makes for FLOOF: the founder answers real customer questions from the factory floor. SWAASA's version comes from your mill: why gauze breathes, what GOTS means, how a sheet gets woven.</figcaption></figure><div class="crv" style="margin-top:12px"><figure><video class="v45" src="${D}/dvkap-brand.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>Brand film Mason made for D.V. Kap, a home textiles brand.</figcaption></figure><figure><img class="ban" src="${D}/dvkap-pillow.jpg" alt="A model in sunglasses holding a large patterned D.V. Kap pillow in front of the sea" loading="lazy" style="aspect-ratio:4/5;object-fit:cover"><figcaption>D.V. Kap editorial imagery. FLOOF's ran the same way: pictures a brand keeps posting for a season.</figcaption></figure></div>`},
- {g:'Content that lasts',k:'org',t:'Organic social',
-  p:()=>'$2,500 a month',
-  d:()=>'Mason plans and publishes the SWAASA Instagram and TikTok calendar from the brand library, answers comments and reposts the best creator content. Not counted in the order targets.',
-  ex:()=>`<figure><ol class="flow"><li><b>Mon</b>The weave, close up: why gauze breathes</li><li><b>Wed</b>A creator's night with the cooling comforter</li><li><b>Fri</b>From the mill: a 1957 photograph and the story behind it</li><li><b>Sun</b>A short film from the brand library</li></ol><figcaption>A sample week.</figcaption></figure><figure style="margin-top:12px"><img class="pimg" src="${D}/dvkap-fabric-2.jpg" alt="DV Kap velvet jacquard fabric, close up" loading="lazy" style="aspect-ratio:16/10;object-position:center 30%"><figcaption>Fabric photography from Mason's work with DV Kap, built to post for a season, not a week.</figcaption></figure>`},
 
  {g:'Let other people sell it',k:'aff',t:'Creator and affiliate program',
   p:()=>'$3,000 a month + 15% commission per order',
@@ -705,11 +707,6 @@ const EL=[
   d:()=>'Listings, A+ content built from the shoot, Sponsored Products and the Amazon affiliate program, managed in the same weekly rhythm as Meta and Google. Needs a SWAASA listing or storefront at launch. Amazon media is billed separately and isn\'t counted in the targets.',
   ex:()=>`<figure><div class="serp"><div class="q">organic cotton gauze sheets queen</div><div style="display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start"><img src="${D}/dvkap-fabric-1.jpg" alt="" style="width:110px;aspect-ratio:1;object-fit:cover;border-radius:6px"><div><div class="sp">Sponsored · SWAASA</div><div class="t">SWAASA Organic Cotton Gauze Sheet Set, GOTS Certified, Queen, Sand</div><div class="d">From our own mill. Breathable gauze that softens with every wash.</div><div class="o"><div style="width:40%"></div><div style="width:65%"></div></div></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px">${['The weave, up close','Made in our own mill','Hot sleeper? Start here'].map((x,i)=>`<div style="background:#e8e3d8;border-radius:6px;padding:10px;font-size:12px;min-height:64px"><b style="display:block;font-size:11px;color:#7a7a72;font-weight:500">A+ module ${i+1}</b>${x}</div>`).join('')}</div></div><figcaption>A sketch of how a SWAASA listing would come together: the shoot's photos in the listing, the brand story in A+ content, Sponsored Products on top. Not live work.</figcaption></figure>`},
 
- {g:'Keep customers coming back',k:'email',t:'Email, SMS and reviews',
-  p:()=>'$3,000 one-time build + $1,500 a month',
-  d:()=>'A waitlist before launch, welcome flows with a founding-member offer, and a reviews program, so the first buyers become the proof for the next ones. Sheets wear out and guests need a set, so the second order is the cheapest one. Tools run about $300 to $500 a month.',
-  ex:()=>`<figure><ol class="flow"><li><b>Pre-launch</b>Join the waitlist → first look and founding-member pricing</li><li><b>Day 0</b>Left checkout → a reminder with a close-up of the weave</li><li><b>Day 21</b>Three weeks of sleep → ask for a review and a photo</li><li><b>Month 6</b>Time for a second set → the matching duvet or a new color</li></ol><figcaption>The four flows we'd build first. Not counted in the order targets.</figcaption></figure><figure style="margin-top:14px"><div class="emails">${[1,2,3].map(i=>`<img src="${D}/caldrea-email-${i}.jpg" alt="Caldrea email Mason designed" loading="lazy" style="aspect-ratio:1/1.9;object-fit:cover;object-position:top">`).join('')}</div><figcaption>Emails Mason designs and sends for Caldrea, a home-scent brand: a back-in-stock offer, a color of the month, a seasonal story.</figcaption></figure>`},
-
  {g:'Get found without paying',k:'seo',t:'SEO',
   p:()=>'$3,000 a month',
   d:()=>'Content, collection pages and product-feed work so SWAASA ranks on its own in Google for searches like "GOTS certified sheets" and "best cooling comforter." Builds on the launch SEO in SOW #7220.',
@@ -719,28 +716,67 @@ const EL=[
   d:()=>'Getting SWAASA named when people ask ChatGPT, Google\'s AI Overviews or Perplexity for bedding advice: which sheets breathe, what GOTS means, the best cooling comforter. We track which questions mention SWAASA, then build the pages, reviews and third-party mentions those answers draw from.',
   ex:()=>`<figure><img class="pimg" src="${D}/profound-shopping.jpg" alt="Profound dashboard showing a brand's visibility score in AI shopping answers, ranked against competitors" loading="lazy" style="border-radius:8px;border:1px solid var(--line)"><figcaption>Profound, the AI search platform Mason licenses. It shows how often a brand and its products come up in ChatGPT shopping answers, and who ranks above them. Shown with Profound's demo data; SWAASA's would track bedding questions against the brands you compete with.</figcaption></figure>`},
 
- {g:'Make New York notice',k:'nyc',t:'The New York launch: connected TV, out-of-home, wheatpasting and a pop-up',
-  p:()=>`Adds ${usd((H.p1nyc+H.p2nyc)*RATE)} to planning and production, ${usd(FLIGHT)} to run the 8-week launch flight, and about ${usd(VEND)} paid to vendors`,
-  d:s=>`Every channel live in the same launch week. Connected TV in priority New York ZIP codes, transit, street and wild posting in two or three neighborhoods, and a two-day pop-up, while Meta, Google and creators capture the demand nationally. The vendor figure is a mid estimate: $59,400 to $277,750 depending on weight. Connected TV media, production crew and talent are paid separately. Modeled as a 20% lift on paid orders while it runs.${s.plan?'':' <b>Needs campaign planning and production.</b>'}`,
-  ex:()=>`<figure><video class="lewis" src="${LEWIS}" controls muted playsinline preload="metadata"></video><figcaption>Mason's commercial work for Lewis University. Yours would be made the same way:</figcaption></figure><ol class="phases">${PHASES.map(p=>`<li><b>${p[0]}</b>${p[1]}</li>`).join('')}</ol><div style="margin-top:14px"><div class="two"><figure><img class="rep" src="${D}/dd-mntn.jpg" alt="Dagne Dover backpack being packed on a bed" loading="lazy"><figcaption>Dagne Dover on connected TV, a Mason program with MNTN: about 9× return on ad spend.</figcaption></figure><figure style="margin-top:10px"><img class="rep" src="${D}/dvkap-billboard.jpg" alt="A large D.V. Kap billboard: a model holding a patterned pillow against clouds" loading="lazy"><figcaption>A D.V. Kap billboard Mason designed, as installed.</figcaption></figure><figure style="margin-top:10px"><img class="rep" src="${D}/dvkap-tradeshow.webp" alt="A D.V. Kap tradeshow booth: a large printed model photo with the brand's fabrics on the walls" loading="lazy" style="max-width:300px;aspect-ratio:337/600;object-fit:cover"><figcaption>A D.V. Kap tradeshow booth Mason designed, as installed.</figcaption></figure><figure><video class="rep" src="${D}/lewis-led.mp4" autoplay muted loop playsinline preload="metadata" style="aspect-ratio:1632/476;background:#000"></video><img class="rep" style="margin-top:8px" src="${D}/ohare-led.jpg" alt="Lewis University ad on the giant LED wall over an O'Hare escalator" loading="lazy"><figcaption>Out-of-home Mason made for Lewis University on the LED wall at Chicago O'Hare.</figcaption></figure></div><figure style="margin-top:12px"><img class="rep" src="${D}/floof-shelter.jpg" alt="Mockup of a FLOOF creator ad on a Fifth Avenue bus shelter" loading="lazy"><figcaption>A New York bus-shelter concept Mason designed for FLOOF, using creator content. A mockup, not a live placement.</figcaption></figure></div>`}
+ {g:'Content that lasts',k:'org',t:'Organic social',
+  p:()=>'$2,500 a month',
+  d:()=>'Mason plans and publishes the SWAASA Instagram and TikTok calendar from the brand library, answers comments and reposts the best creator content. Not counted in the order targets.',
+  ex:()=>`<figure><ol class="flow"><li><b>Mon</b>The weave, close up: why gauze breathes</li><li><b>Wed</b>A creator's night with the cooling comforter</li><li><b>Fri</b>From the mill: a 1957 photograph and the story behind it</li><li><b>Sun</b>A short film from the brand library</li></ol><figcaption>A sample week.</figcaption></figure><figure style="margin-top:12px"><div class="fdr">${['one-textile-can-completely-change','blue-fluffy','50-years-short'].map((v,i)=>`<video src="${D}/${v}.mp4" ${i?'controls':'autoplay loop'} muted playsinline preload="metadata"></video>`).join('')}</div><figcaption>The "Factory founder" series Mason makes for FLOOF: the founder answers real customer questions from the factory floor. SWAASA's version comes from your mill: why gauze breathes, what GOTS means, how a sheet gets woven.</figcaption></figure>`},
+
+ {g:'Keep customers coming back',k:'email',t:'Email, SMS and reviews',
+  p:()=>'$3,000 one-time build + $1,500 a month',
+  d:()=>'A waitlist before launch, welcome flows with a founding-member offer, and a reviews program, so the first buyers become the proof for the next ones. Sheets wear out and guests need a set, so the second order is the cheapest one. Tools run about $300 to $500 a month.',
+  ex:()=>`<figure><ol class="flow"><li><b>Pre-launch</b>Join the waitlist → first look and founding-member pricing</li><li><b>Day 0</b>Left checkout → a reminder with a close-up of the weave</li><li><b>Day 21</b>Three weeks of sleep → ask for a review and a photo</li><li><b>Month 6</b>Time for a second set → the matching duvet or a new color</li></ol><figcaption>The four flows we'd build first. Not counted in the order targets.</figcaption></figure><figure style="margin-top:14px"><div class="emails">${[1,2,3].map(i=>`<img src="${D}/caldrea-email-${i}.jpg" alt="Caldrea email Mason designed" loading="lazy" style="aspect-ratio:1/1.9;object-fit:cover;object-position:top">`).join('')}</div><figcaption>Emails Mason designs and sends for Caldrea, a home-scent brand: a back-in-stock offer, a color of the month, a seasonal story.</figcaption></figure>`},
+
+ {g:'The campaign',k:'plan',t:'Campaign planning',
+  p:s=>less(hPlan(s)*RATE,calc(s).d),
+  d:s=>`The difference between a photo shoot and a campaign. Mason researches who buys premium bedding and why, finds the message that moves them, and writes the one line SWAASA says everywhere: in the ads, in what the creators say, on connected TV and on the street${s.aff?'. Includes the creator program plan: tiers, commissions, tracked links and recruiting 50+ creators':''}. With production, modeled as a 15% lower cost per order.`,
+  ex:()=>`<figure><video class="lewis" src="${LEWIS}" controls muted playsinline preload="metadata"></video><figcaption>Mason's campaign work for Lewis University, built around one line, "For a better world," and carried through TV, out-of-home and social.</figcaption></figure>`},
+ {g:'The campaign',k:'prod',t:'Campaign production',
+  p:s=>less(hProd(s)*RATE,calc(s).d),
+  d:s=>`Making it. The campaign idea becomes the paid social and search ad suite, a short brand film and the library the performance creative draws from${s.aff?', plus creator briefs and content approvals':''}, with tracking checked and a launch runbook before a dollar is spent.`,
+  ex:()=>`<div class="crv"><figure><video class="v45" src="${D}/dvkap-brand.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>Brand film Mason made for D.V. Kap, a home textiles brand.</figcaption></figure><figure><img class="ban" src="${D}/dvkap-pillow.jpg" alt="A model in sunglasses holding a large patterned D.V. Kap pillow in front of the sea" loading="lazy" style="aspect-ratio:4/5;object-fit:cover"><figcaption>D.V. Kap editorial imagery. FLOOF's ran the same way: pictures a brand keeps posting for a season.</figcaption></figure></div>`},
+
+ {g:'Make New York notice',k:'nyshoot',t:'New York shoot: a :30, a :15 and the poster art',
+  p:s=>less(H.nys*RATE,calc(s).d),
+  d:s=>`A two-day New York shoot with crew and talent, cleared for TV, out-of-home and social, then cut into a :30, a :15 and every social size, plus the poster, wheatpaste and pop-up designs. Connected TV, out-of-home and wheatpasting all run on it.${camp(s)?'':' <b>Needs campaign planning and production.</b>'}`,
+  ex:()=>`<ol class="phases">${PHASES.map(p=>`<li><b>${p[0]}</b>${p[1]}</li>`).join('')}</ol>`},
+ {g:'Make New York notice',k:'nyrun',t:'Running the 8-week New York flight',
+  p:s=>{const d=calc(s).d;return `${usd(NYRUN*(1-d))} at launch${d?` · ${usd(NYRUN)} less the ${Math.round(d*100)}% volume discount`:''}`;},
+  d:s=>`Mason books, traffics and watches every New York placement for eight weeks, alongside Meta, Google and the creators, and reports what each one did. Connected TV, out-of-home and wheatpasting are modeled together as a 20% lift on paid orders while the flight runs.${camp(s)?'':' <b>Needs campaign planning and production.</b>'}`,
+  ex:()=>`<figure><ol class="flow"><li><b>Week 0</b>Every placement booked, art delivered, links and codes tested</li><li><b>Week 1</b>Everything live in the same week</li><li><b>Weeks 2 to 7</b>Budget moved toward the neighborhoods and placements that sell</li><li><b>Week 8</b>Wrap and a readout: what each placement did</li></ol><figcaption>How the eight weeks run.</figcaption></figure>`},
+ {g:'Make New York notice',k:'ooh',t:'Out-of-home: transit and street',
+  p:()=>`About ${usd(OOH)} paid to vendors at cost · mid estimate, $44,000 to $220,000 depending on weight`,
+  d:s=>`Subway, bus-shelter and street placements in two or three neighborhoods where SWAASA's buyers live, including near competitors' stores. Includes 10% for printing, installation and rush fees.${camp(s)?'':' <b>Needs campaign planning and production.</b>'}${camp(s)&&!s.nyshoot?' <b>Needs the New York shoot.</b>':''}`,
+  ex:()=>`<div class="two"><figure><img class="rep" src="${D}/dvkap-billboard.jpg" alt="A large D.V. Kap billboard: a model holding a patterned pillow against clouds" loading="lazy"><figcaption>A D.V. Kap billboard Mason designed, as installed.</figcaption></figure><figure style="margin-top:10px"><video class="rep" src="${D}/lewis-led.mp4" autoplay muted loop playsinline preload="metadata" style="aspect-ratio:1632/476;background:#000"></video><img class="rep" style="margin-top:8px" src="${D}/ohare-led.jpg" alt="Lewis University ad on the giant LED wall over an O'Hare escalator" loading="lazy"><figcaption>Out-of-home Mason made for Lewis University on the LED wall at Chicago O'Hare.</figcaption></figure></div>`},
+ {g:'Make New York notice',k:'wheat',t:'Wheatpasting',
+  p:()=>`About ${usd(WHEAT)} paid to vendors at cost · mid estimate, $13,750 to $55,000 depending on weight`,
+  d:s=>`Wild posting on construction walls and street fronts, the look New York fashion and design brands use for a launch. Includes 10% for printing and installation.${camp(s)?'':' <b>Needs campaign planning and production.</b>'}${camp(s)&&!s.nyshoot?' <b>Needs the New York shoot.</b>':''}`,
+  ex:()=>`<figure><img class="rep" src="${D}/floof-shelter.jpg" alt="Mockup of a FLOOF creator ad on a Fifth Avenue bus shelter" loading="lazy"><figcaption>A New York street concept Mason designed for FLOOF, using creator content. A mockup, not a live placement.</figcaption></figure>`},
+ {g:'Make New York notice',k:'ctv',t:'Connected TV in priority New York ZIP codes',
+  p:()=>'Media budget set with you, billed at cost',
+  d:s=>`The :30 and :15 on streaming TV, aimed at the New York ZIP codes most likely to buy and measured against ZIP codes that don't see it.${camp(s)?'':' <b>Needs campaign planning and production.</b>'}${camp(s)&&!s.nyshoot?' <b>Needs the New York shoot.</b>':''}`,
+  ex:()=>`<div class="crv"><figure><video class="v45" src="roam-video.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>A studio spot from Mason's work with ROAM Luggage, the kind of video that runs on connected TV.</figcaption></figure><figure><img class="rep" src="${D}/dd-mntn.jpg" alt="Dagne Dover backpack being packed on a bed" loading="lazy"><figcaption>Dagne Dover on connected TV, a Mason program with MNTN: about 9× return on ad spend.</figcaption></figure></div>`},
+ {g:'Make New York notice',k:'popup',t:'A two-day pop-up',
+  p:()=>'Quoted with venues once the dates are set',
+  d:s=>`Two days in a New York storefront where people can lie down on the sheets, timed to the flight and promoted by the creators.${camp(s)?'':' <b>Needs campaign planning and production.</b>'}`,
+  ex:()=>`<figure><img class="rep" src="${D}/dvkap-tradeshow.webp" alt="A D.V. Kap tradeshow booth: a large printed model photo with the brand's fabrics on the walls" loading="lazy" style="max-width:300px;aspect-ratio:337/600;object-fit:cover"><figcaption>A D.V. Kap tradeshow booth Mason designed, as installed.</figcaption></figure>`},
 ];
-const TITLE=Object.fromEntries(EL.map(e=>[e.k,e.t]));
+const TITLE={...Object.fromEntries(EL.map(e=>[e.k,e.t])),ny:'The New York launch'};
 
 /* ---------- state ---------- */
 let SEL={a:{...PRESET.a},b:{...PRESET.b},c:{...PRESET.c}};
-try{const v=JSON.parse(localStorage.getItem('pc-sel3')||'null');if(v&&v.a&&v.b&&v.c){['a','b','c'].forEach(t=>{KEYS.forEach(k=>{if(v[t][k]===undefined)v[t][k]=PRESET[t][k];});v[t].cat=48;if(!MEDIA.includes(v[t].m))v[t].m=PRESET[t].m;v[t].t=t;});SEL=v;}}catch(e){}
-const save=()=>{try{localStorage.setItem('pc-sel3',JSON.stringify(SEL));}catch(e){}};
+try{const v=JSON.parse(localStorage.getItem('pc-sel4')||'null');if(v&&v.a&&v.b&&v.c){['a','b','c'].forEach(t=>{KEYS.forEach(k=>{if(v[t][k]===undefined)v[t][k]=PRESET[t][k];});v[t].cat=48;if(!MEDIA.includes(v[t].m))v[t].m=PRESET[t].m;v[t].t=t;});SEL=v;}}catch(e){}
+const save=()=>{try{localStorage.setItem('pc-sel4',JSON.stringify(SEL));}catch(e){}};
 let cur=null;
 const same=(x,y)=>x.m===y.m&&x.cat===y.cat&&KEYS.every(k=>!!x[k]===!!y[k]);
 const good=r=>r.roas>=1;
 
 const lede=(r,lbl)=>r.ads||r.aff?`<div class="lede"><div class="en">${num(r.orders)}<small> target orders a month</small></div><div class="cpe"><b style="color:${good(r)?'var(--lime)':'var(--org)'}">${num(r.roas,1)}×</b> target return on ad spend · ${usd(r.cpoAll)} ${lbl}</div></div>`:`<div class="lede"><div class="en">${r.cat.img}<small> finished product images</small></div><div class="cpe">Every launch tile filled, ready for ads whenever you are</div></div>`;
-const price=(r,c)=>r.monthly?`<div class="${c}">${usd(r.pre)}<small> before launch, one-time</small></div><div class="ot">then <b>${usd(r.monthly)}</b> a month from launch, about month ${LAUNCH}${r.nycMedia?` + <b>${usd(r.nycMedia)}</b> for the New York launch flight`:''} · <b>${usd(r.year)}</b> in the first 12 months</div>`:`<div class="${c}">${usd(r.oneTime)}<small> one-time</small></div><div class="ot">No monthly fees</div>`;
+const price=(r,c)=>r.monthly?`<div class="${c}">${usd(r.pre)}<small> before launch, one-time</small></div><div class="ot">then <b>${usd(r.monthly)}</b> a month from launch, about month ${LAUNCH}${r.nycMedia?` + <b>${usd(r.nycMedia)}</b> for New York at launch`:''} · <b>${usd(r.year)}</b> in the first 12 months</div>`:`<div class="${c}">${usd(r.oneTime)}<small> one-time</small></div><div class="ot">No monthly fees</div>`;
 /* ---------- cards ---------- */
 function cards(){
  $('#cards').innerHTML=['a','b','c'].map(t=>{
   const r=calc(PRESET[t]),P=PRESET[t];
-  const A=P.m>0,inc=[['shoot',1],['setup',A],['media',A],['creative',P.creative&&A],['accl',A],['plan',P.plan],['org',P.org],['aff',P.aff],['amz',P.amz],['email',P.email],['seo',P.seo],['geo',P.geo],['nyc',P.nyc]];
+  const A=P.m>0,inc=[...EL.filter(e=>!NYK.includes(e.k)).map(e=>[e.k,e.k==='creative'?P.creative&&A:e.fixed?(e.ads?A:1):has(P,e.k)]),['ny',NYK.some(k=>has(P,k))]];
   return `<div class="tcw${t==='b'?' reco':''}"><button type="button" class="tc" data-t="${t}" aria-haspopup="dialog">
    <div><div class="nm">${META[t].name}${t==='b'?' <i class="rec">Recommended</i>':''}</div><div class="sb">${META[t].sub}</div></div>
    ${lede(r,'ad cost per order')}
@@ -760,7 +796,7 @@ function keep(){
   row('Making and shipping them',x=>`${m(-x.prod)}<small>${num(100-MARGIN)}% of sales</small>`)+
   row('Ads and Mason, a month',x=>`${m(-x.r.monthly)}<small>${usd(x.r.media)} ads + ${usd(x.r.monthly-x.r.media)} Mason</small>`)+
   row(B('What you keep, a month'),x=>m(x.net),'tot')+
-  row('One-time, before and at launch',x=>`${m(-x.r.oneTime)}<small>${x.r.nycMedia?'Includes the New York flight':'Setup, shoot'+(x.r.p1?', plan and production':'')}</small>`);
+  row('One-time, before and at launch',x=>`${m(-x.r.oneTime)}<small>${x.r.nycMedia?'Includes the campaign and New York':'Setup and catalog photography'+(x.r.p1||x.r.p2?', the campaign':'')}</small>`);
  $('#o-cpo').textContent=usd(cpoBase());
  const S={a:series('a'),b:series('b'),c:series('c')};KS=S;
  const Q=['a','b','c'].map(t=>S[t]);
@@ -774,7 +810,7 @@ function keep(){
 }
 function series(t){
  const r=calc(PRESET[t]),gp=AOV*MARGIN/100,per=Math.max(REP-1,0)/24,M=[],coh=[];
- const masonMo=r.monthly-r.media,masonOne=r.oneTime-r.nycMedia;
+ const masonMo=r.monthly-r.media,masonOne=r.pre;
  let cum=0,cust=0,reps=0;
  for(let i=1;i<=36;i++){
   const live=i>=LAUNCH,rm=i>12?RM/100:0;
@@ -782,8 +818,8 @@ function series(t){
   const nRep=coh.reduce((z,c)=>z+(i>c.i&&i-c.i<=24?c.n*per:0),0);
   if(nFirst)coh.push({i,n:nFirst});cust+=nFirst;reps+=nRep;
   const o={i,nFirst,nRep,
-   media:(live?r.media:0)+(i===LAUNCH?r.nycMedia:0),
-   ops:(live?masonMo:0)+(i<LAUNCH?masonOne/(LAUNCH-1):0),
+   media:(live?r.media:0)+(i===LAUNCH?r.vend:0),
+   ops:(live?masonMo:0)+(i<LAUNCH?masonOne/(LAUNCH-1):0)+(i===LAUNCH?r.nycMason:0),
    cogs:(nFirst+nRep)*AOV*(1-MARGIN/100),
    first:nFirst*AOV,rep:nRep*AOV};
   o.cost=o.media+o.ops+o.cogs;o.rev=o.first+o.rep;cum+=o.rev-o.cost;o.cum=cum;M.push(o);
@@ -834,7 +870,7 @@ function menu(){
  EL.forEach(e=>{
   if(e.sub)return;
   if(e.g!==g){h+=(g?'</section>':'')+`<section class="grp"><h3>${e.g}</h3>`;g=e.g;}
-  const dis=e.k==='nyc'&&!s.plan, on=e.fixed?(e.k==='media'||!e.ads||s.m>0):(!!s[e.k]&&!dis);
+  const dis=!avail(s,e.k), on=e.fixed?(e.k==='media'||!e.ads||s.m>0):has(s,e.k);
   h+=`<article class="el${on?'':' off'}${dis?' dis':''}"><div><div class="eh">${e.fixed?'':`<input type="checkbox" id="k-${e.k}" data-k="${e.k}" ${on?'checked':''} ${dis?'disabled':''}>`}<label ${e.fixed?'':`for="k-${e.k}"`}><span class="t">${e.t}</span><span class="p">${e.p(s)}</span></label>${e.fixed?`<span class="every">${e.ads&&e.k!=='media'?'With ads':'Every tier'}</span>`:''}</div><div class="d">${e.d(s)}</div><div class="ni">Not included</div></div><div class="ex">${e.ex(s)}</div>${e.after?`<div class="ex" style="grid-column:1/-1">${e.after(s)}</div>`:''}${e.k==='media'&&s.m?subEl(EL.find(x=>x.k==='creative'),s):''}</article>`;
  });
  $('#menu').innerHTML=h+'</section>';
@@ -842,24 +878,27 @@ function menu(){
 }
 function receipt(){
  const t=cur,s=SEL[t],r=calc(s),custom=!same(s,PRESET[t]);
+ const pct=Math.round(r.d*100);
  const rows=[
-  ...(r.ads?[['Meta and Google ad spend',r.media],['Media fee',r.feeRaw]]:[]),
+  ...(r.ads?[['Meta and Google ad spend',r.media],['Media management',r.feeRaw]]:[]),
   ...(r.assets?[[`Performance creative (${r.assets} ads)`,r.creativeRaw]]:[]),
   ...r.addons,
-  ...(r.discMo?[[r.d?'15% off everything Mason charges':'10% off add-ons',-r.discMo,'disc']]:[]),
+  ...(r.discMo?[[`${pct}% volume discount on Mason's monthly fees`,-r.discMo,'disc']]:[]),
   ...(r.comm?[['Creator commissions, on orders only',r.comm]]:[])];
- const ones=[...(r.setup?[['Launch setup',r.setup]]:[]),[`Catalog photography, SOW #7266 (${r.s.cat||48} SKUs)`,r.catP],...r.ones,...(r.nycMedia?[['New York flight media (8 weeks)',r.nycMedia]]:[])];
+ const ones=[...(r.setupRaw?[['Launch setup',r.setupRaw]]:[]),[`Catalog photography, SOW #7266 (${r.s.cat||48} SKUs)`,r.catRaw],...r.ones,...(r.discPre?[[`${pct}% volume discount`,-r.discPre,'disc']]:[])];
+ const launch=[...(r.nycMason?[[`Running the 8-week New York flight${pct?`, ${pct}% off`:''}`,r.nycMason]]:[]),...r.vendors];
+ const tr=x=>`<tr class="${x[2]||''}"><td>${x[0]}</td><td class="n">${x[1]<0?'−'+usd(-x[1]):usd(x[1])}</td></tr>`;
  $('#rcpt').innerHTML=`<div class="lb">${custom?'Your version, starting from '+META[t].name:META[t].name+' as proposed'}</div>
   ${lede(r,'per order')}
   <div class="prw">${price(r,'mo')}</div>
   <div class="det"><table><tbody>
-   ${ones.filter(x=>!/New York flight media/.test(x[0])).map(x=>`<tr><td>${x[0]}</td><td class="n">${usd(x[1])}</td></tr>`).join('')}
+   ${ones.map(tr).join('')}
    <tr class="tot"><td>Before launch, one-time</td><td class="n">${usd(r.pre)}</td></tr>
-   ${r.monthly?`${rows.map(x=>`<tr class="${x[2]||''}"><td>${x[0]}</td><td class="n">${x[1]<0?'−'+usd(-x[1]):usd(x[1])}</td></tr>`).join('')}
+   ${r.monthly?`${rows.map(tr).join('')}
    <tr class="tot"><td>A month, from launch (about month ${LAUNCH})</td><td class="n">${usd(r.monthly)}</td></tr>`:''}
-   ${r.nycMedia?`<tr class="sub"><td>At launch: 8-week New York flight, run by Mason</td><td class="n">${usd(r.flight)}</td></tr><tr class="sub"><td>At launch: New York vendors, mid estimate</td><td class="n">${usd(r.vend)}</td></tr>`:''}
+   ${launch.map(x=>`<tr class="sub"><td>At launch: ${x[0]}</td><td class="n">${usd(x[1])}</td></tr>`).join('')}
   </tbody></table>
-  <p class="band"${r.ads?'':' hidden'}>${r.band===3?'Top discount level: setup $3,750 and 15% off monthly fees.':`Add ${usd(r.next)} a month in Mason fees to unlock ${r.band===1?'a $4,250 setup and 10% off add-ons':'a $3,750 setup and 15% off monthly fees'}.`}</p>
+  <p class="band">${pct?`${pct}% off every Mason fee. `:''}${r.band===3?'The top discount level.':`Add ${usd(r.next)} a month in Mason fees to reach ${r.band===1?'10%':'15%'} off.`}<br><small style="font-weight:400;color:var(--mute)">Over $15,000 a month in Mason fees, everything Mason charges is 10% off; over $25,000, 15%. One-time fees count as a twelfth a month. Ad spend and vendor costs aren't discounted.</small></p>
   <p class="hint">${!r.ads&&!r.aff?'No ads in this version, so no order targets. Add ads above to see them.':''}${r.ads||r.aff?'':'<!--'}${num(r.paid)} orders from ads at about ${usd(r.cpo)} each${r.aff?`, plus ${r.aff} from creators`:''}, at a $${AOV} average order. Targets, not guarantees.${r.ads||r.aff?'':'-->'}${r.lift?` About ${num(r.lift)} more a month while the New York flight runs.`:''}</p></div>
   ${custom?`<button type="button" class="rs" id="rs">Reset to ${META[t].name} as proposed</button>`:''}
   <div class="share"><a class="send" id="send" href="${mailHref(t)}">Send my version to Mason</a><button type="button" class="copy" id="copy">Copy a link to this version</button><p class="hint" id="copied" aria-live="polite">The link keeps every choice above, so anyone you send it to sees the same version.</p></div>`;
@@ -872,14 +911,13 @@ function parsePick(v){
  const o={t,m:MEDIA.includes(+m)?+m:20000,cat:48};
  KEYS.forEach(k=>o[k]=0);
  (ks||'').split('.').forEach(k=>{if(KEYS.includes(k))o[k]=1;});
- if(!o.plan)o.nyc=0;
  return {o,sc:SCEN[sc]!==undefined?sc:null};
 }
 const linkFor=t=>location.origin+location.pathname+'?pick='+pickStr(SEL[t])+'#tier-'+t;
 function mailHref(t){
  const s=SEL[t],r=calc(s),custom=!same(s,PRESET[t]);
  const inc=[],out=[];
- EL.forEach(e=>{if(e.ads&&!s.m)out.push(e.t);else if(e.fixed||(s[e.k]&&!(e.k==='nyc'&&!s.plan)))inc.push(e.t);else out.push(e.t);});
+ EL.forEach(e=>{if(e.ads&&!s.m)out.push(e.t);else if(e.fixed||has(s,e.k))inc.push(e.t);else out.push(e.t);});
  const L=['Hi Mason team,','',`Here's the version of the SWAASA launch plan I'd like to talk about.`,'',
   `Starting from: ${META[t].name}${custom?' (my version)':' as proposed'}`,
   `Before launch, one-time: ${usd(r.pre)}`,`From launch (about month ${LAUNCH}), a month: ${usd(r.monthly)}`,`First 12 months: ${usd(r.year)}`,
@@ -928,7 +966,7 @@ window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h.s
 function pillars(){
  const r=calc(PRESET.b),impr=r.media/CPM*1000;
  const P=[
-  ['Pillar 1','Give people something worth stopping for',`${r.assets}`,'new ads a month, plus creator content and a campaign built in Phases 1 and 2',
+  ['Pillar 1','Give people something worth stopping for',`${r.assets}`,'new ads a month, plus creator content',
    `<p>A stranger decides in a second whether a bedding brand is premium. Today there's nothing to show them. One shoot fixes the store, and the brand library gives Instagram and the site something that lasts longer than an ad.</p><ul><li>Every launch SKU on white, in white, sand and sage</li><li>Bedroom scenes and close-ups of the weave</li><li>Short films about breath, the fabric and the mill</li><li>Fast-turn ads cut from all of it</li></ul>`],
   ['Pillar 2','Put SWAASA in front of the right people',`${num(Math.floor(impr/10000)*10000)}+`,'paid impressions a month, at the cost per thousand Mason paid for luxury home brands on Meta last holiday season, plus 50+ creators posting',
    `<p>Creators make the first introduction, because people trust a person in their own bed more than a brand's ad. Meta and Google follow up with everyone who showed interest, and Amazon catches the people who shop there first.</p><ul><li>50+ creators, TikTok seeding for the cooling comforter</li><li>Meta prospecting, retargeting and partnership ads</li><li>Google Search, Shopping and Performance Max</li><li>Amazon listings and the Amazon affiliate program</li></ul>`],
