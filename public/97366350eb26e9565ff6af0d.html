@@ -361,6 +361,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 .kf:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px rgba(60,110,70,.15)}
 .kin input[type=number]{font:inherit;width:72px;border:0;background:transparent;padding:0;outline:none;color:var(--ink)}
 .kconv{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.kerr{font:600 13px "DM Sans",sans-serif;color:var(--org)}
 .kpre{display:grid;gap:8px;align-content:start;padding-top:22px}.kpre .seg button{white-space:nowrap;padding:0 12px}
 .kcpo{margin:0;font-size:14px;color:#3d3d39}.kcpo b{font:400 22px "Playfair Display",Georgia,serif;color:var(--ink)}
 .kin small{font-size:12px;color:var(--mute)}
@@ -805,7 +806,7 @@ function keep(){
  $('#keep3').innerHTML=
   row3('Customers over three years',x=>`<b>${num(x.cust)}</b><small>${num(x.reps)} repeat orders on top</small>`)+
   [0,1,2].map(y=>row3(`Year ${y+1} profit`,x=>`${m(yr(x,y,'rev')-yr(x,y,'cost'))}<small>${num(yr(x,y,'nFirst'))} first + ${num(yr(x,y,'nRep'))} repeat orders</small>`)).join('')+
-  row3(B('Profit after three years'),x=>`${m(x.M[35].cum)}<small>${x.pay?'Pays back in month '+x.pay+', '+(x.pay-LAUNCH+1)+' months after launch':'Not paid back in three years'}</small>`,'tot');
+  row3(B('Profit after three years'),x=>`${m(x.M[35].cum)}<small>${x.pay?'Pays back in month '+x.pay+', '+(x.pay-LAUNCH+1)+(x.pay-LAUNCH+1===1?' month':' months')+' after launch':'Not paid back in three years'}</small>`,'tot');
  kcharts(S);
 }
 function series(t){
@@ -856,6 +857,12 @@ function kcharts(S){
  box.addEventListener('mouseleave',()=>tip.hidden=true);})();
 
 document.addEventListener('input',e=>{const id=e.target.id,v=+e.target.value||0;
+ const lim={'in-cpc':[0,"Can't leave this at zero."],'in-cvr':[0,"Can't leave this at zero."],'in-aov':[0,"Can't leave this at zero."],'in-rep':[.99,"Can't be less than 1."]}[id];
+ const mgBad=id==='in-mg'&&(e.target.value===''||v<0);
+ if(lim||id==='in-mg'){const lb=e.target.closest('label');let w=lb.querySelector('.kerr');const bad=lim?v<=lim[0]:mgBad;
+  if(bad&&!w){w=document.createElement('b');w.className='kerr';w.setAttribute('role','alert');lb.querySelector('.kf').after(w);}
+  if(w){if(bad)w.textContent=lim?lim[1]:(e.target.value===''?"Can't leave this empty.":"Can't be below zero.");else w.remove();}}
+ if(mgBad)return;
  if(id==='in-cpc'||id==='in-cvr'){if(v<=0)return;if(id==='in-cpc')CPC=v;else CVR=v;scen=Object.keys(CVRP).find(k=>CVRP[k][0]===CPC&&CVRP[k][1]===CVR)||'custom';document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===scen));}
  else if(id==='in-aov'){if(v<=0)return;AOV=v;}else if(id==='in-mg')MARGIN=Math.min(v,100);else if(id==='in-rep'){if(v<1)return;REP=v;}else if(id==='in-rm')RM=Math.min(v,90);else return;
  cards();pillars();if($('#md').open)menu();});
