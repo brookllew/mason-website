@@ -540,7 +540,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
     <div class="ktip" id="ktip" hidden></div>
    </div>
    <div class="ktw"><table class="ktab"><thead><tr><th></th><th>Tier A</th><th>Tier B</th><th>Tier C</th></tr></thead><tbody id="keep3"></tbody></table></div>
-   <p class="hint" style="margin:12px 0 0">Repeat orders come from email, SMS and remarketing. Remarketing money comes out of the ad budget, so from year two there are fewer new customers. Organic social, SEO and Amazon aren't counted. Card fees, returns and taxes aren't counted either. Targets, not guarantees.</p>
+   <p class="hint" style="margin:12px 0 0">Repeat orders come from email, SMS and remarketing. Remarketing money comes out of the ad budget, so from year two there are fewer new customers. SEO, AI search, Amazon, organic social and email each add a set number of first orders a month, enough to cover their fee plus 15%. Card fees, returns and taxes aren't counted either. Targets, not guarantees.</p>
   </section>
 
   <details class="how card">
@@ -559,7 +559,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
       <div>
         <h3>Cost per order</h3>
         <p>This is the least certain number, because SWAASA has no sales history yet. Change the cost per click or conversion rate above and every tier recalculates. Cautious is $1.40 a click at 1.6%, about $87 an order. Strong is $1.00 a click at 2.5%, about $40.</p>
-        <p class="hint">The New York flight is modeled as a 20% lift on paid orders while it runs, measured against the rest of the country. Organic social, SEO, Amazon and email aren't counted in the targets.</p>
+        <p class="hint">The New York flight is modeled as a 20% lift on paid orders while it runs, measured against the rest of the country. SEO, AI search, Amazon, organic social and email each add a set number of orders a month, enough to cover their fee plus 15%.</p>
       </div>
     </div>
   </details>
@@ -609,6 +609,8 @@ const META={
  c:{name:'Tier C',sub:'Everything in B, plus a campaign and a New York launch'}};
 /* Hours at $200 from the SWAASA scope draft. New York: 137 planning + 376 production hours; the 8-week flight is 392 hours. Vendor mid estimates include 10% contingency. */
 const RATE=200, H={p1:263,p1aff:142,p2:254,p2aff:96,nys:513}, NYRUN=78400, OOH=110000, WHEAT=33000;
+/* Orders a month credited to each add-on: its list fee ÷ $130 (a $200 order at 65% margin), plus 15%. */
+const ADDORD={seo:27,geo:22,amz:22,org:22,email:13}, ADDNAME={seo:'SEO',geo:'AI search',amz:'Amazon',org:'organic social',email:'email'};
 const NYK=['nyshoot','nyrun','ooh','wheat','ctv','popup'], NEEDSHOOT=['ooh','wheat','ctv'];
 const camp=s=>!!s.plan&&!!s.prod;
 const avail=(s,k)=>!NYK.includes(k)||(camp(s)&&(!NEEDSHOOT.includes(k)||!!s.nyshoot));
@@ -620,7 +622,7 @@ function calc(s){
  const C=camp(s), ny=k=>has(s,k);
  const base=cpoBase(), cpo=base*(C?.85:1);
  const media=s.m, ads=media>0, cat=CAT[s.cat]||CAT[48];
- const paid=media/cpo, aff=s.aff?AFF_ORDERS:0, orders=paid+aff, lift=(ny('ooh')||ny('wheat')||ny('ctv'))?paid*.2:0;
+ const paid=media/cpo, aff=s.aff?AFF_ORDERS:0, extraK=Object.keys(ADDORD).filter(k=>s[k]), extra=extraK.reduce((a,k)=>a+ADDORD[k],0), orders=paid+aff+extra, lift=(ny('ooh')||ny('wheat')||ny('ctv'))?paid*.2:0;
  const assets=s.creative&&ads?Math.round(4*media/5000):0, creativeRaw=assets*CRATE;
  const feeRaw=ads?Math.max(5000,.05*media):0;
  const addons=[s.aff&&['Creator and affiliate program',3000],s.amz&&['Amazon',2500],s.seo&&['SEO',3000],s.geo&&['AI search visibility',2500],s.org&&['Organic social',2500],s.email&&['Email, SMS and reviews',1500]].filter(Boolean);
@@ -639,7 +641,7 @@ function calc(s){
  const monthly=media+fee+creative+addNet+comm, oneTime=setup+catP+onesNet+nycMedia;
  const discMo=moRaw*d, discPre=preRaw*d;
  return {s,ads,cat,catP,catRaw,size,band,next,media,feeRaw,fee,assets,creativeRaw,creative,addons,addGross,addNet,comm,setupRaw,setup,ones,onesRaw,onesNet,runRaw,nycMason,vendors,vend,nycMedia,h1,h2,p1,p2,
-  monthly,oneTime,year:monthly*MOS+oneTime,pre:oneTime-nycMedia,preRaw,discMo,discPre,d,cpo,paid,aff,orders,lift,
+  monthly,oneTime,year:monthly*MOS+oneTime,pre:oneTime-nycMedia,preRaw,discMo,discPre,d,cpo,paid,aff,extra,extraK,orders,lift,
   cpoAll:orders?media/orders:0,roas:media?paid*AOV/media:0,rev:orders*AOV};
 }
 
@@ -705,27 +707,27 @@ const EL=[
   after:()=>`<div class="arch">${ARCH.map(a=>`<div><b>${a[0]}</b><span>${a[1]} · Fits: ${a[2]}</span><p>${a[3]}</p></div>`).join('')}</div><p class="hint">The kinds of creators we'd recruit first. None have been contacted; fit, rates and availability get vetted with you.</p>`},
  {g:'Let other people sell it',k:'amz',t:'Amazon',
   p:()=>'$2,500 a month',
-  d:()=>'Listings, A+ content built from the shoot, Sponsored Products and the Amazon affiliate program, managed in the same weekly rhythm as Meta and Google. Needs a SWAASA listing or storefront at launch. Amazon media is billed separately and isn\'t counted in the targets.',
+  d:()=>'Listings, A+ content built from the shoot, Sponsored Products and the Amazon affiliate program, managed in the same weekly rhythm as Meta and Google. Needs a SWAASA listing or storefront at launch. Amazon media is billed separately. Modeled at 22 orders a month.',
   ex:()=>`<figure><div class="serp"><div class="q">organic cotton gauze sheets queen</div><div style="display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start"><img src="${D}/dvkap-fabric-1.jpg" alt="" style="width:110px;aspect-ratio:1;object-fit:cover;border-radius:6px"><div><div class="sp">Sponsored · SWAASA</div><div class="t">SWAASA Organic Cotton Gauze Sheet Set, GOTS Certified, Queen, Sand</div><div class="d">From our own mill. Breathable gauze that softens with every wash.</div><div class="o"><div style="width:40%"></div><div style="width:65%"></div></div></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px">${['The weave, up close','Made in our own mill','Hot sleeper? Start here'].map((x,i)=>`<div style="background:#e8e3d8;border-radius:6px;padding:10px;font-size:12px;min-height:64px"><b style="display:block;font-size:11px;color:#7a7a72;font-weight:500">A+ module ${i+1}</b>${x}</div>`).join('')}</div></div><figcaption>A sketch of how a SWAASA listing would come together: the shoot's photos in the listing, the brand story in A+ content, Sponsored Products on top. Not live work.</figcaption></figure>`},
 
  {g:'Get found without paying',k:'seo',t:'SEO',
   p:()=>'$3,000 a month',
-  d:()=>'Content, collection pages and product-feed work so SWAASA ranks on its own in Google for searches like "GOTS certified sheets" and "best cooling comforter." Builds on the launch SEO in SOW #7220.',
+  d:()=>'Content, collection pages and product-feed work so SWAASA ranks on its own in Google for searches like "GOTS certified sheets" and "best cooling comforter." Builds on the launch SEO in SOW #7220. Modeled at 27 orders a month.',
   ex:()=>`<figure><img class="pimg" src="${D}/Dagne-Bannersw.jpg" alt="Dagne Dover bag product banners" loading="lazy" style="aspect-ratio:16/10"><figcaption>Mason's Google Shopping optimization for Dagne Dover: purchases up 156% in the categories we optimized.</figcaption></figure>`},
  {g:'Get found without paying',k:'geo',t:'AI search visibility',
   p:()=>'$2,500 a month',
-  d:()=>'Getting SWAASA named when people ask ChatGPT, Google\'s AI Overviews or Perplexity for bedding advice: which sheets breathe, what GOTS means, the best cooling comforter. We track which questions mention SWAASA, then build the pages, reviews and third-party mentions those answers draw from.',
+  d:()=>'Getting SWAASA named when people ask ChatGPT, Google\'s AI Overviews or Perplexity for bedding advice: which sheets breathe, what GOTS means, the best cooling comforter. We track which questions mention SWAASA, then build the pages, reviews and third-party mentions those answers draw from. Modeled at 22 orders a month.',
   ex:()=>`<figure><img class="pimg" src="${D}/profound-shopping.jpg" alt="Profound dashboard showing a brand's visibility score in AI shopping answers, ranked against competitors" loading="lazy" style="border-radius:8px;border:1px solid var(--line)"><figcaption>Profound, the AI search platform Mason licenses. It shows how often a brand and its products come up in ChatGPT shopping answers, and who ranks above them. Shown with Profound's demo data; SWAASA's would track bedding questions against the brands you compete with.</figcaption></figure>`},
 
  {g:'Content that lasts',k:'org',t:'Organic social',
   p:()=>'$2,500 a month',
-  d:()=>'Mason plans and publishes the SWAASA Instagram and TikTok calendar from the brand library, answers comments and reposts the best creator content. Not counted in the order targets.',
+  d:()=>'Mason plans and publishes the SWAASA Instagram and TikTok calendar from the brand library, answers comments and reposts the best creator content. Modeled at 22 orders a month.',
   ex:()=>`<figure><ol class="flow"><li><b>Mon</b>The weave, close up: why gauze breathes</li><li><b>Wed</b>A creator's night with the cooling comforter</li><li><b>Fri</b>From the mill: a 1957 photograph and the story behind it</li><li><b>Sun</b>A short film from the brand library</li></ol><figcaption>A sample week.</figcaption></figure><figure style="margin-top:12px"><div class="fdr">${['one-textile-can-completely-change','blue-fluffy','50-years-short'].map((v,i)=>`<video src="${D}/${v}.mp4" ${i?'controls':'autoplay loop'} muted playsinline preload="metadata"></video>`).join('')}</div><figcaption>The "Factory founder" series Mason makes for FLOOF: the founder answers real customer questions from the factory floor. SWAASA's version comes from your mill: why gauze breathes, what GOTS means, how a sheet gets woven.</figcaption></figure>`},
 
  {g:'Keep customers coming back',k:'email',t:'Email, SMS and reviews',
   p:()=>'$3,000 one-time build + $1,500 a month',
   d:()=>'A waitlist before launch, welcome flows with a founding-member offer, and a reviews program, so the first buyers become the proof for the next ones. Sheets wear out and guests need a set, so the second order is the cheapest one. Tools run about $300 to $500 a month.',
-  ex:()=>`<figure><ol class="flow"><li><b>Pre-launch</b>Join the waitlist → first look and founding-member pricing</li><li><b>Day 0</b>Left checkout → a reminder with a close-up of the weave</li><li><b>Day 21</b>Three weeks of sleep → ask for a review and a photo</li><li><b>Month 6</b>Time for a second set → the matching duvet or a new color</li></ol><figcaption>The four flows we'd build first. Not counted in the order targets.</figcaption></figure><figure style="margin-top:14px"><div class="emails">${[1,2,3].map(i=>`<img src="${D}/caldrea-email-${i}.jpg" alt="Caldrea email Mason designed" loading="lazy" style="aspect-ratio:1/1.9;object-fit:cover;object-position:top">`).join('')}</div><figcaption>Emails Mason designs and sends for Caldrea, a home-scent brand: a back-in-stock offer, a color of the month, a seasonal story.</figcaption></figure>`},
+  ex:()=>`<figure><ol class="flow"><li><b>Pre-launch</b>Join the waitlist → first look and founding-member pricing</li><li><b>Day 0</b>Left checkout → a reminder with a close-up of the weave</li><li><b>Day 21</b>Three weeks of sleep → ask for a review and a photo</li><li><b>Month 6</b>Time for a second set → the matching duvet or a new color</li></ol><figcaption>The four flows we'd build first. Modeled at 13 orders a month.</figcaption></figure><figure style="margin-top:14px"><div class="emails">${[1,2,3].map(i=>`<img src="${D}/caldrea-email-${i}.jpg" alt="Caldrea email Mason designed" loading="lazy" style="aspect-ratio:1/1.9;object-fit:cover;object-position:top">`).join('')}</div><figcaption>Emails Mason designs and sends for Caldrea, a home-scent brand: a back-in-stock offer, a color of the month, a seasonal story.</figcaption></figure>`},
 
  {g:'The campaign',k:'plan',t:'Campaign planning',
   p:s=>less(hPlan(s)*RATE,calc(s).d),
@@ -791,15 +793,15 @@ function keep(){
  const m=v=>`<b class="${v<0?'neg':''}">${v<0?'−'+usd(-v):usd(v)}</b>`;
  const row=(l,f,c='')=>`<tr class="${c}"><td>${l}</td>${T.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`;
  const B=t=>`<b style="font:600 15px DM Sans,sans-serif">${t}</b>`;
+ const S={a:series('a'),b:series('b'),c:series('c')};KS=S;T.forEach((x,i)=>x.pay=S[['a','b','c'][i]].pay);
  $('#keep').innerHTML=
-  row('Orders a month',x=>`<b>${num(x.r.orders)}</b><small>${usd(x.r.cpo)} in ads per order${x.r.aff?' + creator orders':''}</small>`)+
+  row('Orders a month',x=>`<b>${num(x.r.orders)}</b><small>${usd(x.r.cpo)} in ads per order${x.r.aff||x.r.extra?' + creator, search and other orders':''}</small>`)+
   row('Sales',x=>`${m(x.sales)}<small>${num(x.r.orders)} × ${usd(AOV)}</small>`)+
   row('Making and shipping them',x=>`${m(-x.prod)}<small>${num(100-MARGIN)}% of sales</small>`)+
   row('Ads and Mason, a month',x=>`${m(-x.r.monthly)}<small>${usd(x.r.media)} ads + ${usd(x.r.monthly-x.r.media)} Mason</small>`)+
   row(B('What you keep, a month'),x=>m(x.net),'tot')+
-  row('One-time, before and at launch',x=>`${m(-x.r.oneTime)}<small>${x.r.nycMedia?'Includes the campaign and New York':'Setup and catalog photography'+(x.r.p1||x.r.p2?', the campaign':'')}</small>`);
+  row('Paid once, not every month',x=>`<b>${usd(x.r.oneTime)}</b><small>${x.r.nycMedia?'The campaign and New York':'Setup and catalog photography'+(x.r.p1||x.r.p2?', the campaign':'')} · ${x.pay?`earned back by month ${x.pay}`:'not earned back in three years'}</small>`);
  $('#o-cpo').textContent=usd(cpoBase());
- const S={a:series('a'),b:series('b'),c:series('c')};KS=S;
  const Q=['a','b','c'].map(t=>S[t]);
  const yr=(x,y,k)=>x.M.slice(y*12,y*12+12).reduce((z,o)=>z+o[k],0);
  const row3=(l,f,c='')=>`<tr class="${c}"><td>${l}</td>${Q.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`;
@@ -815,7 +817,7 @@ function series(t){
  let cum=0,cust=0,reps=0;
  for(let i=1;i<=36;i++){
   const live=i>=LAUNCH,rm=i>12?RM/100:0;
-  const nFirst=live?r.paid*(1-rm)+r.aff:0;
+  const nFirst=live?r.paid*(1-rm)+r.aff+r.extra:0;
   const nRep=coh.reduce((z,c)=>z+(i>c.i&&i-c.i<=24?c.n*per:0),0);
   if(nFirst)coh.push({i,n:nFirst});cust+=nFirst;reps+=nRep;
   const o={i,nFirst,nRep,
@@ -906,7 +908,7 @@ function receipt(){
    ${launch.map(x=>`<tr class="sub"><td>At launch: ${x[0]}</td><td class="n">${usd(x[1])}</td></tr>`).join('')}
   </tbody></table>
   <p class="band">${pct?`${pct}% off every Mason fee. `:''}${r.band===3?'The top discount level.':`Add ${usd(r.next)} a month in Mason fees to reach ${r.band===1?'10%':'15%'} off.`}<br><small style="font-weight:400;color:var(--mute)">Over $15,000 a month in Mason fees, everything Mason charges is 10% off; over $25,000, 15%. One-time fees count as a twelfth a month. Ad spend and vendor costs aren't discounted.</small></p>
-  <p class="hint">${!r.ads&&!r.aff?'No ads in this version, so no order targets. Add ads above to see them.':''}${r.ads||r.aff?'':'<!--'}${num(r.paid)} orders from ads at about ${usd(r.cpo)} each${r.aff?`, plus ${r.aff} from creators`:''}, at a $${AOV} average order. Targets, not guarantees.${r.ads||r.aff?'':'-->'}${r.lift?` About ${num(r.lift)} more a month while the New York flight runs.`:''}</p></div>
+  <p class="hint">${!r.ads&&!r.aff?'No ads in this version, so no order targets. Add ads above to see them.':''}${r.ads||r.aff?'':'<!--'}${num(r.paid)} orders from ads at about ${usd(r.cpo)} each${r.aff?`, plus ${r.aff} from creators`:''}${r.extraK.map(k=>`, ${ADDORD[k]} from ${ADDNAME[k]}`).join('')}, at a $${AOV} average order. Targets, not guarantees.${r.ads||r.aff?'':'-->'}${r.lift?` About ${num(r.lift)} more a month while the New York flight runs.`:''}</p></div>
   ${custom?`<button type="button" class="rs" id="rs">Reset to ${META[t].name} as proposed</button>`:''}
   <div class="share"><a class="send" id="send" href="${mailHref(t)}">Send my version to Mason</a><button type="button" class="copy" id="copy">Copy a link to this version</button><p class="hint" id="copied" aria-live="polite">The link keeps every choice above, so anyone you send it to sees the same version.</p></div>`;
 }
