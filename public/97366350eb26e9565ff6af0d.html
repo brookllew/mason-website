@@ -616,7 +616,7 @@ function calc(s){
  const addons=[s.org&&['Organic social',2500],s.aff&&['Creator and affiliate program',3000],s.amz&&['Amazon',2500],s.email&&['Email, SMS and reviews',1500],s.seo&&['SEO',3000],s.geo&&['AI search visibility',2500]].filter(Boolean);
  const addGross=addons.reduce((a,x)=>a+x[1],0);
  const size=(ads?Math.max(5000,.05*media):0)+creativeRaw+addGross;
- const band=size>=30000?3:size>=15000?2:1, next=band===1?15000-size:band===2?30000-size:0;
+ const band=size>=25000?3:size>=15000?2:1, next=band===1?15000-size:band===2?25000-size:0;
  const feeRaw=!ads?0:band===3?Math.max(3500,.04*media):Math.max(5000,.05*media);
  const d=band===3?.15:0, addD=band===3?.15:band===2?.10:0;
  const fee=feeRaw*(1-d), creative=creativeRaw*(1-d), addNet=addGross*(1-addD), comm=aff*AOV*.15;
