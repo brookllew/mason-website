@@ -117,7 +117,7 @@ h1{margin-bottom:4px}
 <h1>Priority Programs: Daily Tracker</h1>
 <p class="updated" id="updated" data-fixed="1">Last updated Dec. 7, 2026 · Data through Sunday, Dec. 6, 2026 (week of Nov. 30–Dec. 6 complete)</p>
 <p class="lede" id="summary">Loading the latest numbers…</p>
-<div class="seg" role="group" aria-label="Chart view"><button type="button" id="vw" data-v="week" aria-pressed="true">Weekly</button><button type="button" id="vd" data-v="day" aria-pressed="false">Daily</button></div>
+<div class="seg" role="group" aria-label="Chart view"><button type="button" id="vw" data-v="week" aria-pressed="true">Weekly</button><button type="button" id="vd" data-v="day" aria-pressed="false">Daily</button><button type="button" id="vm" data-v="month" aria-pressed="false">Monthly</button></div>
 <div id="secs"></div>
 </main>
 <script>
@@ -197,6 +197,27 @@ function weekly(p){
  return out.slice(-12);
 }
 const tot=w=>({spend:w.gSpend+w.mSpend+w.fgSpend+w.fmSpend,inq:w.gConv+w.mLeads+w.fgConv+w.fmLeads,g:w.gConv+w.fgConv,m:w.mLeads+w.fmLeads,gs:w.gSpend+w.fgSpend,ms:w.mSpend+w.fmSpend});
+const MONTHS_FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function monthEnd(mo){return iso(new Date(Date.UTC(+mo.slice(0,4),+mo.slice(5,7),0)));}
+function fm(mo){return MONTHS[+mo.slice(5,7)-1];}
+// Sum both channels over [a,b]
+function sumRange(p,a,b){const G=state.days[p.key],M=state.meta[p.key];let gs=0,gc=0,ms=0,ml=0;for(let d=a;d<=b;d=addDays(d,1)){const r=G[d];if(r){gs+=r.spend||0;gc+=r.conv||0;}const m=M[d];if(m){ms+=m.spend||0;ml+=m.leads||0;}}return {spend:gs+ms,inq:gc+ml,g:gc,m:ml};}
+// Calendar months from the daily data. A leading month whose daily data starts after the 8th is left out; the open month is forecast to its last day.
+function monthly(p){
+ const G=state.days[p.key],M=state.meta[p.key];const gd=sortedDates(G);if(!gd.length)return [];
+ const gLast=gd[gd.length-1];const md=sortedDates(M);const mLast=md[md.length-1]||null;
+ const months=[...new Set(gd.map(d=>d.slice(0,7)))].sort();const out=[];
+ for(const mo of months){
+  const first=mo+'-01',last=monthEnd(mo);let from=null;for(let d=first;d<=last;d=addDays(d,1))if(G[d]){from=d;break;}
+  if(!from)continue;if(!out.length&&+from.slice(8)>8&&months.length>1)continue;
+  const s=sumRange(p,first,last<gLast?last:gLast);
+  const w={mo,first,last,from,partial:from>first,gSpend:s.spend-0,gConv:s.g,mSpend:0,mLeads:s.m,fgSpend:0,fgConv:0,fmSpend:0,fmLeads:0,forecast:false,remaining:0,through:null};
+  // split spend by channel
+  let gs=0,ms=0;for(let d=first;d<=last;d=addDays(d,1)){if(G[d])gs+=G[d].spend||0;if(M[d])ms+=M[d].spend||0;}w.gSpend=gs;w.mSpend=ms;
+  if(last>gLast){w.forecast=true;w.through=gLast;const gRem=Math.round((pd(last)-pd(gLast))/864e5);w.remaining=gRem;const gp=pace(G,gLast,'spend','conv');w.fgSpend=gp.spend*gRem;w.fgConv=gp.res*gRem;
+   if(mLast&&mLast<last&&mLast>=addDays(first,-1)){const mRem=Math.round((pd(last)-pd(mLast))/864e5);const mp=pace(M,mLast,'spend','leads');w.fmSpend=mp.spend*mRem;w.fmLeads=mp.res*mRem;}}
+  out.push(w);}
+ return out.slice(-12);}
 
 /* ---------- text ---------- */
 function progLine(p){
@@ -214,7 +235,28 @@ function progLine(p){
   let pc=0,ps=0;for(let i=0;i<7;i++){const r=state.days[p.key][addDays(cur.wk,i)];if(r&&r.pmaxSpend){pc+=r.pmaxConv||0;ps+=r.pmaxSpend||0;}}
   if(ps)s+=' That includes Performance Max: '+m0(ps)+' and '+r0(pc)+' conversion'+(r0(pc)==='1'?'':'s')+(cur.forecast?' so far this week.':' for the week.');}
  return s;}
+function summaryTableMonth(){
+ let h='<div class="tablewrap"><table class="sum"><thead><tr><th>Program</th><th>Month</th><th>Spend</th><th>Inquiries</th><th>Per inquiry</th><th>Last month<br><span class="dim">same days: spend / inquiries</span></th><th>Inquiries<br><span class="dim">vs. last month</span></th></tr></thead><tbody>';
+ let school='';
+ for(const p of PROGS){
+  if(p.school!==school){school=p.school;h+='<tr class="grp"><td colspan="7">'+esc(school)+'</td></tr>';}
+  const W=monthly(p);const cur=W[W.length-1];
+  if(!cur){h+='<tr><td><a href="#sec-'+p.key+'">'+esc(p.name)+'</a></td><td colspan="6" class="dim">No data yet</td></tr>';continue;}
+  const end=cur.forecast?cur.through:cur.last;const t=sumRange(p,cur.first,end);
+  const pm=addDays(cur.first,-1).slice(0,7);const pFirst=pm+'-01',pLast=monthEnd(pm);
+  let pEnd=pm+'-'+end.slice(8);if(pEnd>pLast)pEnd=pLast;if(!cur.forecast)pEnd=pLast;
+  const hasPrev=!!sortedDates(state.days[p.key]).find(d=>d<=pFirst);
+  const q=hasPrev?sumRange(p,pFirst,pEnd):null;
+  const cpi=t.inq>=1?m0(t.spend/t.inq):'–';
+  let ch='<span class="dim">–</span>';
+  if(q&&q.inq>=1){const pct=Math.round((t.inq/q.inq-1)*100);ch='<span class="pill '+(q.inq<5||t.inq<5?'dim':pct>=10?'good':pct<=-10?'bad':'dim')+'">'+(pct>0?'+':'')+pct+'%</span>';}
+  else if(q&&t.inq>=1)ch='<span class="pill good">new</span>';
+  const per=cur.forecast?fd(cur.first)+'–'+pd(end).getUTCDate()+' <span class="dim">(to date)</span>':MONTHS_FULL[+cur.mo.slice(5,7)-1];
+  h+='<tr><td><a href="#sec-'+p.key+'">'+esc(p.name)+'</a></td><td>'+per+'</td><td>'+m0(t.spend)+'</td><td>'+r0(t.inq)+' <span class="dim">('+r0(t.g)+' G · '+r0(t.m)+' M)</span></td><td>'+cpi+'</td><td>'+(q?m0(q.spend)+' / '+r0(q.inq):'<span class="dim">–</span>')+'</td><td>'+ch+'</td></tr>';
+ }
+ return h+'</tbody></table></div>';}
 function summaryTable(){
+ if(state.view==='month')return summaryTableMonth();
  let h='<div class="tablewrap"><table class="sum"><thead><tr><th>Program</th><th>Week</th><th>Spend</th><th>Inquiries</th><th>Per inquiry</th><th>Week before<br><span class="dim">spend / inquiries</span></th><th>Inquiries<br><span class="dim">vs. week before</span></th></tr></thead><tbody>';
  let school='';
  for(const p of PROGS){
@@ -240,7 +282,7 @@ function renderAll(){
  let latest='';for(const p of PROGS){const e=lastDate(p);if(e&&e>latest)latest=e;}
  const sm=$('summary');
  if(!latest)sm.textContent=state.loaded?'No data saved yet.':'Loading the latest numbers…';
- else sm.innerHTML=summaryTable()+'<p class="cap">'+' <span class="dim">Inquiries are Google Ads conversions plus Meta leads, as each platform reports them'+(PROGS.some(p=>p.primary)?' (for Mind-Body Medicine, Google primary conversions)':'')+'. '+(PROGS.some(p=>{const W=weekly(p);return W.length&&W[W.length-1].forecast;})?' Forecasts add the rest of the week at the last 7 days’ average spend and recent cost per inquiry, channel by channel.':'')+'</span>';
+ else sm.innerHTML=summaryTable()+'<p class="cap">'+' <span class="dim">Inquiries are Google Ads conversions plus Meta leads, as each platform reports them'+(PROGS.some(p=>p.primary)?' (for Mind-Body Medicine, Google primary conversions)':'')+'. '+(state.view==='month'?' The open month is compared with the same days of last month, so the change is like for like.':(PROGS.some(p=>{const W=weekly(p);return W.length&&W[W.length-1].forecast;})?' Forecasts add the rest of the week at the last 7 days’ average spend and recent cost per inquiry, channel by channel.':''))+'</span>';
  const up=$('updated');if(up&&latest&&!up.dataset.fixed)up.textContent='Data through '+fdy(latest);
  for(const p of PROGS)drawOne(p);
 }
@@ -253,6 +295,12 @@ function drawOne(p){
   if(cw&&cw.forecast){const t=tot(cw);fc.innerHTML='Week of '+esc(fd(cw.wk))+' forecast: <b>≈ '+r0(t.inq)+' inquiries</b> on <b style="color:var(--ink)">≈ '+m0(t.spend)+'</b> <span class="dim">· Google '+r0(t.g)+', Meta '+r0(t.m)+' · so far '+r0(cw.gConv+cw.mLeads)+' and '+m0(cw.gSpend+cw.mSpend)+' with '+cw.remaining+' day'+(cw.remaining>1?'s':'')+' to go</span>';fc.hidden=false;}else fc.hidden=true;
   $('nd-'+p.key).hidden=has;$('c-'+p.key).hidden=!has;
   if(has)drawWeekly(p,W);else if(charts[p.key]){charts[p.key].destroy();delete charts[p.key];}
+ }else if(state.view==='month'){
+  const W=monthly(p);const has=W.length>0;const cm=has?W[W.length-1]:null;
+  $('cap-'+p.key).textContent=has?'Monthly spend by channel (stacked bars) and total inquiries (line), by calendar month.'+(cm.forecast?' Lighter bar tops and the open point are the forecast through '+fd(cm.last)+', at the last 7 days’ pace; it does not allow for a holiday slowdown.':'')+(W[0].partial?' '+fm(W[0].mo)+' starts '+fd(W[0].from)+', when tracking began.':''):'';
+  if(cm&&cm.forecast){const t=tot(cm);fc.innerHTML=esc(MONTHS_FULL[+cm.mo.slice(5,7)-1])+' forecast: <b>≈ '+r0(t.inq)+' inquiries</b> on <b style="color:var(--ink)">≈ '+m0(t.spend)+'</b> <span class="dim">· Google '+r0(t.g)+', Meta '+r0(t.m)+' · so far '+r0(cm.gConv+cm.mLeads)+' and '+m0(cm.gSpend+cm.mSpend)+' with '+cm.remaining+' day'+(cm.remaining>1?'s':'')+' to go</span>';fc.hidden=false;}else fc.hidden=true;
+  $('nd-'+p.key).hidden=has;$('c-'+p.key).hidden=!has;
+  if(has)drawMonthly(p,W);else if(charts[p.key]){charts[p.key].destroy();delete charts[p.key];}
  }else{
   fc.hidden=true;
   const gd=sortedDates(state.days[p.key]);const end=lastDate(p);
@@ -289,6 +337,25 @@ function drawWeekly(p,W){
    if(/forecast/.test(L))return c.parsed.y?L+': '+m0(c.parsed.y):null;
    return L+': '+m0(c.parsed.y);})});
 }
+function drawMonthly(p,W){
+ if(typeof Chart==='undefined')return;
+ if(charts[p.key])charts[p.key].destroy();
+ const cg=css('--c-spend'),cm=css('--c-meta'),ci=css('--c-inq'),bg=css('--bg');
+ const fi=W.findIndex(w=>w.forecast);
+ const sets=[
+  {type:'line',label:'Total inquiries (right axis)',data:W.map(w=>+tot(w).inq.toFixed(1)),yAxisID:'y1',borderColor:ci,backgroundColor:ci,pointBackgroundColor:W.map((w,i)=>i===fi?bg:ci),pointBorderColor:ci,pointBorderWidth:2,pointRadius:W.map((w,i)=>i===fi?6:3),borderWidth:2.5,tension:.25,order:0,segment:{borderDash:c=>c.p1DataIndex===fi?[5,4]:undefined}},
+  {type:'line',label:'Inquiries so far',data:W.map((w,i)=>i===fi?+(w.gConv+w.mLeads).toFixed(1):null),yAxisID:'y1',showLine:false,pointRadius:4,pointBackgroundColor:ci,pointBorderColor:ci,order:0},
+  {type:'bar',label:'Google Ads spend',data:W.map(w=>+w.gSpend.toFixed(2)),backgroundColor:cg,stack:'s',order:2},
+  {type:'bar',label:'Meta spend',data:W.map(w=>+w.mSpend.toFixed(2)),backgroundColor:cm,stack:'s',order:2}];
+ if(fi>=0)sets.push({type:'bar',label:'Google forecast',data:W.map(w=>+w.fgSpend.toFixed(2)),backgroundColor:cg+'55',stack:'s',order:2},{type:'bar',label:'Meta forecast',data:W.map(w=>+w.fmSpend.toFixed(2)),backgroundColor:cm+'55',stack:'s',order:2});
+ charts[p.key]=new Chart($('c-'+p.key),{data:{labels:W.map(w=>fm(w.mo)+(w.partial?'*':'')),datasets:sets},options:baseOpts(p,'Spend a month',
+  it=>{const w=W[it[0].dataIndex];return MONTHS_FULL[+w.mo.slice(5,7)-1]+(w.partial?' (from '+fd(w.from)+')':'')+(w.forecast?' (forecast; actual through '+fd(w.through)+')':'');},
+  c=>{const w=W[c.dataIndex];const L=c.dataset.label;
+   if(L==='Inquiries so far')return null;
+   if(L.startsWith('Total'))return 'Inquiries: '+n1(c.parsed.y)+' (Google '+n1(w.gConv+w.fgConv)+', Meta '+n1(w.mLeads+w.fmLeads)+')'+(c.dataIndex===fi?', '+n1(w.gConv+w.mLeads)+' so far':'');
+   if(/forecast/.test(L))return c.parsed.y?L+': '+m0(c.parsed.y):null;
+   return L+': '+m0(c.parsed.y);})});
+}
 function drawDaily(p,ds){
  if(typeof Chart==='undefined')return;
  if(charts[p.key])charts[p.key].destroy();
@@ -302,8 +369,8 @@ function drawDaily(p,ds){
   it=>it[0].label,
   c=>{const d=ds[c.dataIndex];if(c.dataset.label.startsWith('Total'))return 'Inquiries: '+n1(c.parsed.y)+' (Google '+n1((G[d]||{}).conv||0)+', Meta '+n1((M[d]||{}).leads||0)+')';return c.dataset.label+': '+m0(c.parsed.y);})});
 }
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.v;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));try{localStorage.setItem('view',state.view);}catch(e){}for(const p of PROGS)drawOne(p);}));
-try{const v=localStorage.getItem('view');if(v==='day'||v==='week'){state.view=v;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));}}catch(e){}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.v;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));try{localStorage.setItem('view',state.view);}catch(e){}if(state.loaded)renderAll();}));
+(function(){const ok={day:'day',daily:'day',week:'week',weekly:'week',month:'month',monthly:'month'};let v=null;try{v=ok[(new URLSearchParams(location.search).get('view')||'').toLowerCase()]||null;}catch(e){}if(!v){try{v=ok[localStorage.getItem('view')]||null;}catch(e){}}if(v){state.view=v;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));}})();
 function redraw(){for(const p of PROGS)drawOne(p);}
 if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
