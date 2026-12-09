@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAM creative plan | Mason</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ede8df;--bg2:#e4dfd6;--bg3:#f6f2eb;--ink:#2a2a28;--mute:#7a7a72;--line:#d3cdc2;--lime:#4f7a5a;--org:#a8572a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;font-weight:600}
+em{font-style:italic;color:var(--lime)}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:13px;color:var(--mute)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:24px;border-bottom:1px solid var(--line)}
+.logo{font-family:"Playfair Display",serif;font-weight:600;font-size:26px;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--lime);display:inline-block;transform:translateY(5px)}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:36px}
+.lede{max-width:760px;color:#3d3d39;font-size:17px;margin:18px 0 0}
+.flag{display:inline-block;background:var(--org);color:#fff;font:500 13px "DM Mono",monospace;padding:4px 10px;border-radius:3px}
+.assume{background:var(--bg2);border-bottom:1px solid var(--line)}
+.explain{border-bottom:1px solid var(--line)}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,3vw,40px);margin-top:22px}
+.xgrid h3{color:var(--lime);margin-bottom:8px}
+.xgrid p{margin:0 0 12px;color:#3d3d39;font-size:16px}
+.steps{padding-left:20px;margin:0;color:#3d3d39}.steps li{margin:0 0 10px}.steps b{color:var(--ink)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px;align-items:end}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input[type=number],select{width:100%;background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:16px "DM Sans",sans-serif;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{flex:1;background:var(--bg3);color:var(--ink);border:0;min-height:44px;font:500 14px "DM Sans",sans-serif;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--lime);color:#fff}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+nav.tabs a{flex:1 1 200px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg2);min-height:44px}
+nav.tabs a b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:22px}
+nav.tabs a span{font-size:14px;color:var(--mute)}
+nav.tabs a[aria-current=page]{border-color:var(--lime);background:#dfe8dc}
+nav.tabs a[aria-current=page] b{color:var(--lime)}
+.tier.off-yt [data-o=yt],.tier.off-acc [data-o=acc],.tier.off-aio [data-o=aio],.tier.off-aff [data-o=aff],.tier.off-com [data-o=com],.tier.off-aware [data-o=aware]{display:none}
+.tier{display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:14px}
+.tier.open{border-color:var(--lime)}
+.acc-hd{margin:0;font:inherit}
+.acc-h{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(3,minmax(110px,1fr)) 28px;gap:18px;align-items:center;width:100%;padding:18px 22px;border-radius:12px}
+.acc-h:hover{background:var(--bg2)}.acc-h:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.acc-n b{font-family:"Playfair Display",serif;font-weight:400;font-size:26px;color:var(--ink)}.acc-n>span{display:block;font-size:14px;color:var(--mute)}
+.tier.open .acc-n b{color:var(--lime)}
+.rec{font-style:normal;font-family:"DM Mono",monospace;font-size:11px;background:var(--lime);color:#fff;border-radius:4px;padding:2px 6px;margin-left:10px;vertical-align:middle}
+.acc-k b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:24px;color:var(--ink)}.acc-k span{font-size:12px;color:var(--mute)}
+.chev{font-size:26px;color:var(--mute);transition:transform .2s;justify-self:end}.tier.open .chev{transform:rotate(180deg);color:var(--lime)}
+.acc-b{padding:0 22px 22px}
+.pitch{font-family:"Playfair Display",serif;font-size:clamp(20px,2.2vw,26px);line-height:1.3;margin:8px 0 0}
+.build{margin-bottom:20px}.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:14px}
+.opt{color:var(--ink);display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg3);cursor:pointer;min-height:44px}
+.opt input{width:20px;height:20px;accent-color:#4f7a5a;margin:2px 0 0;flex:none}.opt b{display:block;font-weight:600}.opt em{font-style:normal;font-size:13px;color:var(--mute)}
+.opt:has(input:not(:checked)) b{color:var(--mute);text-decoration:line-through}.opt.dis{opacity:.5;cursor:not-allowed}
+@media(max-width:760px){.acc-h{grid-template-columns:1fr 1fr 28px;gap:10px 14px}.acc-n{grid-column:1/3}.chev{grid-row:1;grid-column:3}.acc-h>.acc-k:nth-child(4){display:none}.acc-b{padding:0 12px 14px}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,2.4vw,28px)}
+.big{font-family:"Playfair Display",serif;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--lime)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.kpis div{border-top:1px solid var(--line);padding-top:10px}
+.kpis b{display:block;font-size:24px;font-weight:500;white-space:nowrap}
+.kpis span{font-size:14px;color:var(--mute)}
+.funnel{margin-top:22px;display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:120px minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:14px}
+.fr .bar{height:26px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.fr .bar i{display:block;height:100%;background:var(--lime);border-radius:4px;transition:width .4s}
+.fr:nth-child(1) .bar i{background:#c9c3b7}.fr:nth-child(2) .bar i{background:#8f9a5c}.fr:nth-child(3) .bar i{background:#b2cf5c}
+.fr .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sub td{color:var(--mute);font-size:14px}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+tr.disc td{color:var(--lime)}
+.tag{font:500 12px "DM Mono",monospace;color:var(--org);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:24px}
+ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.note{border-left:3px solid var(--org);padding:4px 0 4px 14px;color:#3d3d39;font-size:15px}
+.bench td:first-child{white-space:normal}
+a{color:var(--lime)}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.bar0{padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.bar0 .top{margin:0;align-items:center}
+.accf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.accf li{background:var(--bg3,#e4dfd6);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4}.accf b{display:block;font-size:14px;color:var(--ink)}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:6px}.flow li{background:var(--bg3,#e4dfd6);border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:6px;padding:8px 10px;font-size:13px}.flow b{font-family:"DM Mono",monospace;font-weight:500;color:var(--lime);margin-right:8px}
+@media(max-width:600px){.accf{grid-template-columns:1fr}}
+.acc-node{border-color:var(--lime)!important;background:#e3eadf!important;font-weight:600}
+details.sub{grid-column:1/-1;border-top:1px dashed var(--line);margin-top:4px;padding-top:12px}details.sub summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;min-height:44px;list-style:none}details.sub summary::-webkit-details-marker{display:none}details.sub summary:before{content:'▸';color:var(--lime);transition:transform .15s}details.sub[open] summary:before{transform:rotate(90deg)}details.sub summary .t{font-weight:600}details.sub summary .p{font:500 13px "DM Mono",monospace;color:var(--lime)}
+.subb{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:20px;margin-top:10px}
+details.sub.off .t,details.sub.off .d{color:var(--mute)}details.sub.off .ni{display:block}details.sub.off .ex{filter:grayscale(1);opacity:.5}
+@media(max-width:960px){.subb{grid-template-columns:minmax(0,1fr)}}
+.proofband{padding-top:0}
+.proof{background:var(--bg2);border:2px solid var(--lime);border-radius:16px;padding:clamp(20px,3vw,36px)}
+.ph{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.05;margin:10px 0 22px}.ph em{color:var(--lime)}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.pstats b,.pmore b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1;color:var(--lime)}
+.pstats span,.pmore span{display:block;font-size:14px;color:#3d3d39;margin-top:6px}
+.ptab{font-size:16px}.ptab .n{text-align:right;white-space:nowrap}
+.pmore{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.pmore b{font-size:clamp(28px,3vw,38px)}
+@media(max-width:760px){.pstats{grid-template-columns:1fr 1fr}.pmore{grid-template-columns:1fr}.ptab{font-size:14px}.ptab th:nth-child(2),.ptab td:nth-child(2){display:none}.ptab th,.ptab td{padding:9px 5px}}
+.pteaser{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;background:var(--bg2);border:2px solid var(--lime);border-radius:14px;padding:16px 22px;color:var(--ink);text-decoration:none}.pteaser b{font-family:"Playfair Display",serif;font-weight:400;font-size:44px;line-height:1;color:var(--lime)}.pteaser span:last-child{flex:1;min-width:220px;font-size:15px}.pteaser u{color:var(--lime);text-underline-offset:3px;white-space:nowrap}.pteaser:hover{border-color:var(--ink)}.pteaser:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.medtab table{font-size:15px}.medtab .n{text-align:right;white-space:nowrap}
+.emails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.emails img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);box-shadow:0 6px 18px #0001}
+@media(max-width:600px){.emails{grid-template-columns:1fr 1fr}.emails img:nth-child(3){display:none}}
+.jst{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.psub{font-family:"DM Sans",sans-serif;font-weight:600;font-size:clamp(18px,2vw,24px);line-height:1.3;margin:-8px 0 22px;max-width:900px;color:var(--ink)}
+.tgt{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--lime);background:var(--bg2);border-radius:0 8px 8px 0;font-size:14px;color:var(--ink);max-width:760px}
+.cob{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0}.cob .x{font-size:20px;color:var(--mute)}.cob img{height:30px;width:auto;display:block}
+@media(max-width:600px){.cob{gap:8px}.cob .logo{font-size:21px}.cob .x{font-size:16px}.cob img{height:20px}}
+.steps0{display:flex;gap:6px;flex-wrap:wrap}
+.steps0 a{color:var(--mute);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center;gap:8px}
+.steps0 a span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font:500 12px "DM Mono",monospace}
+.steps0 a[aria-current=step]{color:var(--ink);background:var(--bg2)}
+.steps0 a[aria-current=step] span{background:var(--lime);color:#fff;border-color:var(--lime)}
+.step{display:none}.step.on{display:block}
+.huge{font-size:clamp(36px,6.2vw,72px);line-height:1.04;max-width:1000px;margin-top:14px}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.statrow div{border-top:2px solid var(--lime);padding-top:14px}
+.statrow b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(40px,5vw,56px);line-height:1;white-space:nowrap}
+.statrow span{color:var(--mute);font-size:15px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:36px;background:var(--lime);color:#fff;text-decoration:none;border-radius:12px;padding:clamp(20px,3vw,30px) clamp(22px,3vw,36px);font-family:"Playfair Display",serif;font-size:clamp(24px,3.4vw,40px);line-height:1.1}
+.next span{font-family:"DM Sans",sans-serif;font-size:clamp(36px,5vw,60px);transition:transform .2s}
+.next:hover span{transform:translateX(8px)}
+.back{display:inline-block;margin-top:16px;color:var(--mute);font-size:15px;min-height:44px;padding-top:10px}
+.pillars{display:grid;gap:18px}
+.pillar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,40px);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,36px);align-items:start}
+.pillar .pn{font:500 13px "DM Mono",monospace;color:var(--org)}
+.pillar h2{margin-top:8px}
+.pillar .fig0{font-family:"Playfair Display",serif;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--lime);margin-top:14px;white-space:nowrap}
+.pillar .fig0 small{display:block;font-family:"DM Sans",sans-serif;font-size:15px;color:var(--mute);margin-top:6px;white-space:normal}
+.pillar p{margin:0 0 12px;color:#3d3d39}
+.pillar ul{color:#3d3d39}
+/* pictures */
+.s1hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.map{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.map .url{font:500 13px "DM Mono",monospace;color:var(--mute);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.map .url i{width:10px;height:10px;border-radius:50%;background:#d3cdc2;display:inline-block}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mg div{background:var(--bg3);border-radius:6px;padding:12px 10px;font-size:13px;color:#55554f;min-height:64px}
+.mg .w2{grid-column:span 2}.mg .h2{grid-row:span 2}
+.mg .sk{background:transparent;border:1px dashed #c9c3b7;display:grid;place-items:center;position:relative}
+.mg .sk b{width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 8px #4f7a5a22,0 0 0 18px #4f7a5a0f}
+.callout:before{content:"";position:absolute;right:28px;top:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--lime)}
+.callout{position:relative;margin:16px 0 0 auto;background:var(--lime);color:#fff;border-radius:8px;padding:10px 12px;font-size:14px;max-width:230px;line-height:1.3;box-shadow:0 8px 24px #2a2a2826}
+.illo{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;align-content:start}
+.serp{background:#f4f1ea;color:#1b1b1b;border-radius:10px;padding:14px 16px;font-size:14px}
+.serp .q{border:1px solid #d6d1c6;border-radius:20px;padding:8px 14px;margin-bottom:12px;color:#555}
+.serp .sp{font-size:12px;color:#555}.serp .t{color:#1a3fa8;font-size:18px;margin:2px 0}.serp .d{color:#3b3b3b;line-height:1.4}
+.serp .o{margin-top:10px;opacity:.45}.serp .o div{height:9px;background:#cfcabd;border-radius:4px;margin:6px 0}
+.phone{width:160px;height:290px;border-radius:24px;border:2px solid #c9c3b7;background:linear-gradient(180deg,#26261f,#151513);position:relative;overflow:hidden;flex:none}
+.phone svg{position:absolute;left:50%;top:44%;width:120px;transform:translate(-50%,-50%);fill:#4f7a5a55}
+.phone .hk{position:absolute;left:12px;right:12px;top:16px;font-family:"Playfair Display",serif;font-size:16px;line-height:1.15}
+.phone .cp{position:absolute;left:12px;right:12px;bottom:12px;font-size:11px;color:#3d3d39;line-height:1.3}
+.phone .cp b{display:block}.phone .pp{display:inline-block;background:#2a2a28;color:#fff;font-size:10px;padding:2px 5px;border-radius:3px;margin-top:4px}
+.phone.o2{background:linear-gradient(180deg,#2a221c,#151513)}.phone.o2 svg{fill:#a8572a55}
+.phone.o3{background:linear-gradient(180deg,#1f2230,#151513)}.phone.o3 svg{fill:#9fb5ff55}
+.prow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.cpage{background:#f4f1ea;color:#1b1b1b;border-radius:10px;overflow:hidden;font-size:14px}
+.cpage .hd{background:#0a2a5c;color:#fff;padding:16px}.cpage .hd small{opacity:.75}
+.cpage .hd h4{font-family:"Playfair Display",serif;font-weight:400;font-size:22px;margin:4px 0 6px}
+.cpage .bd{padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:center}
+.cpage .btn{display:inline-block;background:#1b1b1b;color:#fff;border-radius:6px;padding:8px 12px;margin:8px 6px 0 0;font-size:13px}
+.cpage .btn.ol{background:transparent;color:#1b1b1b;border:1px solid #1b1b1b}
+.badge{width:92px;height:92px;border-radius:50%;border:5px solid #0a2a5c;display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.2;color:#0a2a5c;font-weight:700;background:#fff}
+.quote{border-left:3px solid #0a2a5c;padding-left:10px;color:#444;font-style:italic;margin-top:10px}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.starts div{background:var(--bg2);border-radius:10px;padding:14px;text-align:center}
+.starts b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:24px}
+.seats{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:10px 0 6px}
+.seats i{width:12px;height:12px;border-radius:3px;background:#d3cdc2}.seats i.f{background:var(--lime)}
+.goal{font-size:13px;color:var(--mute)}
+.ugc{display:flex;gap:10px;justify-content:center}.ugc video{width:46%;max-width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:2px solid #c9c3b7;background:#000}
+.ugcstat{text-align:center;margin-top:12px;font-family:'DM Sans',sans-serif;color:var(--cream,#2a2a28)}.ugcstat b{font-family:'Playfair Display',serif;font-size:34px;color:#4f7a5a;margin-right:4px}.ugcstat span{color:#7a7a72;font-size:13px}
+.yt{display:block;color:inherit;text-decoration:none}.ytv{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2a2a24,#151513)}.ytv img{width:100%;height:100%;object-fit:cover;display:block}
+.ytplay{position:absolute;left:50%;top:50%;width:54px;height:38px;margin:-19px 0 0 -27px;background:#ff0033;border-radius:10px}.ytplay:after{content:"";position:absolute;left:21px;top:11px;border-left:15px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.ytad{position:absolute;left:8px;bottom:12px;background:#ffcc00;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:3px}.ytskip{position:absolute;right:0;bottom:12px;background:#2a2a28b3;color:#fff;font-size:12px;padding:6px 10px;border:1px solid #fff5}
+.ytbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#fff3}.ytbar i{display:block;width:38%;height:100%;background:#ff0033}.ytt{font-size:13px;margin-top:8px;color:#2a2a28}
+.ytstats{display:flex;gap:14px;margin-top:10px;font-size:12px;color:#7a7a72}.ytstats b{display:block;font-family:"Playfair Display",serif;font-size:22px;color:#4f7a5a}
+.short{position:relative;width:170px;margin:0 auto;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:2px solid #c9c3b7;background:#000}.short video{width:100%;height:100%;object-fit:cover}
+.shui{position:absolute;inset:0;color:#fff;font-size:11px;text-shadow:0 1px 3px #000}.shui b{position:absolute;left:10px;top:8px;font-size:13px}.shui span{position:absolute;right:8px;bottom:70px;text-align:center;line-height:2}.shui em{position:absolute;left:10px;right:34px;bottom:34px;font-style:normal}.shui u{position:absolute;left:10px;right:10px;bottom:8px;text-decoration:none;background:#fff;color:#fff;text-align:center;border-radius:12px;padding:3px;text-shadow:none;font-weight:700}
+.crs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}.cr{display:flex;gap:12px;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:14px}
+.cr .av{flex:none;width:44px;height:44px;border-radius:50%;background:#4f7a5a;color:#fff;display:flex;align-items:center;justify-content:center;font-family:"DM Mono",monospace;font-weight:700}
+.cr b{display:block;font-size:16px}.cr .h{display:block;font-size:12px;color:#7a7a72}.cr .n{display:block;font-family:"Playfair Display",serif;font-size:20px;color:#4f7a5a;margin-top:4px}.cr .fit{display:inline-block;font-size:11px;font-family:"DM Mono",monospace;color:#a8572a;margin-top:2px}.cr p{font-size:13px;color:#55554f;margin:6px 0 0;line-height:1.4}
+.pics{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px}.pics figure{flex:1 1 260px}
+.pics figure{margin:0;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pics figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.stack{display:grid;gap:8px}
+.stack div{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.stack div span{font:500 12px "DM Mono",monospace;color:var(--lime)}
+.stack .ar{justify-content:center;border:0;background:none;padding:0;color:var(--mute)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{background:#f4f1ea;border-radius:8px;padding:10px;color:#1b1b1b;font-size:12px}
+.cmp .l{height:8px;background:#cfcabd;border-radius:3px;margin:5px 0}.cmp .hl{height:26px;background:#0a2a5c;border-radius:4px;margin-bottom:6px}
+.cmp .cta{height:20px;width:60%;background:#1b1b1b;border-radius:4px;margin-top:8px}
+.cmp .qs{margin-top:8px;font:500 13px "DM Mono",monospace}
+.cmp .bad .qs{color:#b3401a}.cmp .good .qs{color:#4d7a12}
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.story div{aspect-ratio:16/10;border-radius:6px;background:linear-gradient(160deg,#2a2a25,#151513);position:relative;overflow:hidden}
+.story div svg{position:absolute;left:50%;bottom:-6%;width:62%;transform:translateX(-50%);fill:#4f7a5a44}
+.story div:nth-child(2) svg{fill:#a8572a55}.story div:nth-child(3) svg{fill:#9fb5ff55}
+.story div span{position:absolute;left:6px;top:4px;font:500 10px "DM Mono",monospace;color:var(--mute)}
+.story div:last-child{background:#0a2a5c;display:grid;place-items:center;color:#fff;font-family:"Playfair Display",serif;font-size:13px;text-align:center;padding:4px}
+.bill{margin-top:14px;position:relative;height:170px;border-radius:8px;background:linear-gradient(180deg,#1d2433 0,#2b2f36 70%,#c9c3b7 70%);overflow:hidden}
+.bill .bd{position:absolute;left:12%;right:12%;top:14%;height:52%;background:#0a2a5c;border:4px solid #555;border-radius:4px;display:grid;place-items:center;color:#fff;font-family:"Playfair Display",serif;font-size:clamp(15px,2vw,22px);text-align:center;padding:6px}
+.bill .bd em{color:var(--lime)}
+.bill .pl{position:absolute;bottom:30%;width:6px;height:16%;background:#555}.bill .pl.a{left:30%}.bill .pl.b{right:30%}
+@media(max-width:860px){.hero,.pillar,.s1hero{grid-template-columns:minmax(0,1fr)}.flag{display:none}}
+@media(max-width:600px){.mg{grid-template-columns:repeat(2,minmax(0,1fr))}.callout{position:static;margin-top:12px;max-width:none}.story{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.next span{transition:none}}
+@media(max-width:600px){.fr{grid-template-columns:90px minmax(0,1fr) 72px}table{font-size:13px}.kpis b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.fr .bar i{transition:none}}
+/* screen 3: tier cards + pop-up menu */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.tcw{position:relative}
+.tc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:14px;width:100%;height:100%;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;transition:border-color .15s,transform .15s}
+.tc:hover{border-color:#c9c3b7;transform:translateY(-2px)}
+.tc:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.tcw.reco .tc{border-color:var(--lime);background:#e3eadf}
+.tc .nm{font-family:"Playfair Display",serif;font-size:34px;line-height:1}
+.tcw.reco .tc .nm{color:var(--lime)}
+.tc .sb{color:var(--mute);font-size:15px;margin-top:4px}
+.lede .en{font-family:"Playfair Display",serif;font-size:clamp(44px,4.6vw,60px);line-height:1;color:var(--lime)}.lede .en small{display:block;font-family:"DM Sans",sans-serif;font-size:15px;color:var(--ink);margin-top:6px}
+.lede .cpe{margin-top:10px;font-size:14px;color:var(--mute)}.lede .cpe b{font-family:"Playfair Display",serif;font-weight:400;font-size:26px;margin-right:4px}
+.prw{border-top:1px solid var(--line);padding-top:14px}
+.tc .pr{font-family:"Playfair Display",serif;font-size:clamp(26px,2.6vw,32px);line-height:1}
+.tc .pr small{font-family:"DM Sans",sans-serif;font-size:15px;color:var(--mute)}
+.tc .ot{font-size:14px;color:var(--mute);margin-top:6px}
+.tc .ot b{color:var(--ink);font-weight:500}
+.tc .ks{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.tc .ks b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:24px}
+.tc .ks span{font-size:12px;color:var(--mute)}
+.tc .go{margin-top:auto;color:var(--lime);font-weight:500}
+.peek{display:none;position:absolute;left:0;right:0;top:calc(100% - 8px);z-index:30;background:var(--bg3);border:1px solid #c9c3b7;border-radius:12px;padding:14px 16px;box-shadow:0 18px 40px #2a2a2826;font-size:14px;pointer-events:none}
+.peek ul{list-style:none;padding:0;margin:0}.peek li{display:flex;gap:8px;margin:3px 0}
+.peek li i{font-style:normal;width:14px;flex:none;color:var(--lime)}
+.peek li.no{color:#a8a398}.peek li.no i{color:#a8a398}
+.peek p{margin:8px 0 0;color:var(--mute);font-size:13px}
+@media(hover:hover) and (min-width:861px){.tcw:hover .peek{display:block}}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+dialog.md{width:min(1240px,96vw);max-width:none;max-height:94vh;margin:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog.md[open]{display:flex;flex-direction:column}
+dialog.md::backdrop{background:#2a2a28b3}
+body:has(dialog[open]){overflow:hidden}
+.md-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.md-hd h2{font-size:26px;margin-right:auto}
+.md-hd .seg{min-width:min(330px,100%)}
+.x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:8px;font-size:26px;color:var(--mute)}
+.x:hover{background:var(--bg3);color:var(--ink)}.x:focus-visible{outline:2px solid var(--lime)}
+.md-sc{overflow-y:auto;flex:1}
+.md-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:20px}
+.grp{margin:6px 0 12px}
+.grp h3{font-family:"DM Mono",monospace;font-weight:500;font-size:13px;color:var(--org);letter-spacing:.06em;text-transform:uppercase;margin:18px 0 10px}
+.grp:first-child h3{margin-top:0}
+.grp h3{line-height:20px}
+@media(min-width:961px){.rcpt{margin-top:36px}}
+.el{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:20px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg2);margin-bottom:12px;transition:opacity .2s}
+.el .eh{display:flex;gap:12px;align-items:flex-start}
+.el .eh input{width:22px;height:22px;accent-color:#4f7a5a;margin:3px 0 0;flex:none;cursor:pointer}
+.el .eh label{cursor:pointer}
+.el .t{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.el .p{display:block;font:500 13px "DM Mono",monospace;color:var(--lime);margin-top:4px}
+.el .d{color:#3d3d39;font-size:15px;margin:10px 0 0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.el .every{font:500 11px "DM Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:3px 6px;flex:none;margin-top:2px}
+.ni{display:none;font:500 12px "DM Mono",monospace;background:var(--org);color:#fff;border-radius:4px;padding:3px 8px;margin-top:10px;width:max-content}
+.el.off{background:var(--bg)}
+.el.off .t{color:var(--mute)}.el.off .p{color:#a8a398}.el.off .d{color:var(--mute)}
+.el.off .ni{display:block}
+.el.off .ex{filter:grayscale(1);opacity:.5}
+.el.dis .eh input{cursor:not-allowed}
+.need{display:inline-block;font:500 11px "DM Mono",monospace;color:var(--org);border:1px dashed var(--org);border-radius:4px;padding:2px 6px;margin-top:8px}
+.ex figure{margin:0}
+.ex figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.ex .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.lewis{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;display:block}
+.phases{list-style:none;counter-reset:ph;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.phases li{counter-increment:ph;background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0;font-size:12px;color:#55554f;line-height:1.35}
+.phases li b{display:block;font-size:13px;color:var(--ink)}
+.phases li b:before{content:counter(ph) ". ";color:var(--lime);font-family:"DM Mono",monospace}
+.medsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+.medsel button{background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 10px;font:500 14px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.medsel button[aria-pressed=true]{background:var(--lime);color:#fff;border-color:var(--lime)}
+.rcpt{position:sticky;top:0;align-self:start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.rcpt .lb{font:500 12px "DM Mono",monospace;color:var(--mute)}
+.rcpt .lede{margin-top:8px}.rcpt .prw{margin-top:14px}
+.rcpt .mo{font-family:"Playfair Display",serif;font-size:30px;line-height:1;color:var(--ink)}
+.rcpt .mo small{font-family:"DM Sans",sans-serif;font-size:15px;color:var(--mute)}
+.rcpt .ot{font-size:14px;color:var(--mute);margin-top:6px}.rcpt .ot b{color:var(--ink);font-weight:500}
+.rcpt .ks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;border-top:1px solid var(--line);padding-top:14px}
+.rcpt .ks b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:24px}
+.rcpt .ks span{font-size:12px;color:var(--mute)}
+.rcpt table{font-size:13px}.rcpt td{padding:6px 4px}
+.rcpt .rs{all:unset;cursor:pointer;color:var(--mute);font-size:14px;text-decoration:underline;margin-top:12px;display:inline-block;min-height:24px}
+.rcpt .rs:focus-visible{outline:2px solid var(--lime)}
+.rcpt .band{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--lime)}
+.share{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.share .send{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;background:var(--lime);color:#fff;font-weight:600;text-decoration:none;text-align:center;padding:0 14px}
+.share .send:hover{filter:brightness(.95)}.share .send:focus-visible,.share .copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.share .copy{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink);text-align:center}
+.share .copy:hover{background:var(--bg3,#e4dfd6)}.share .hint{margin:0;font-size:12px}
+@media(max-width:960px){.share{grid-template-columns:1fr 1fr}.share .hint{display:none}.share .send,.share .copy{min-height:44px;font-size:13px}}
+details.how{margin-top:32px}
+details.how summary{cursor:pointer;font-family:"Playfair Display",serif;font-size:24px;min-height:44px;display:flex;align-items:center}
+details.how summary:focus-visible{outline:2px solid var(--lime)}
+@media(max-width:960px){
+ .md-body{grid-template-columns:minmax(0,1fr);padding:14px}
+ .rcpt{position:sticky;top:auto;bottom:0;order:2;border-radius:12px 12px 0 0;padding:14px 16px;box-shadow:0 -10px 30px #2a2a2826;z-index:3}
+ .rcpt .lede{margin-top:0}.rcpt .lede .en{font-size:30px}.rcpt .lede .en small{display:inline;font-size:13px;margin:0 0 0 6px}.rcpt .lede .cpe{margin-top:4px;font-size:12px}.rcpt .lede .cpe b{font-size:18px}.rcpt .prw{margin-top:8px;padding-top:8px}.rcpt .mo{font-size:20px}.rcpt .det,.rcpt .lb{display:none}
+ .rcpt .ks{margin:8px 0 0;padding-top:8px}.rcpt .ks b{font-size:18px}
+ .el{grid-template-columns:minmax(0,1fr);padding:14px}
+ dialog.md{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}
+ .md-hd{padding:10px 14px}.md-hd h2{font-size:22px}
+}
+
+/* Higher Ed look: keep the mock phones and video frames dark */
+.phone{color:#f0ebe0}.phone .cp{color:#d8d3c8}.phone .pp{background:#f0ebe0;color:#111}
+.cmp>div,.serp,.cpage{border:1px solid #d3cdc2}
+.ugc video,.short{border-color:#c9c3b7}
+.crv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start}
+.v45{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#000;display:block}
+.rep{width:100%;display:block;border-radius:8px}
+.ban{width:100%;border-radius:6px;display:block}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ba div{position:relative}.ba img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+.ba span{position:absolute;left:8px;top:8px;font:500 11px "DM Mono",monospace;background:var(--ink);color:var(--bg);border-radius:4px;padding:2px 6px}
+@media(max-width:600px){.crv,.ba{grid-template-columns:minmax(0,1fr)}}
+/* SWAASA additions */
+.wm{font-family:"Playfair Display",serif;font-weight:400;font-size:24px;letter-spacing:.28em;color:var(--ink)}
+@media(max-width:600px){.wm{font-size:17px;letter-spacing:.18em}}
+.site{background:var(--bg3);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.site .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.site .nav b{font-family:"Playfair Display",serif;font-weight:400;letter-spacing:.25em;color:var(--ink);font-size:16px}
+.site .hero0{padding:22px 16px;background:#dfe5d9;font-family:"Playfair Display",serif;font-size:22px;line-height:1.2}
+.site .hero0 small{display:block;font-family:"DM Sans",sans-serif;font-size:12px;color:var(--mute);margin-top:6px}
+.site .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px 16px}
+.site .grid div{font-size:11px;color:var(--mute)}
+.site .grid i{display:grid;place-items:center;aspect-ratio:1;border:1px dashed #c9c3b7;border-radius:6px;margin-bottom:4px;font-style:normal;font:500 10px "DM Mono",monospace;color:#a8a398;text-align:center;padding:4px}
+.site .grid b{display:block;color:var(--ink);font-weight:500}
+.sw{display:flex;gap:4px;margin-top:3px}.sw s{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid #0002}
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.arch div{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:14px}
+.arch b{display:block}.arch span{font:500 11px "DM Mono",monospace;color:var(--org)}.arch p{font-size:13px;color:#55554f;margin:6px 0 0;line-height:1.4}
+.pimg{width:100%;display:block;border-radius:10px;object-fit:cover}
+
+.keep{margin-top:22px}.keep h2{margin:0}
+.kin{display:flex;flex-wrap:wrap;gap:14px 28px;margin-bottom:18px}
+.kin label{display:grid;align-content:start;gap:4px;font-size:14px;color:#3d3d39;max-width:190px;margin:0}
+.kin label span{font:400 22px "Playfair Display",Georgia,serif;color:var(--ink)}
+.kf{display:inline-flex;align-items:center;height:58px;gap:2px;background:#fff;border:1px solid #b9b5a8;border-radius:6px;padding:6px 10px;width:max-content;cursor:text}
+.kf:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px rgba(60,110,70,.15)}
+.kin input[type=number]{font:inherit;width:72px;border:0;background:transparent;padding:0;outline:none;color:var(--ink)}
+.kconv{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.kerr{font:600 13px "DM Sans",sans-serif;color:var(--org)}
+.kpre{display:grid;gap:8px;align-content:start;padding-top:22px}.kpre .seg button{white-space:nowrap;padding:0 12px}
+.kcpo{margin:0;font-size:14px;color:#3d3d39}.kcpo b{font:400 22px "Playfair Display",Georgia,serif;color:var(--ink)}
+.kin small{font-size:12px;color:var(--mute)}
+.ktw{overflow-x:auto}
+.ktab{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}
+.ktab th{text-align:right;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+.ktab th:first-child,.ktab td:first-child{text-align:left;padding-left:0}
+.ktab td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right;color:#3d3d39}
+.ktab td b{display:block;font:400 17px "Playfair Display",Georgia,serif;color:var(--ink)}
+.ktab td small{font-size:12px;color:var(--mute)}
+.ktab tr.tot td{border-top:2px solid var(--ink)}.ktab tr.tot td b{font-size:24px}
+.ktab .neg{color:var(--org)!important}
+.kch{position:relative;--c-media:#2f6fa3;--c-ops:#c99a1e;--c-cogs:#8a8478;--c-first:#5fb878;--c-rep:#1f6b3d;margin:30px 0 22px}
+.kch h3{font:600 17px "DM Sans",system-ui,sans-serif;margin:0}
+.klg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#3d3d39;margin-bottom:10px}
+.klg span{display:inline-flex;align-items:center;gap:6px}
+.klg i{width:10px;height:10px;border-radius:2px;display:inline-block}.klg i.ln{width:16px;height:2px;background:var(--ink);border-radius:1px}
+.kpan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kpan figure{margin:0;padding:12px;border:1px solid transparent;border-radius:10px}
+.kpan figure.reco{border-color:var(--lime);background:rgba(79,122,90,.07)}
+.kpan figcaption{font:500 13px "DM Sans",sans-serif;margin-bottom:4px}
+.kpan .kp{font-size:13px;color:#3d3d39;margin-top:6px}.kpan .kp b{font:400 20px "Playfair Display",Georgia,serif;color:var(--ink)}
+.kch svg{width:100%;height:auto;display:block;overflow:visible}
+.kch svg text{font-family:"DM Sans",system-ui,sans-serif;font-size:11px;fill:var(--mute)}
+.kch svg .lbl{fill:var(--ink);font-weight:500}
+.ktip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:12px;line-height:1.5;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.08);z-index:5;min-width:200px}
+.ktip b{font-weight:600}.ktip .r{display:flex;justify-content:space-between;gap:12px}.ktip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+@media(max-width:860px){.kpan{grid-template-columns:1fr}}
+.bnr{display:flex;gap:10px;align-items:flex-start;margin-top:12px;flex-wrap:wrap}.bnr img{border-radius:6px;border:1px solid var(--line);height:260px;width:auto;max-width:100%;object-fit:contain}
+.fdr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fdr video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
+.sq{margin:16px 0 4px;padding:2px 0 2px 16px;border-left:3px solid var(--org)}
+.sq p{margin:0 0 6px!important;font:400 18px/1.45 "Playfair Display",Georgia,serif;color:var(--ink,#1d1d1b)!important}
+.sq cite{font:500 13px "DM Sans",system-ui,sans-serif;font-style:normal;color:var(--mute)}
+.medsel{grid-template-columns:repeat(3,minmax(0,1fr))}
+</style>
+</head>
+<body>
+<div class="bar0 band"><div class="wrap top">
+  <div class="cob"><div class="logo">MASON<i aria-hidden="true"></i></div><span class="x" aria-hidden="true">×</span><span class="wm">ROAM</span></div>
+  <nav class="steps0" aria-label="Sections">
+    <a href="#problem" data-step="1"><span>1</span> Where you are</a>
+    <a href="#research" data-step="r"><span>2</span> Research</a>
+    <a href="#pillars" data-step="2"><span>3</span> Three steps</a>
+    <a href="#tiers" data-step="3"><span>4</span> Three ways to grow</a>
+  </nav>
+</div></div>
+
+<!-- STEP 1 -->
+<section class="step" id="s1" aria-labelledby="h1a">
+ <div class="band"><div class="wrap">
+  <p class="mono">ROAM Luggage · Creative plan for 2027 · December 2026</p>
+  <h1 id="h1a" class="huge">The ads are working. <em>Now make ROAM worth sharing.</em></h1>
+  <p class="lede">ROAM's November was up 44% on last year. Almost all of that creative was ads built to sell. Over Black Friday and Cyber Monday, Mike and Adrian also went live for about 12 hours and made dozens of videos outside the contract. This page puts a price on that work, then shows what comes next: content people send to each other, and ROAM seen on the street where Tumi and Rimowa customers walk.</p>
+ </div></div>
+ <div class="band proofband"><div class="wrap">
+  <a class="pteaser" href="#research"><span class="mono">What the free work did</span><b>12 hours</b><span>of live shopping over Black Friday and Cyber Monday, with $10,000 more in sales across those four days than last year. <u>See the research →</u></span></a>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="statrow">
+   <div><b>+44%</b><span>November sales compared with last year</span></div>
+   <div><b>+20%</b><span>average order value, with more sets and multi-bag orders</span></div>
+   <div><b>15</b><span>creative assets a month in SoW 6964, signed in October 2025</span></div>
+   <div><b>~40</b><span>videos a month ROAM has actually been getting from Mike and Adrian</span></div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+   <div class="card"><h3>What we heard</h3><ul>
+    <li>Not all content is equal. Some of it sells and some of it is off brand, and the difference should be learned, not guessed.</li>
+    <li>Plan the lives on a calendar, with a format, the way public television runs a pledge drive. Not two hours' notice.</li>
+    <li>Content shouldn't always be about sales and promotions.</li>
+    <li>ROAM is premium, assembled by hand in the workshop. Never "affordable."</li>
+    <li>Every decision backed by data, run with discipline.</li>
+   </ul></div>
+   <div class="card"><h3>What's already in place</h3><ul>
+    <li>SoW 6964: Meta, Google and connected TV management, plus 15 creative assets a month, for $8,000 a month. That's Tier A, and it doesn't change.</li>
+    <li>SoW 6922: the brand shoot, digital use only. Out-of-home, print and TV use aren't covered.</li>
+    <li>Instagram Shop and TikTok Shop are both set up.</li>
+    <li>A bench of people who want to be part of ROAM: Miljan the painter, Ralph the tailor, designers and friends of the brand.</li>
+   </ul></div>
+   <div class="card"><h3>What this page is</h3><ul>
+    <li>A menu, not a forecast. Nothing here promises a sales number.</li>
+    <li>Tier B pays for what Mason has been giving away, so it can keep happening on a schedule.</li>
+    <li>Tier C adds the bigger ideas: a show, artists, a sketch series and New York.</li>
+    <li>Every price is on top of today's $8,000 a month.</li>
+   </ul></div>
+  </div>
+  <a class="next" href="#research">Next: our research <span aria-hidden="true">→</span></a>
+ </div></div>
+</section>
+
+<!-- RESEARCH -->
+<section class="step" id="sr" aria-labelledby="hproof">
+ <div class="band"><div class="wrap">
+  <div class="proof">
+   <p class="mono">ROAM's own numbers · Black Friday to Cyber Monday 2026 · from our Dec 1 and Dec 3 meetings</p>
+   <h1 id="hproof" class="ph">What the free work did. <em>And what it didn't prove.</em></h1>
+   <h2 class="psub">About 12 hours of live shopping on Instagram and Facebook, scripted from the best hooks of the last six months.</h2>
+   <div class="pstats">
+    <div><b>12 hrs</b><span>live over Black Friday and Cyber Monday, with Mike and Adrian on camera</span></div>
+    <div><b>5,000+</b><span>views of the lives, about 2,000 on Friday and 3,000 on Monday, many after they ended</span></div>
+    <div><b>$10K</b><span>more in sales Friday to Monday than the same four days last year, about 9%</span></div>
+    <div><b>$960</b><span>order from the Facebook Live test, on $81 of spend</span></div>
+   </div>
+   <div class="pmore">
+    <div><b>Low</b><span>attribution in Meta. Sales climbed in Shopify while ROAM was live, but evening sales rise on those days anyway. The lives aren't proven yet.</span></div>
+    <div><b>Structure</b><span>is what's missing. A calendar, a format and a way to tell which segments sell. That's what Tier B pays for.</span></div>
+   </div>
+  </div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="proof">
+   <p class="mono">The category · what other luggage brands did this year</p>
+   <h2 class="psub" style="margin-top:6px">The award ROAM wanted, and an idea Rimowa just took.</h2>
+   <div class="scroll"><table class="ptab"><thead><tr><th>Brand</th><th>What they did</th><th>What it means for ROAM</th></tr></thead><tbody>
+    <tr><td>Arlo Skye</td><td>Calls itself the #1 luggage brand in Condé Nast Traveler's Readers' Choice Awards, the contest ROAM wanted to win. Its story leads with founders who used to be Louis Vuitton and Tumi executives.</td><td>A competitor is borrowing Tumi's name to sell. ROAM can be compared with Tumi on its own terms: built by hand, with a lifetime warranty.</td></tr>
+    <tr><td>Rimowa</td><td>Now posting the comic, recurring-character sketches that Alexis Bittar made famous on TikTok and Instagram.</td><td>The format works, and now a luggage brand has it. ROAM should take it too, with its own characters. In Tier C.</td></tr>
+    <tr><td>Rimowa</td><td>Holiday 2026: tiny handmade scenes built inside suitcases, released as stop-motion films, and a Maison Margiela collaboration.</td><td>The category leader sells craft and story, not discounts. So can ROAM, with real artists.</td></tr>
+   </tbody></table></div>
+   <p class="hint" style="margin-top:16px">ROAM numbers as discussed in our Dec 1 and Dec 3 meetings, from Shopify and Meta. Competitor details from their own sites and press releases.</p>
+  </div>
+  <a class="next" href="#pillars">Next: three steps <span aria-hidden="true">→</span></a>
+  <a class="back" href="#problem">← Back</a>
+ </div></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" id="s2" aria-labelledby="h2a">
+ <div class="band"><div class="wrap">
+  <p class="mono">The plan in three steps</p>
+  <h1 id="h2a" class="huge">From ads that sell to a brand <em>people pass around</em></h1>
+  <p class="lede">Today almost all of ROAM's creative is ads. The goal is to flip that: ads become about 20% of what ROAM makes, with the same spend behind them, and the other 80% is content people share for free.</p>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap pillars" id="pillars-list"></div>
+  <div class="wrap"><a class="next" href="#tiers">Next: three ways to grow <span aria-hidden="true">→</span></a>
+  <a class="back" href="#research">← Back</a></div>
+ </div>
+</section>
+
+<!-- STEP 3 -->
+<div class="step" id="s3">
+<main class="band"><div class="wrap">
+  <p class="mono">Three ways to grow · open any one to see everything in it</p>
+  <h1 class="huge" id="h3a">Three ways to grow <em>ROAM</em></h1>
+  <p class="lede jst">Tier A is SoW 6964 exactly as signed: $8,000 a month, nothing added. Tier B, the one we recommend, pays for what Mason has been doing for free: scheduled live shopping, about 40 new videos a month instead of 15, a TikTok live set and the clips posted to ROAM's own accounts. Tier C adds the bigger ideas: a sketch series, a Friends of ROAM show, artists, a Cape Cod founder shoot and New York. Every price is on top of the $8,000. Some are monthly and some are paid once. The bigger the plan, the bigger the discount: 10% off every new Mason fee once the account passes $15,000 a month, 15% past $25,000. Open a tier, uncheck what you don't want, add what you do, and the price updates.</p>
+  <p class="tgt jst">This page doesn't forecast sales. It prices the work. We'll report what each piece did every month, in Accipiter, and cut what doesn't earn its place.</p>
+  <div class="cards" id="cards"></div>
+  <a class="back" href="#pillars">← Back to the steps</a>
+</div></main>
+</div>
+
+<dialog class="md" id="md" aria-labelledby="md-t">
+  <div class="md-hd">
+    <h2 id="md-t">Tier B</h2>
+    <div class="seg" id="md-seg" role="group" aria-label="Start from tier">
+      <button data-t="a">Start from A</button><button data-t="b">Start from B</button><button data-t="c">Start from C</button>
+    </div>
+    <button class="x" id="md-x" aria-label="Close">×</button>
+  </div>
+  <div class="md-sc"><div class="md-body">
+    <div id="menu"></div>
+    <aside class="rcpt" id="rcpt" aria-live="polite"></aside>
+  </div></div>
+</dialog>
+
+<footer class="band"><div class="wrap">Mason Interactive · 20 Jay Street, Suite 1115, Brooklyn, NY · Prepared for ROAM Luggage, December 2026.</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const D='acbe5ae9854d19f0ba6f6cb3';
+const NEED='<span class="need">Real example needed</span>';
+const BASE=8000; /* SoW 6964 minimum, unchanged in every tier */
+
+/* Rates from the SWAASA plan: $200 an hour, $250 a creative asset, organic social $2,500 a month, New York shoot 513 hours, 8-week flight $78,400, out-of-home $110K and wheatpasting $33K mid vendor estimates. */
+const RATE=200, CRATE=250;
+const LIVEH=18;   /* per live: 4 scripting and run of show, 6 on air (two hosts x 3 hours), 3 producing and comments, 4 clipping, 1 setup */
+const LIVES=[1,2,4];
+const KEYS=['lives','tset','vol','org','sat','show','art','host','cape','nyshoot','nyrun','ooh','wheat','ctv','radio','print','popup','lic'];
+const P0=Object.fromEntries(KEYS.map(k=>[k,0]));
+const PRESET={
+ a:{...P0,t:'a',n:2},
+ b:{...P0,t:'b',n:2,lives:1,tset:1,vol:1,org:1},
+ c:{...P0,t:'c',n:4,...Object.fromEntries(KEYS.map(k=>[k,1]))}};
+const META={
+ a:{name:'Tier A',sub:'SoW 6964 as signed. Nothing added'},
+ b:{name:'Tier B',sub:'The recommendation: pay for the lives and the extra videos'},
+ c:{name:'Tier C',sub:'Everything in B, plus a show, artists and New York'}};
+
+/* price table: [monthly, one-time, vendor at cost] */
+const PR={
+ lives:s=>[s.n*LIVEH*RATE,0,0],
+ tset:()=>[0,20*RATE,0],
+ vol:()=>[25*CRATE,0,0],
+ org:()=>[2500,0,0],
+ sat:()=>[44*RATE,40*RATE,0],
+ show:()=>[42*RATE,80*RATE,0],
+ art:()=>[0,80*RATE,0],
+ host:()=>[0,20*RATE,0],
+ cape:()=>[0,120*RATE,0],
+ nyshoot:()=>[0,513*RATE,0],
+ nyrun:()=>[0,78400,0],
+ ooh:()=>[0,0,110000],
+ wheat:()=>[0,0,33000],
+ ctv:()=>[0,0,0],
+ radio:()=>[0,40*RATE,0],
+ print:()=>[0,20*RATE,0],
+ popup:()=>[0,0,0],
+ lic:()=>[0,0,0]};
+const NEEDSHOOT=['ooh','wheat','ctv','print'];
+const avail=(s,k)=>!NEEDSHOOT.includes(k)||!!s.nyshoot;
+const has=(s,k)=>!!s[k]&&avail(s,k);
+
+function calc(s){
+ const on=KEYS.filter(k=>has(s,k));
+ const mo=[],one=[],ven=[];
+ on.forEach(k=>{const [m,o,v]=PR[k](s),t=TITLE[k];if(m)mo.push([t,m]);if(o)one.push([t,o]);if(v)ven.push([t+', vendors at cost',v]);});
+ const moRaw=mo.reduce((a,x)=>a+x[1],0), oneRaw=one.reduce((a,x)=>a+x[1],0), vend=ven.reduce((a,x)=>a+x[1],0);
+ const size=BASE+moRaw+oneRaw/12; /* one-time Mason fees count as a twelfth a month */
+ const band=size>=25000?3:size>=15000?2:1, next=band===1?15000-size:band===2?25000-size:0;
+ const d=band===3?.15:band===2?.10:0;
+ const monthly=moRaw*(1-d), oneTime=oneRaw*(1-d)+vend;
+ return {s,on,mo,one,ven,moRaw,oneRaw,vend,size,band,next,d,monthly,oneTime,discMo:moRaw*d,discOne:oneRaw*d,year:monthly*12+oneTime,
+  assets:15+(has(s,'vol')?25:0),lives:has(s,'lives')?s.n:0};
+}
+const less=(v,s,k)=>{const d=calc(s).d;return d?`${usd(v*(1-d))} · ${usd(v)} less the ${Math.round(d*100)}% discount`:usd(v);};
+const NS=' <b>Needs the New York shoot.</b>';
+
+const PHASES=[
+ ['Concept','One idea for the spot, built from what ROAM\'s best ads already say.'],
+ ['Storyboards','A frame-by-frame plan of the :30 and :15.'],
+ ['Animatic','Cut to timing with temporary audio, so you react before the shoot.'],
+ ['Script','Voiceover, on-screen text and claims review.'],
+ ['Locations','New York streets, an apartment and the workshop.'],
+ ['Production','Two shoot days with crew and talent, cleared for TV, out-of-home, print and social.'],
+ ['Post','Edit, color, sound and every cutdown: :30, :15, :06, 9:16, 1:1 and 4:5.']];
+
+const EL=[
+ {g:'Today: SoW 6964, signed',k:'mgmt',fixed:1,t:'Meta, Google and connected TV management',
+  p:()=>'In your $8,000 a month',
+  d:()=>'Mason runs the ads: weekly copy changes, twice-weekly insight meetings, a monthly forecast, quarterly reviews and new creative live within 48 hours.',
+  ex:()=>`<figure><img class="rep" src="${D}/report-forecast.jpg" alt="Accipiter end-of-month forecast with spend pacing by campaign type" loading="lazy"><figcaption>The end-of-month forecast in Accipiter, Mason's own software. Client numbers blurred.</figcaption></figure>`},
+ {g:'Today: SoW 6964, signed',k:'c15',fixed:1,t:'15 creative assets a month',
+  p:()=>'In your $8,000 a month',
+  d:()=>'Statics, motion, creator-video edits and banners, as written in the contract. Tier B raises this to about 40, which is what ROAM has actually been getting.',
+  ex:()=>`<div class="crv"><figure><video class="v45" src="/roam-video.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>A ROAM studio spot Mason made.</figcaption></figure><figure><video class="v45" src="${D}/roam-spot.mp4" muted loop playsinline controls preload="metadata" style="aspect-ratio:16/9"></video><figcaption>A ROAM spot from the SoW 6922 shoot.</figcaption></figure></div>`},
+ {g:'Today: SoW 6964, signed',k:'accl',fixed:1,t:'Accipiter: the software that runs your account',
+  p:()=>'Included, no extra charge',
+  d:()=>'Mason ran ads for 18 years, then built Accipiter to watch every dollar, every ad and every order, every day. It paces the budget, flags tiring ads and ties every change to what happened next. With Tier B it also tracks each live: what was said, when, and what sold after.',
+  ex:()=>`<figure><img class="rep" src="${D}/report-fatigue.jpg" alt="Accipiter creative fatigue chart" loading="lazy"><figcaption>The creative fatigue review: which ads to keep, rotate out or scale.</figcaption></figure>`},
+
+ {g:'Pay for what Mason has been giving away',k:'lives',t:'Scheduled live shopping',
+  p:s=>`${less(s.n*LIVEH*RATE,s)} a month · ${s.n} ${s.n===1?'live':'lives'} a month, about ${usd(LIVEH*RATE)} each`,
+  d:s=>`What happened over Black Friday, on a calendar instead of two hours' notice. Each live is about three hours on Instagram and Facebook, with Instagram Shop open, run from a format: a script built from ROAM's best hooks, segments that are tested and kept or cut, comments answered live and handed to customer service, a small promotion budget out of the media plan, and everyone who watched retargeted after. Mike and Adrian host. Each live is tracked in Accipiter by segment, so we learn what sells and what's off brand.<div class="medsel" role="group" aria-label="Lives a month">${LIVES.map(v=>`<button type="button" data-n="${v}" aria-pressed="${s.n===v}">${v} a month</button>`).join('')}</div>`,
+  ex:()=>`<figure><ol class="flow"><li><b>Week before</b>Date on the calendar, run of show, product and offer set with ROAM</li><li><b>Day of</b>Three hours live: hooks on a loop, sets and colors on camera, comments answered</li><li><b>Day after</b>The best ten minutes cut into clips and ads</li><li><b>Monthly</b>Which segments sold, in Accipiter</li></ol><figcaption>How a live runs.</figcaption></figure><div class="ugcstat"><b>5,000+</b> views <span>across ROAM's Black Friday and Cyber Monday lives, which Mason hosted free</span></div>`},
+ {g:'Pay for what Mason has been giving away',k:'tset',t:'TikTok Shop live set',
+  p:s=>`${less(20*RATE,s)} one-time`,
+  d:()=>'TikTok won\'t let a live point people to the website. It wants the product on camera and the sale inside TikTok Shop. Mason builds a small permanent set at the ROAM office: lighting, sound, a product wall and the TikTok Shop catalog checked, so the lives can go out on TikTok too.',
+  ex:()=>`<figure><div class="stack"><div>Product wall: carry-on, check-in, sets<span>ON CAMERA</span></div><div class="ar">↓</div><div>TikTok Shop catalog<span>SALE STAYS IN TIKTOK</span></div><div class="ar">↓</div><div class="acc-node">Accipiter<span>EVERY ORDER BY LIVE</span></div></div><figcaption>How the set connects.</figcaption></figure>${NEED}`},
+ {g:'Pay for what Mason has been giving away',k:'vol',t:'About 40 new videos a month, up from 15',
+  p:s=>`${less(25*CRATE,s)} a month · 25 more assets at ${usd(CRATE)} each`,
+  d:()=>'The contract says 15 assets. ROAM has been getting about 40, mostly short videos with Mike and Adrian. This makes the real number the contract number, so it can continue.',
+  ex:()=>`<div class="crv"><figure><video class="v45" src="${D}/floof-ugc.mp4" autoplay muted loop playsinline preload="metadata" style="aspect-ratio:9/16"></video><figcaption>A FLOOF creator video from Mason's performance program, cut as a 9:16 ad.</figcaption></figure><figure><video class="v45" src="/roam-video.mp4" muted loop playsinline controls preload="metadata"></video><figcaption>ROAM's own studio work, recut every month.</figcaption></figure></div>`},
+ {g:'Pay for what Mason has been giving away',k:'org',t:'Organic social from the lives',
+  p:s=>`${less(2500,s)} a month`,
+  d:()=>'The lives kept getting views after they ended. Mason cuts every live into posts for ROAM\'s own Instagram, TikTok and Facebook, plans the calendar and answers comments.',
+  ex:()=>`<figure><div class="fdr">${['one-textile-can-completely-change','blue-fluffy','50-years-short'].map((v,i)=>`<video src="${D}/${v}.mp4" ${i?'controls':'autoplay loop'} muted playsinline preload="metadata"></video>`).join('')}</div><figcaption>The founder series Mason makes for FLOOF: the founder answers real customer questions on camera. ROAM's version comes from the workshop and the lives.</figcaption></figure>`},
+
+ {g:'Make things people send to each other',k:'sat',t:'A sketch series: the Alexis Bittar format, before more brands take it',
+  p:s=>`${less(44*RATE,s)} a month + ${less(40*RATE,s)} one-time to develop · actors at cost`,
+  d:()=>'Short comic sketches with recurring characters, the format Alexis Bittar made famous and Rimowa just started using. ROAM\'s characters live in its world: the over-packer, the gate agent, the person still using the bag that broke in Lisbon. The one-time fee covers the characters, a writers\' room and a pilot. Then about four sketches a month.',
+  ex:()=>`<figure><ol class="flow"><li><b>Development</b>Three to four characters, a tone that stays premium, a pilot</li><li><b>Monthly</b>Write, shoot in one day, cut four sketches</li><li><b>Every sketch</b>Posted first as content, then run as an ad only if people share it</li></ol><figcaption>How the series runs.</figcaption></figure>${NEED}`},
+ {g:'Make things people send to each other',k:'show',t:'Friends of ROAM: an ongoing show',
+  p:s=>`${less(42*RATE,s)} a month + ${less(80*RATE,s)} one-time to develop`,
+  d:()=>'A video podcast where designers, artists and frequent travelers talk about how they live and travel, and the bag shows up because they use it. The kind of series Rimowa makes, at ROAM\'s scale. The one-time fee covers the format, title, set and pilot. Then one episode a month, cut into clips.',
+  ex:()=>`<div class="crv"><figure><video class="v45" src="/laurentferrier.mp4" muted loop playsinline controls preload="metadata"></video><figcaption>A film Mason made for Laurent Ferrier, the watchmaker: craft told by the people who do it.</figcaption></figure><figure><video class="v45" src="${D}/one-textile-can-completely-change.mp4" muted loop playsinline controls preload="metadata"></video><figcaption>FLOOF's founder series, made by Mason.</figcaption></figure></div>`},
+ {g:'Make things people send to each other',k:'art',t:'Artists: Miljan, Ralph and the next ones',
+  p:s=>`${less(80*RATE,s)} one-time for the first two artists · artist fees at cost`,
+  d:()=>'Miljan paints, Ralph tailors, and both are ready to make something with ROAM. Mason gives each one a brief, films the making of it and builds a drop around it: a painted case, a tailored lining, a story. Artists are paid an introduction fee, billed at cost.',
+  ex:()=>`<figure><video class="rep" src="/edward sexton.mp4" muted loop playsinline controls preload="metadata"></video><figcaption>A film Mason made for Edward Sexton, the Savile Row tailor.</figcaption></figure>`},
+ {g:'Make things people send to each other',k:'host',t:'A paid host for the lives',
+  p:s=>`${less(20*RATE,s)} one-time to cast · host paid at cost`,
+  d:()=>'A spokesperson or actor, cast and directed by Mason, to host some lives in place of Mike and Adrian so the calendar never depends on two people.',
+  ex:()=>`${NEED}`},
+ {g:'Make things people send to each other',k:'cape',t:'Cape Cod founder shoot',
+  p:s=>`${less(120*RATE,s)} one-time · travel at cost`,
+  d:()=>'The founder story where it starts: the house, the beach, the car packed for the weekend. Two days of film and photography for the site, the show and the ads.',
+  ex:()=>`<figure><video class="rep" src="${D}/dvkap-brand.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>A brand film Mason made for D.V. Kap by the sea.</figcaption></figure>`},
+
+ {g:'Take ROAM to the street',k:'nyshoot',t:'New York shoot: a :30, a :15 and the poster art',
+  p:s=>`${less(513*RATE,s)} one-time`,
+  d:()=>'A two-day New York shoot cleared for TV, out-of-home, print and social, which the SoW 6922 footage isn\'t. Cut into a :30, a :15, every social size and the poster and wheatpaste art. Everything else in this group runs on it.',
+  ex:()=>`<ol class="phases">${PHASES.map(p=>`<li><b>${p[0]}</b>${p[1]}</li>`).join('')}</ol>`},
+ {g:'Take ROAM to the street',k:'nyrun',t:'Running an 8-week New York flight',
+  p:s=>`${less(78400,s)} one-time`,
+  d:()=>'Mason books, traffics and watches every New York placement for eight weeks, alongside Meta and Google, and reports what each one did.',
+  ex:()=>`<figure><ol class="flow"><li><b>Week 0</b>Every placement booked, art delivered, links and codes tested</li><li><b>Week 1</b>Everything live</li><li><b>Weeks 2 to 7</b>Money moved toward what works</li><li><b>Week 8</b>A readout: what each placement did</li></ol></figure>`},
+ {g:'Take ROAM to the street',k:'ooh',t:'Screens near Tumi stores and a subway takeover',
+  p:()=>`About ${usd(110000)} paid to vendors at cost · mid estimate`,
+  d:s=>`Digital screens on the blocks around Tumi stores, and a subway station or line takeover. Includes 10% for printing, installation and rush fees.${s.nyshoot?'':NS}`,
+  ex:()=>`<div class="two"><figure><video class="rep" src="${D}/lewis-led.mp4" autoplay muted loop playsinline preload="metadata" style="aspect-ratio:1632/476;background:#000"></video><img class="rep" style="margin-top:8px" src="${D}/ohare-led.jpg" alt="Lewis University ad on the LED wall over an O'Hare escalator" loading="lazy"><figcaption>Out-of-home Mason made for Lewis University at Chicago O'Hare.</figcaption></figure><figure style="margin-top:10px"><img class="rep" src="${D}/dvkap-billboard.jpg" alt="A D.V. Kap billboard" loading="lazy"><figcaption>A D.V. Kap billboard Mason designed, as installed.</figcaption></figure></div>`},
+ {g:'Take ROAM to the street',k:'wheat',t:'Wheatpasting',
+  p:()=>`About ${usd(33000)} paid to vendors at cost · mid estimate`,
+  d:s=>`Wild posting on construction walls in the neighborhoods where ROAM's customers live and shop. Includes 10% for printing and installation.${s.nyshoot?'':NS}`,
+  ex:()=>`<figure><img class="rep" src="${D}/floof-shelter.jpg" alt="Mockup of a FLOOF ad on a Fifth Avenue bus shelter" loading="lazy"><figcaption>A New York street concept Mason designed for FLOOF. A mockup, not a live placement.</figcaption></figure>`},
+ {g:'Take ROAM to the street',k:'ctv',t:'The :30 on connected TV',
+  p:()=>'Media budget set with you, billed at cost',
+  d:s=>`The :30 and :15 on streaming TV, in the ZIP codes most likely to buy, measured against ZIP codes that don't see it. Managed under SoW 6964.${s.nyshoot?'':NS}`,
+  ex:()=>`<figure><img class="rep" src="${D}/dd-mntn.jpg" alt="Dagne Dover backpack being packed on a bed" loading="lazy"><figcaption>Dagne Dover on connected TV, a Mason program with MNTN.</figcaption></figure>`},
+ {g:'Take ROAM to the street',k:'radio',t:'Radio and podcast audio',
+  p:s=>`${less(40*RATE,s)} one-time for the spots · media at cost`,
+  d:()=>'A :30 and :15 audio spot, written and produced by Mason, for New York radio and the travel and design podcasts ROAM\'s customers listen to.',
+  ex:()=>`${NEED}`},
+ {g:'Take ROAM to the street',k:'print',t:'Print: a Wall Street Journal-style ad',
+  p:s=>`${less(20*RATE,s)} one-time for the design · media at cost`,
+  d:s=>`A full-page ad built from the New York shoot, for the papers and magazines Tumi and Rimowa buyers read.${s.nyshoot?'':NS}`,
+  ex:()=>`${NEED}`},
+ {g:'Take ROAM to the street',k:'popup',t:'A Soho pop-up or glass truck',
+  p:()=>'Quoted with venues once the dates are set',
+  d:()=>'Two days in a Soho storefront, or a glass-sided truck parked where people walk, so they can roll the bags and open them. Timed to the flight and promoted in the lives.',
+  ex:()=>`<figure><img class="rep" src="${D}/dvkap-tradeshow.webp" alt="A D.V. Kap tradeshow booth" loading="lazy" style="max-width:300px;aspect-ratio:337/600;object-fit:cover"><figcaption>A D.V. Kap booth Mason designed, as installed.</figcaption></figure>`},
+ {g:'Take ROAM to the street',k:'lic',t:'Usage for the SoW 6922 footage',
+  p:()=>'Quoted with the talent agreement',
+  d:()=>'The SoW 6922 shoot is licensed for digital only. Putting that footage on TV, out-of-home or in print needs an extension for the talent. Quoted once we know which pieces you want to use.',
+  ex:()=>''},
+];
+const TITLE=Object.fromEntries(EL.map(e=>[e.k,e.t]));
+
+/* ---------- state ---------- */
+let SEL={a:{...PRESET.a},b:{...PRESET.b},c:{...PRESET.c}};
+try{const v=JSON.parse(localStorage.getItem('roam-sel1')||'null');if(v&&v.a&&v.b&&v.c){['a','b','c'].forEach(t=>{KEYS.forEach(k=>{if(v[t][k]===undefined)v[t][k]=PRESET[t][k];});if(!LIVES.includes(v[t].n))v[t].n=PRESET[t].n;v[t].t=t;});SEL=v;}}catch(e){}
+const save=()=>{try{localStorage.setItem('roam-sel1',JSON.stringify(SEL));}catch(e){}};
+let cur=null;
+const same=(x,y)=>x.n===y.n&&KEYS.every(k=>!!x[k]===!!y[k]);
+
+const lede=r=>`<div class="lede"><div class="en">${r.assets}<small> new creative assets a month</small></div><div class="cpe">${r.lives?`${r.lives} scheduled ${r.lives===1?'live':'lives'} a month`:'No scheduled lives'}${has(r.s,'sat')||has(r.s,'show')?' · a sketch series and a show':''}${has(r.s,'nyshoot')?' · New York':''}</div></div>`;
+const price=(r,c)=>!r.monthly&&!r.oneTime?`<div class="${c}">$0<small> added</small></div><div class="ot">Your <b>${usd(BASE)}</b> a month stays exactly as it is</div>`:`<div class="${c}">+${usd(r.monthly)}<small> a month</small></div><div class="ot">${r.oneTime?`+ <b>${usd(r.oneTime)}</b> one-time · `:''}on top of your ${usd(BASE)} a month · <b>${usd(r.year)}</b> added in the first 12 months</div>`;
+
+function cards(){
+ $('#cards').innerHTML=['a','b','c'].map(t=>{
+  const P=PRESET[t],r=calc(P);
+  const grp=[...new Set(EL.map(e=>e.g))];
+  const inc=grp.map(g=>[g,EL.filter(e=>e.g===g).some(e=>e.fixed||has(P,e.k))]);
+  return `<div class="tcw${t==='b'?' reco':''}"><button type="button" class="tc" data-t="${t}" aria-haspopup="dialog">
+   <div><div class="nm">${META[t].name}${t==='b'?' <i class="rec">Recommended</i>':''}</div><div class="sb">${META[t].sub}</div></div>
+   ${lede(r)}
+   <div class="prw">${price(r,'pr')}</div>
+   <span class="go">See everything in ${META[t].name} →</span>
+  </button><div class="peek" aria-hidden="true"><ul>${inc.map(([g,on])=>`<li class="${on?'':'no'}"><i>${on?'✓':'–'}</i>${g}</li>`).join('')}</ul><p>Click to open, change and price it.</p></div></div>`;}).join('');
+}
+
+/* ---------- pop-up ---------- */
+function menu(){
+ const t=cur,s=SEL[t];
+ $('#md-t').textContent=META[t].name+(same(s,PRESET[t])?'':' · your version');
+ document.querySelectorAll('#md-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+ let g='',h='';
+ EL.forEach(e=>{
+  if(e.g!==g){h+=(g?'</section>':'')+`<section class="grp"><h3>${e.g}</h3>`;g=e.g;}
+  const dis=!avail(s,e.k), on=e.fixed?1:has(s,e.k);
+  h+=`<article class="el${on?'':' off'}${dis?' dis':''}"><div><div class="eh">${e.fixed?'':`<input type="checkbox" id="k-${e.k}" data-k="${e.k}" ${on?'checked':''} ${dis?'disabled':''}>`}<label ${e.fixed?'':`for="k-${e.k}"`}><span class="t">${e.t}</span><span class="p">${e.p(s)}</span></label>${e.fixed?'<span class="every">Every tier</span>':''}</div><div class="d">${e.d(s)}</div><div class="ni">Not included</div></div><div class="ex">${e.ex(s)}</div></article>`;
+ });
+ $('#menu').innerHTML=h+'</section>';
+ receipt();
+}
+function receipt(){
+ const t=cur,s=SEL[t],r=calc(s),custom=!same(s,PRESET[t]),pct=Math.round(r.d*100);
+ const tr=x=>`<tr class="${x[2]||''}"><td>${x[0]}</td><td class="n">${x[1]<0?'−'+usd(-x[1]):usd(x[1])}</td></tr>`;
+ const mo=[...r.mo,...(r.discMo?[[`${pct}% discount on new monthly fees`,-r.discMo,'disc']]:[])];
+ const one=[...r.one,...(r.discOne?[[`${pct}% discount on one-time fees`,-r.discOne,'disc']]:[]),...r.ven];
+ const quoted=r.on.filter(k=>['ctv','popup','lic'].includes(k)).map(k=>TITLE[k]);
+ $('#rcpt').innerHTML=`<div class="lb">${custom?'Your version, starting from '+META[t].name:META[t].name+' as proposed'}</div>
+  ${lede(r)}
+  <div class="prw">${price(r,'mo')}</div>
+  <div class="det"><table><tbody>
+   <tr class="sub"><td>SoW 6964, today, unchanged</td><td class="n">${usd(BASE)}</td></tr>
+   ${mo.map(tr).join('')}
+   <tr class="tot"><td>Added a month</td><td class="n">${usd(r.monthly)}</td></tr>
+   ${one.map(tr).join('')}
+   <tr class="tot"><td>Added one-time</td><td class="n">${usd(r.oneTime)}</td></tr>
+  </tbody></table>
+  <p class="band">${pct?`${pct}% off every new Mason fee. `:''}${r.band===3?'The top discount level.':`Add ${usd(r.next)} a month in Mason fees to reach ${r.band===1?'10%':'15%'} off.`}<br><small style="font-weight:400;color:var(--mute)">The account counts the $8,000 already signed. Past $15,000 a month, new Mason fees are 10% off; past $25,000, 15%. One-time fees count as a twelfth a month. Media, vendors, talent and artist fees aren't discounted, and SoW 6964 doesn't change.</small></p>
+  ${quoted.length?`<p class="hint">Quoted separately: ${quoted.join('; ')}.</p>`:''}</div>
+  ${custom?`<button type="button" class="rs" id="rs">Reset to ${META[t].name} as proposed</button>`:''}
+  <div class="share"><a class="send" id="send" href="${mailHref(t)}">Send my version to Mason</a><button type="button" class="copy" id="copy">Copy a link to this version</button><p class="hint" id="copied" aria-live="polite">The link keeps every choice above, so anyone you send it to sees the same version.</p></div>`;
+}
+const MAILTO='';/* set the To address here */
+const pickStr=s=>[s.t,s.n,KEYS.filter(k=>s[k]).join('.')||'none'].join('-');
+function parsePick(v){
+ const [t,n,ks]=(v||'').split('-');
+ if(!['a','b','c'].includes(t))return null;
+ const o={t,n:LIVES.includes(+n)?+n:2};
+ KEYS.forEach(k=>o[k]=0);
+ (ks||'').split('.').forEach(k=>{if(KEYS.includes(k))o[k]=1;});
+ return o;
+}
+const linkFor=t=>location.origin+location.pathname+'?pick='+pickStr(SEL[t])+'#tier-'+t;
+function mailHref(t){
+ const s=SEL[t],r=calc(s),custom=!same(s,PRESET[t]);
+ const inc=[],out=[];
+ EL.forEach(e=>{if(e.fixed||has(s,e.k))inc.push(e.t);else out.push(e.t);});
+ const L=['Hi Mason team,','',`Here's the version of the ROAM creative plan I'd like to talk about.`,'',
+  `Starting from: ${META[t].name}${custom?' (my version)':' as proposed'}`,
+  `Added a month: ${usd(r.monthly)} (on top of the ${usd(BASE)} in SoW 6964)`,`Added one-time: ${usd(r.oneTime)}`,`Added in the first 12 months: ${usd(r.year)}`,'',
+  'Included:',...inc.map(x=>'- '+x),'',...(out.length?['Not included:',...out.map(x=>'- '+x),'']:[]),
+  'See it: '+linkFor(t),'',''];
+ return 'mailto:'+MAILTO+'?subject='+encodeURIComponent(`ROAM creative plan: my version of ${META[t].name}`)+'&body='+encodeURIComponent(L.join('\n'));
+}
+function applyPick(){
+ let q=null;try{q=new URLSearchParams(location.search).get('pick');}catch(e){}
+ if(!q)return;
+ const p=parsePick(q);
+ if(p){SEL[p.t]=p;save();}
+ history.replaceState(null,'',location.pathname+(location.hash||(p?'#tier-'+p.t:'')));
+}
+function openTier(t,push=true){
+ cur=t;menu();
+ const md=$('#md');if(!md.open)md.showModal();
+ $('.md-sc').scrollTop=0;
+ if(push&&location.hash!=='#tier-'+t)history.replaceState(null,'','#tier-'+t);
+}
+const keepScroll=f=>{const y=$('.md-sc').scrollTop;f();menu();$('.md-sc').scrollTop=y;};
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.tc');if(b)openTier(b.dataset.t);});
+$('#md-x').addEventListener('click',()=>$('#md').close());
+$('#md').addEventListener('close',()=>{if(location.hash.startsWith('#tier-'))history.replaceState(null,'','#tiers');const b=document.querySelector('.tc[data-t="'+cur+'"]');b&&b.focus();});
+$('#md').addEventListener('click',e=>{if(e.target===$('#md'))$('#md').close();});
+$('#md-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openTier(b.dataset.t);});
+$('#menu').addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(!i)return;keepScroll(()=>{SEL[cur][i.dataset.k]=i.checked?1:0;save();});const ni=document.getElementById(i.id);ni&&ni.focus({preventScroll:true});});
+$('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;keepScroll(()=>{SEL[cur].n=+b.dataset.n;SEL[cur].lives=1;save();});});
+$('#rcpt').addEventListener('click',e=>{if(e.target.id==='rs'){SEL[cur]={...PRESET[cur]};save();menu();}
+ if(e.target.id==='copy'){const u=linkFor(cur),done=()=>{$('#copied').textContent='Link copied. Paste it anywhere.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>window.prompt('Copy this link:',u));else window.prompt('Copy this link:',u);}});
+
+/* ---------- steps ---------- */
+function show(){
+ const h=(location.hash||'#problem').slice(1);
+ const step=h==='research'?'r':h==='pillars'?'2':(h==='tiers'||h.startsWith('tier-'))?'3':'1';
+ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.id==='s'+step));
+ document.querySelectorAll('.steps0 a').forEach(a=>a.setAttribute('aria-current',a.dataset.step===step?'step':'false'));
+ const t=h.replace('tier-','');
+ if(!h.startsWith('tier-')&&$('#md').open)$('#md').close();
+ if(h.startsWith('tier-')&&['a','b','c'].includes(t)&&!($('#md').open&&cur===t))openTier(t,false);
+}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h.startsWith('tier-'))window.scrollTo(0,0);show();});
+
+function pillars(){
+ const P=[
+  ['Step 1','Pay for the lives, then make them a show','12 hours','of live shopping Mason ran for free over Black Friday and Cyber Monday','All content is not created equal.','Our Dec 1 meeting',
+   `<p>The lives got views, comments and sales, but they ran on two hours' notice and nobody could say which part worked. Put them on a calendar, give them a format, and measure every segment.</p><ul><li>Lives on a set schedule, on Instagram, Facebook and TikTok</li><li>A run of show built from ROAM's best hooks</li><li>Every segment tracked in Accipiter</li><li>The contract raised to the 40 videos a month ROAM already gets</li></ul>`],
+  ['Step 2','Make things people send to each other','80 / 20','ads become about a fifth of what ROAM makes, with the same spend behind them','This content strategy should not always be about sales and promotions and shopping.','Our Dec 1 meeting',
+   `<p>The cheapest customers are the ones a friend sends a link to. Ads can't do that. A sketch people quote, a show people follow and artists people already admire can.</p><ul><li>A sketch series in the format Rimowa just borrowed</li><li>Friends of ROAM: designers and travelers on camera</li><li>Miljan, Ralph and the artists after them</li><li>The founder story, shot on Cape Cod</li></ul>`],
+  ['Step 3','Be seen where Tumi and Rimowa customers walk','#1','is what Arlo Skye calls itself in the award ROAM wanted. Brands get compared to the ones people see.','A great stylish alternative to Rimowa.','Business Insider, as quoted in ROAM\'s own ads',
+   `<p>ROAM is compared with Tumi and Rimowa online. In New York it can be seen next to them: on screens near their stores, on the subway, on walls and on TV.</p><ul><li>A :30 and :15 cleared for TV, the street and print</li><li>Screens around Tumi stores and a subway takeover</li><li>Wheatpasting, radio and print</li><li>A Soho pop-up or a glass truck</li></ul>`]
+ ];
+ const IL=[
+  `<div class="illo"><video class="rep" src="/roam-video.mp4" autoplay muted loop playsinline preload="metadata"></video><p class="hint" style="margin:0">A ROAM studio spot Mason made. The lives use the same hooks, said live.</p></div>`,
+  `<div class="illo"><div class="fdr">${['blue-fluffy','50-years-short'].map(v=>`<video src="${D}/${v}.mp4" muted loop playsinline controls preload="metadata"></video>`).join('')}</div><p class="hint" style="margin:0">FLOOF's founder series, made by Mason. Content people watch for its own sake.</p></div>`,
+  `<div class="illo"><img class="rep" src="${D}/ohare-led.jpg" alt="Lewis University ad on the LED wall at Chicago O'Hare" loading="lazy"><p class="hint" style="margin:0">Out-of-home Mason made for Lewis University at Chicago O'Hare.</p></div>`
+ ];
+ $('#pillars-list').innerHTML=P.map((p,i)=>`<article class="pillar"><div><p class="pn">${p[0]}</p><h2>${p[1]}</h2><blockquote class="sq"><p>“${p[4]}”</p><cite>${p[5]}</cite></blockquote><div class="fig0">${p[2]}<small>${p[3]}</small></div><div style="margin-top:18px">${p[6]}</div></div>${IL[i]}</article>`).join('');
+}
+
+try{if(!sessionStorage.getItem('roam-opened')){sessionStorage.setItem('roam-opened','1');navigator.sendBeacon('/api/proposal-open',JSON.stringify({p:location.pathname,pick:new URLSearchParams(location.search).get('pick')||''}))}}catch(e){}
+applyPick();cards();pillars();show();
+}
+</script>
+</body>
+</html>
