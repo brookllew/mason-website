@@ -169,6 +169,7 @@ const PROPOSALS = {
   '/f5bbc3a9ee070aa3febc5099': 'sensea US launch proposal',
   '/acbe5ae9854d19f0ba6f6cb3': 'ROAM Luggage creative plan',
   '/63b9abf5c7f066a098a8ed46': 'ESQUE/BY growth plan',
+  '/01bd83193215cf297a6c8e0d': '3ZRO go-to-market plan',
   '/81453857b7e24d8d679b817e': 'DUS Padel local search + partner plan',
 };
 const ALERT_CHANNEL = process.env.PROPOSAL_ALERT_CHANNEL || 'UJFBER41Y'; // Brook (DM)

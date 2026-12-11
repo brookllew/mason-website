@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3ZRO go-to-market | Mason</title>
+<meta name="claude:search" content="An interactive four-tab go-to-market proposal for a home goods brand launching direct to consumer: where the brand is, research proof, three pillars of service, and three ways to launch. Readers pick a tier, check or uncheck services in a plan pop-up, and see monthly fees, target orders and cost per order update. Styled like an agency pitch with cream pages, serif headlines and orange accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Mason's pitch voice: calm, direct, numbers-backed, targets never promises.
+   IDEA: Mason's four-tab proposal template (where you are, research, three pillars, three ways to launch).
+   PICTURE: the 3ZRO site mock up top; the tier cards and plan pop-up carry the decision.
+   COLOUR+TYPE: Mason deck system: paper, ink, Mason orange, lime highlight; Playfair + Inter + mono labels.
+   LAYOUT: sticky top bar with numbered tabs; one tab visible at a time; hash routes. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#15130f);--paper:light-dark(#fffdf8,#1e1b16);--ink:light-dark(#16140f,#efe9dc);--mute:light-dark(#6d675b,#a59e8f);--line:light-dark(#d9d3c4,#3a352c);--or:#e8622c;--orsoft:light-dark(#fbe6db,#3a2216);--lime:light-dark(#dcec7a,#c5d95a);--limeink:#1c2004;--dark:light-dark(#16140f,#0b0a08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}h1{font-size:clamp(34px,4.6vw,56px)}h2{font-size:clamp(26px,3.2vw,40px)}h3{font-size:22px}h1 i,h2 i{font-style:italic}
+.lab{font:500 12px/1.3 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.lab.o{color:var(--or)}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}.band+.band{border-top:1px solid var(--line)}.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:66ch;color:var(--mute);margin:14px 0 0}.grid{display:grid;gap:16px}.card{background:var(--paper);border:1px solid var(--line);padding:20px}.card.o{background:var(--orsoft);border-color:transparent;border-top:3px solid var(--or)}
+ul.t{margin:10px 0 0;padding:0;list-style:none}ul.t li{padding:5px 0 5px 16px;position:relative;font-size:15px}ul.t li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;background:var(--or)}
+.src{font:12px/1.45 "JetBrains Mono",monospace;color:var(--mute);margin-top:18px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}th{font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.navl{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}.navl a{color:var(--or);text-decoration:none;font-weight:500;padding:10px 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}.stat{background:var(--paper);padding:16px}.stat b{display:block;font:400 clamp(28px,3vw,40px)/1.05 "Playfair Display",serif;white-space:nowrap}.stat span{font-size:13px;color:var(--mute)}@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:baseline;gap:8px;font:600 15px/1 Inter,sans-serif;letter-spacing:.22em;white-space:nowrap}.brand i{font:400 italic 16px "Playfair Display",serif;letter-spacing:0;color:var(--mute)}.brand b{letter-spacing:.04em;border:1.5px solid var(--ink);padding:3px 6px;font-size:13px}
+.tabs{display:flex;gap:2px;overflow-x:auto;margin-left:auto}.tabs a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-bottom:2px solid transparent}.tabs a span{font:12px "JetBrains Mono",monospace;color:var(--or);margin-right:6px}.tabs a[aria-current=page]{border-color:var(--or)}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:4px}.tabs{margin-left:0;width:100%}}
+section.tab[hidden]{display:none}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand">MASON <i>×</i> <b>3ZRO</b></div>
+  <nav class="tabs" aria-label="Proposal">
+    <a href="#where"><span>1</span>Where you are</a><a href="#research"><span>2</span>Research</a><a href="#pillars"><span>3</span>Three pillars</a><a href="#tiers"><span>4</span>Three ways to launch</a>
+  </nav>
+</div></header>
+
+<!-- ============ TAB 1 ============ -->
+<section class="tab" id="tab-where">
+<style>.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.site{background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}.site .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font:12px "JetBrains Mono",monospace;color:var(--mute)}.site .bar i{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}
+.site .hd{display:flex;justify-content:space-between;padding:12px 18px;font-size:13px;border-bottom:1px solid var(--line)}.site .hd b{letter-spacing:.2em}
+.site .hr{background:linear-gradient(135deg,#d9cdb8,#b9a88c);color:#1d1a14;padding:34px 22px;position:relative}.site .hr h3{font-size:26px}.site .hr p{margin:6px 0 0;font-size:14px}
+.tag{position:absolute;top:10px;right:10px;background:var(--lime);color:var(--limeink);font:500 11px "JetBrains Mono",monospace;padding:3px 8px}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}.pr{border:1px dashed var(--line);padding:10px;font-size:13px}.pr .ph{height:72px;background:repeating-linear-gradient(45deg,var(--bg) 0 6px,var(--paper) 6px 12px);display:grid;place-items:center;font:11px "JetBrains Mono",monospace;color:var(--mute);margin-bottom:8px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}@media(max-width:860px){.three{grid-template-columns:1fr}}</style>
+<div class="band"><div class="wrap hero">
+  <div>
+    <div class="lab o">3ZRO Corporation · DTC go-to-market plan · December 2026</div>
+    <h1 style="margin-top:14px">Everyday home products, <i>finally worth showing off.</i> Now it's time to prove they sell.</h1>
+    <p class="lede" style="font-size:18px">3ZRO goes to big-box shelves in Q1. The .com is a separate business with its own P&amp;L, and 2027 has to show your partners that paid acquisition works at a return worth scaling.</p>
+  </div>
+  <div class="site" role="img" aria-label="Mock-up of the 3ZRO store as it could look at launch, with product photos still to come">
+    <div class="bar"><i></i><i></i><i></i>&nbsp;3zro.com</div>
+    <div class="hd"><b>3ZRO</b><span>Walls · Bins · Laundry (soon)</span><span>Cart (0)</span></div>
+    <div class="hr"><span class="tag">waiting on the March shoot</span><h3>Always striving toward zero.</h3><p>Design-led essentials from bio-based and recycled materials.</p></div>
+    <div class="prods">
+      <div class="pr"><div class="ph">No photo yet</div><b>The Kit</b><br>$64.99</div>
+      <div class="pr"><div class="ph">No photo yet</div><b>Garbage bin 30L</b><br>$69.99</div>
+      <div class="pr"><div class="ph">No photo yet</div><b>Garbage bin 50L</b><br>$89.99</div>
+    </div>
+  </div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="lab" style="margin-bottom:10px">Where 3ZRO stands today</div>
+  <div class="stats">
+    <div class="stat"><b>3</b><span>launch SKUs, $64.99–$89.99</span></div>
+    <div class="stat"><b id="sLaunch">May 1</b><span>target DTC launch</span></div>
+    <div class="stat"><b>2.5×</b><span>where DTC economics work well</span></div>
+    <div class="stat"><b>0</b><span>signups stored: the site form isn't connected yet</span></div>
+  </div>
+  <div class="grid three">
+    <div class="card"><div class="lab o">What we heard</div><ul class="t">
+      <li>DTC and retail are two businesses with separate P&amp;Ls.</li>
+      <li>DTC works well at 2.5×; 2× is less attractive.</li>
+      <li>You need a plan detailed enough for your board and partners.</li>
+      <li>No gaps: someone owns retargeting, tracking and every hand-off.</li>
+      <li>Keep the launch window short. Nobody waits a month for wall paneling.</li>
+      <li>.com first. Amazon and TikTok Shop later.</li>
+    </ul></div>
+    <div class="card"><div class="lab o">What's already in place</div><ul class="t">
+      <li>Retail buyer relationships, with shelf placement in Q1 2027.</li>
+      <li>Lexi leading brand and content since Dec 1, with a team to build.</li>
+      <li>A detailed unit-economics workbook from Elyse, including shipping by lane and Amazon.</li>
+      <li>A US warehouse plus Canadian operations.</li>
+      <li>A rebrand and new site due early in the new year.</li>
+      <li>NDA and amendment signed.</li>
+    </ul></div>
+    <div class="card"><div class="lab o">What success looks like</div><ul class="t">
+      <li>First orders at a cost per order inside your allowable CAC.</li>
+      <li>A clear path to 2.5× blended return.</li>
+      <li>A waitlist ready on launch day.</li>
+      <li>Proof your partners can see, so the next tranche of spend is an easy decision.</li>
+    </ul></div>
+  </div>
+  <p class="src">From calls on Oct 20, Oct 23, Nov 5 and Dec 8 and emails through Dec 1. Prices from the Product Specs tab of your workbook. Store mock-up is illustrative.</p>
+  <div class="navl"><span></span><a href="#research">Next: our research →</a></div>
+</div></div>
+</section>
+
+<!-- ============ TAB 2 ============ -->
+<section class="tab" id="tab-research" hidden>
+<style>.rs{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-top:22px}@media(max-width:860px){.rs{grid-template-columns:1fr}}
+.call{display:grid;gap:6px;padding:16px 0;border-bottom:1px solid var(--line)}.call b{font:400 clamp(26px,3vw,32px)/1.1 "Playfair Display",serif;color:var(--or)}.call span{font-size:14px;color:var(--mute)}
+.bars .r{display:grid;grid-template-columns:200px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:13px;padding:5px 0}.bars .x{height:16px;background:var(--ink)}.bars .x.me{background:var(--or)}.bars span:last-child{text-align:right;white-space:nowrap}@media(max-width:520px){.bars .r{grid-template-columns:110px minmax(0,1fr) 60px}}
+.ue{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}@media(max-width:860px){.ue{grid-template-columns:1fr}}
+.ctl{display:grid;gap:14px}.ctl label{display:grid;gap:6px;font-size:14px}.ctl select,.ctl input[type=number]{background:var(--paper);border:1px solid var(--line);padding:10px;min-height:44px;font-size:16px}.ctl input[type=range]{accent-color:var(--or);width:100%;min-height:44px}.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}.kpi{background:var(--paper);padding:16px}.kpi b{display:block;font:400 clamp(26px,3vw,34px)/1.1 "Playfair Display",serif;margin-top:4px;white-space:nowrap}.kpi.hl{background:var(--orsoft)}@media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wr{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:13px;padding:4px 0}.wr .bx{height:14px;background:var(--ink)}.wr .bx.n{background:var(--mute)}.wr .bx.g{background:var(--or)}.wr span:last-child{text-align:right;white-space:nowrap}
+.flags{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}@media(max-width:860px){.flags{grid-template-columns:1fr}}</style>
+<div class="band"><div class="wrap">
+  <div class="lab o">Mason in home goods · Meta ads we ran · brands not named</div>
+  <h1 style="margin-top:12px">We sell home goods online. <i>Here's the proof.</i></h1>
+  <div class="stats" style="margin-top:24px">
+    <div class="stat"><b>$714K</b><span>Meta spend across our home-goods brands</span></div>
+    <div class="stat"><b>$3.02M</b><span>revenue returned</span></div>
+    <div class="stat"><b>11,755</b><span>orders</span></div>
+    <div class="stat"><b>$61</b><span>average cost per order</span></div>
+  </div>
+  <div class="grid rs">
+    <div class="card">
+      <div class="lab" style="margin-bottom:10px">Return on ad spend by brand</div>
+      <div class="bars" id="roasBars"></div>
+      <p style="font-size:14px;color:var(--mute);margin:12px 0 0">The newer luxury home brand is the closest match to 3ZRO: a young brand, earning its first customers. It's also why we plan the first months as a test-and-learn period and don't promise 2.5× from day one.</p>
+    </div>
+    <div>
+      <div class="call"><b>1.6× → 2.1×</b><span>The newer brand's return, its first holiday with Mason compared with its second.</span></div>
+      <div class="call"><b>~3.6×</b><span>Return on a five-hour Black Friday live shopping stream we ran this year for a luggage brand.</span></div>
+      <div class="call"><b>Midwest</b><span>A premium pillow brand was sure its buyers lived in Malibu and the Hamptons. Testing found Midwestern moms, and the product sold out. Data picks the audience.</span></div>
+    </div>
+  </div>
+  <p class="src">Purchases and revenue as reported by Meta. The total also includes a smaller home-goods brand not listed by name.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="lab o">The market · both categories leave an opening</div>
+  <h2 style="margin-top:10px">Design bins start at $130. Every wall product we found sticks on.</h2>
+  <div class="grid rs">
+    <div class="card scroll"><table class="stack"><thead><tr><th>Garbage bin</th><th class="n">List price</th></tr></thead><tbody>
+      <tr><td>Joseph Joseph Totem 40L</td><td class="n">$255</td></tr><tr><td>simplehuman Butterfly 45L</td><td class="n">$180</td></tr><tr><td>iTouchless 14 gal</td><td class="n">$169.95</td></tr><tr><td>simplehuman Rectangular 45L</td><td class="n">$150</td></tr><tr><td>EKO Mirage 47L</td><td class="n">$129.99</td></tr><tr><td><b>3ZRO 50L</b></td><td class="n"><b>$89.99</b></td></tr></tbody></table></div>
+    <div class="card"><div class="lab">Positioning to test</div>
+      <p style="font:400 20px/1.35 'Playfair Display',serif;margin:10px 0">“The design-bin look without the $130+ price.”</p>
+      <p style="font:400 20px/1.35 'Playfair Display',serif;margin:10px 0">“Architectural walls that click into place.”</p>
+      <p style="font-size:14px;color:var(--mute);margin:0">The peel-and-stick and plank products we reviewed (Tempaper, Art3d, WoodyWalls, Stikwood) all use adhesive. None offers a clip-on square modular system. DTC-only colours and bundles keep the .com price apart from retail.</p></div>
+  </div>
+  <p class="src">Manufacturer product pages checked Oct 28, 2026. No competitor material claims made.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="lab o">Your economics · from your Unit Economics workbook</div>
+  <h2 style="margin-top:10px">Target return comes from margin. Here is what 2.5× means per product.</h2>
+  <div class="grid ue" style="margin-top:22px">
+    <div class="card ctl">
+      <label>Product<select id="prod"></select></label>
+      <label>Target ROAS · <b id="roasV"></b><input id="roas" type="range" min="1.5" max="4" step="0.1" value="2.5"></label>
+      <div class="row2">
+        <label>FX, CAD per USD<select id="fx"><option value="1.407">1.407 · Amazon tab</option><option value="1">1.00 · Shipping tab</option></select></label>
+        <label>Shipping you cover, $<input id="sub" type="number" min="0" step="1" value="5"></label>
+        <label>Returns, % of price<input id="ret" type="number" min="0" step="0.5" value="1"></label>
+        <label>Pick &amp; pack, $ per order<input id="pp" type="number" min="0" step="0.5" value="0"></label>
+      </div>
+    </div>
+    <div>
+      <div class="kpis">
+        <div class="kpi"><div class="lab">Contribution before ads</div><b id="k1"></b></div>
+        <div class="kpi"><div class="lab">Break-even ROAS</div><b id="k2"></b></div>
+        <div class="kpi hl"><div class="lab o">Allowable CAC at target</div><b id="k3"></b></div>
+      </div>
+      <div class="card" style="margin-top:14px" id="wf"></div>
+    </div>
+  </div>
+  <div class="grid flags">
+    <div class="card"><div class="lab o">Check before spending · FX</div>The shipping tab sets FX to 1.00, which counts CAD costs as USD. The Amazon tab uses 1.407. On the 50L that's about $5.86 a unit of US margin. Pick one rate.</div>
+    <div class="card"><div class="lab o">Check before spending · missing costs</div>Pick &amp; pack is $0 and returns are 1% of units, low for home goods. Add your 3PL fee and a realistic return rate before we set CAC limits.</div>
+    <div class="card"><div class="lab o">Check before spending · shipping</div>You cover $5 and the shopper pays the rest: about $8 on the 50L across Canada. We'd test a free-shipping threshold, since a high charge at checkout often stops the sale.</div>
+  </div>
+  <p class="src">Contribution = price − COGS ÷ FX − 2.9% payment fee − shipping you cover − returns − pick &amp; pack. First order only.</p>
+  <div class="navl"><a href="#where">← Back</a><a href="#pillars">Next: how we'd launch it →</a></div>
+</div></div>
+</section>
+
+<!-- ============ TAB 3 ============ -->
+<section class="tab" id="tab-pillars" hidden>
+<style>.pil{margin-top:26px;border-top:1px solid var(--ink)}.pil>header{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0}.pil>header .num{font:400 44px/1 "Playfair Display",serif;color:var(--or)}.pil>header .tg{font:13px "JetBrains Mono",monospace;color:var(--mute);text-align:right}
+.svs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.sv{background:var(--paper);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:8px}.sv h4{margin:0;font-size:17px}.sv p{margin:0;font-size:14px;color:var(--mute)}.sv .pz{font:13px "JetBrains Mono",monospace;color:var(--or)}
+.ex{margin-top:auto;border-left:3px solid var(--lime);background:var(--bg);padding:10px 12px;font-size:13px}.ex b{display:block;font-size:11px;font-family:"JetBrains Mono",monospace;text-transform:uppercase;color:var(--mute);margin-bottom:2px}.ex.need{border-color:var(--line);color:var(--mute)}
+@media(max-width:600px){.pil>header{grid-template-columns:56px minmax(0,1fr)}.pil>header .tg{grid-column:2;text-align:left}}
+.own{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:20px}@media(max-width:760px){.own{grid-template-columns:1fr}}
+.ld{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--dark);color:#efe9dc;padding:10px 14px;margin-top:14px}.ld label{font:12px "JetBrains Mono",monospace}.ld input{background:#efe9dc;color:#16140f;border:0;padding:8px 10px;min-height:44px;font-size:16px}
+.dt{grid-template-columns:150px repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin-top:20px}.dt>div{padding:13px 12px;border-bottom:1px solid var(--line);font-size:14px}.dt .h{font:400 19px/1.2 "Playfair Display",serif;border-bottom:3px solid var(--or)}.dt .h:nth-child(3){border-color:var(--ink)}.dt .h:nth-child(4){border-color:var(--lime)}.dt .h small{display:block;font:12px "JetBrains Mono",monospace;color:var(--or);margin-bottom:4px}.dt .rl{font:12px "JetBrains Mono",monospace;color:var(--mute);text-transform:uppercase}
+@media(max-width:860px){.dt{grid-template-columns:1fr}.dt .rl{border-bottom:0;padding-bottom:0}.dt .e{display:none}}
+.cad{border-left:2px solid var(--line);padding:2px 0 14px 18px;position:relative}.cad::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--or)}.cad b{font:400 19px "Playfair Display",serif}.cad p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.pp{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.pp span:last-child{color:var(--mute);text-align:right}
+.loop{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.loop span{background:var(--paper);border:1px solid var(--line);padding:6px 10px;font-size:13px}.loop span.o{border-color:var(--or);color:var(--or)}</style>
+<div class="band"><div class="wrap">
+  <div class="lab o">The plan in three pillars · prices at a $30K media month</div>
+  <h1 style="margin-top:12px">From <i>unknown</i> to reordered, in three steps.</h1>
+  <p class="lede">Each pillar lists what Mason runs, what it costs, and a real example of the work. Choose what goes in your plan in tab 4.</p>
+  <div id="pillarList"></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="lab o">Who owns what</div>
+  <h2 style="margin-top:10px">One growth team. Two areas of ownership. <i>No gaps between them.</i></h2>
+  <div class="grid own">
+    <div class="card o"><div class="lab o">Mason · the growth engine</div><ul class="t"><li>Strategy, forecasting and weekly leadership</li><li>Pixels, Conversions API, GA4, live dashboard</li><li>Paid social and search, including retargeting of visitors and abandoned carts</li><li>Klaviyo email and SMS flows</li><li>Creative briefs, testing, variant edits</li><li>Landing pages and conversion tests</li></ul></div>
+    <div class="card"><div class="lab">3ZRO · the brand &amp; the business</div><ul class="t"><li>Rebrand, name, identity, website build</li><li>Lexi's team: shoots, launch film, organic social, creator seeding</li><li>PR outreach to your 25 publications</li><li>Pricing and DTC-only variants</li><li>Inventory split across the US and Canada, fulfillment, service</li><li>Budget and final approvals</li></ul></div>
+  </div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="lab o">The first 90 days · dated from your launch</div>
+  <h2 style="margin-top:10px">Start 60 days before launch. Spend once the foundation is clean.</h2>
+  <div class="ld"><label for="launch">DTC launch date</label><input id="launch" type="date" value="2027-05-01"><span style="font-size:13px;color:#cfc8b8">Kickoff: <b id="kick"></b></span></div>
+  <div class="grid dt">
+    <div class="e"></div>
+    <div class="h"><small id="r1"></small>Days 1–30 · Foundation</div>
+    <div class="h"><small id="r2"></small>Days 31–60 · Launch readiness</div>
+    <div class="h"><small id="r3"></small>Days 61–90 · Launch &amp; validation</div>
+    <div class="rl">Mason</div><div>Kickoff, economics review, CAC limits by SKU, personas, media plan, tracking and dashboard, Klaviyo set-up, waitlist flow, creative brief to Lexi.</div><div>Campaign builds, Shopping feed, retargeting audiences, 12–16 concepts cut into variants, cart and post-purchase flows, landing pages, small waitlist test, tracking QA.</div><div>Launch, daily optimization, creative and audience tests, CAC and ROAS benchmarks, weekly reports, day-90 review and next-quarter plan.</div>
+    <div class="rl">3ZRO</div><div>Final prices and DTC-only variants, platform access, product in hand for the March shoot, brand locked, approve plan and budget.</div><div>Launch film and photography to brief, site live with checkout, inventory placed in both countries, approve campaigns.</div><div>Fulfillment and service, new content on schedule, customer feedback, approve budget moves.</div>
+    <div class="rl">Deliverables</div><div>Media plan · measurement framework · CAC targets · launch calendar</div><div>Campaigns in draft · flows built · concepts ready · launch sign-off</div><div>Live campaigns · first benchmarks · updated economics · days 91–180 plan</div>
+  </div>
+</div></div>
+<style>.seq{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}@media(max-width:900px){.seq{grid-template-columns:1fr}}
+.col{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--or);padding:18px}.col.c2{border-top-color:var(--ink)}.col.c3{border-top-color:var(--lime)}.col h3{font-size:22px;margin:4px 0 2px}.col .when{font:12px "JetBrains Mono",monospace;color:var(--or)}
+.si{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.si:last-child{border:0}.si b{display:block;font-weight:600;font-size:15px}.si span{color:var(--mute)}.si em{font-style:normal;font:11px "JetBrains Mono",monospace;color:var(--mute);margin-left:6px;text-transform:uppercase}
+.ask{border-left:3px solid var(--or);padding:4px 0 4px 16px;margin-top:16px;max-width:70ch}.ask p{margin:0;font:400 19px/1.4 "Playfair Display",serif}.ask span{font-size:13px;color:var(--mute)}
+.fly{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px;border:1px solid var(--line)}.fly>div{padding:16px;background:var(--paper);border-right:1px solid var(--line);position:relative}.fly>div:last-child{border-right:0}.fly .n{font:400 30px/1 "Playfair Display",serif;color:var(--or)}.fly h4{margin:6px 0 4px;font-size:16px}.fly p{margin:0;font-size:14px;color:var(--mute)}.fly .w{font:11px "JetBrains Mono",monospace;color:var(--ink);margin-top:8px;display:block}
+@media(max-width:860px){.fly{grid-template-columns:repeat(2,minmax(0,1fr))}.fly>div{border-bottom:1px solid var(--line)}}@media(max-width:520px){.fly{grid-template-columns:1fr}}
+.fly.f5{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1000px){.fly.f5{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.fly.f5{grid-template-columns:1fr}}
+.pt{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}@media(max-width:860px){.pt{grid-template-columns:1fr}}
+.cs3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}@media(max-width:860px){.cs3{grid-template-columns:1fr}}.cs3 p{margin:6px 0 0;font-size:14px;color:var(--mute)}.csn{display:block;font:400 30px/1.1 'Playfair Display',serif;margin-top:8px}
+.atier{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}@media(max-width:860px){.atier{grid-template-columns:1fr}}.atier .card{display:flex;flex-direction:column;gap:6px}.atier .card.rec{border:2px solid var(--or);padding:19px}.atier .pp b{white-space:nowrap}
+.flat{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}@media(max-width:860px){.flat{grid-template-columns:1fr}}</style>
+<div class="band" id="sequence"><div class="wrap">
+  <div class="lab o">Sequencing · what you need for launch vs. what can wait</div>
+  <h2 style="margin-top:10px">Launch with what sells. <i>Add the rest once the data says so.</i></h2>
+  <div class="ask"><p>It would also be valuable to get your help sequencing our marketing activities: what we need for launch versus what can come a few months after.</p><span>Your team, by email</span></div>
+  <div class="grid seq">
+    <div class="col"><div class="when" id="q1"></div><h3>Must have for launch</h3>
+      <div class="si"><b>Tracking, analytics &amp; dashboard<em>Mason</em></b><span>Clean data from day one, or nothing after it can be trusted.</span></div>
+      <div class="si"><b>Waitlist + Klaviyo core flows<em>Mason</em></b><span>Welcome, cart, browse and post-purchase. Launch-day email goes to a warm list.</span></div>
+      <div class="si"><b>Paid social + search, Shopping feed<em>Mason</em></b><span>Built in draft, switched on launch day, retargeting included.</span></div>
+      <div class="si"><b>12–16 launch concepts<em>Shared</em></b><span>Lexi shoots in March; we cut the test variants.</span></div>
+      <div class="si"><b>Landing page and product pages<em>Shared</em></b><span>You build the site; we set what each page has to prove.</span></div>
+      <div class="si"><b>Affiliate program built<em>Mason</em></b><span>Platform, commission terms and launch partners with links ready.</span></div>
+      <div class="si"><b>Creator Day<em>Shared</em></b><span>Home and DIY creators install the panels and build the bins on camera in exchange for product; 3ZRO gets the content and the rights to run it as ads.</span></div>
+      <div class="si"><b>Seeding to the first creators<em>Lexi</em></b><span>Product out early, so content and reviews exist on launch day.</span></div>
+    </div>
+    <div class="col c2"><div class="when" id="q2"></div><h3>First 60 days live</h3>
+      <div class="si"><b>Creative refresh<em>Shared</em></b><span>Pull what isn't working; brief the next round from what is.</span></div>
+      <div class="si"><b>Review requests and UGC<em>Mason</em></b><span>Post-purchase flow asks for reviews; best content goes back into ads.</span></div>
+      <div class="si"><b>Affiliate recruiting<em>Mason</em></b><span>Foundational partners first, then review and deal sites once there's social proof.</span></div>
+      <div class="si"><b>Promo-code monitoring<em>Mason</em></b><span>Stop codes leaking to coupon sites and eating margin.</span></div>
+      <div class="si"><b>Budget moves by product and country<em>Mason</em></b><span>Follow inventory and the economics, weekly.</span></div>
+    </div>
+    <div class="col c3"><div class="when" id="q3"></div><h3>Months 3–6, once proven</h3>
+      <div class="si"><b>SEO and AI search visibility<em>Mason</em></b><span>Compounding work; starts paying off after launch.</span></div>
+      <div class="si"><b>LTK or ShopMy storefront<em>Mason</em></b><span>Once there are enough creators and content to fill it.</span></div>
+      <div class="si"><b>Affiliate tier upgrade<em>Mason</em></b><span>Move to Growth when affiliate revenue nears $31K a month.</span></div>
+      <div class="si"><b>TikTok Shop test<em>Shared</em></b><span>After creator content has proven itself in ads.</span></div>
+      <div class="si"><b>Amazon evaluation<em>Mason</em></b><span>With separate goals from the .com.</span></div>
+      <div class="si"><b>Laundry &amp; ventilation launch<em>Shared</em></b><span>Launch to an existing customer list.</span></div>
+    </div>
+  </div>
+</div></div>
+<div class="band" id="affiliates"><div class="wrap">
+  <div class="lab o">How we'd bring in affiliates</div>
+  <h2 style="margin-top:10px">Affiliates as a sales channel, <i>creators as the content engine.</i></h2>
+  <div class="ask"><p>It would be great to think through how we loop in affiliates.</p><span>Your team, by email</span></div>
+  <p class="lede">We build affiliate programs around creators first and publishers second. The goal is new customers and reusable ad creative, not paying commission on sales 3ZRO would have made anyway. Affiliates earn a commission on what they sell, so Mason's fee grows only as that revenue grows. Gifting and creators are about content, awareness and social proof, so those carry a flat fee.</p>
+  <div class="lab" style="margin-top:24px">Five steps, whether we take a program over or start from zero · 3ZRO starts from zero</div>
+  <div class="fly f5">
+    <div><span class="n">1</span><h4>Set the rules</h4><p>Decide which partners count as new demand, and keep cart-recovery overlays and coupon sites from taking credit for sales paid ads already won.</p><span class="w" id="f1"></span></div>
+    <div><span class="n">2</span><h4>Choose the platform</h4><p>Impact for its creator pool and creator search (about $500 a month, billed separately), plus LTK or ShopMy for creator storefronts.</p><span class="w" id="f2"></span></div>
+    <div><span class="n">3</span><h4>Build the program</h4><p>Structure, payouts, contracts, creator guidelines and outreach templates, so every creator's content stays on brand.</p><span class="w" id="f3"></span></div>
+    <div><span class="n">4</span><h4>Source and manage daily</h4><p>Niche search (renter-friendly decor, sustainable home, kitchen organizing), gift choice, shipping, briefs, and follow-up until content posts.</p><span class="w" id="f4"></span></div>
+    <div><span class="n">5</span><h4>Feed creative into ads</h4><p>Top creator posts become Meta and TikTok ads. In our programs, that's where much of the value lands.</p><span class="w">Ongoing</span></div>
+  </div>
+  <div class="grid pt" style="margin-top:22px">
+    <div class="card scroll"><div class="lab" style="margin-bottom:6px">Partner types · new customers first</div><table class="stack"><thead><tr><th>Partner</th><th>What it brings</th><th>How we treat it</th></tr></thead><tbody>
+      <tr><td>Creator platforms (LTK, ShopMy)</td><td>New audiences, plus video and photos you can run as ads</td><td>Main growth lever</td></tr>
+      <tr><td>Gifting and seeding</td><td>Content in exchange for product, little cash upfront</td><td>Core of the program; gift matched to each creator's niche</td></tr>
+      <tr><td>Paid influencer campaigns</td><td>Guaranteed content and reach</td><td>Added once gifting shows who performs</td></tr>
+      <tr><td>Publishers (blogs, deal sites)</td><td>Revenue, often from deal-seekers</td><td>Keep the strong ones; watch brand fit and discounting</td></tr>
+      <tr><td>Cart-recovery overlays</td><td>Mostly sales already on your site</td><td>Avoid: you'd pay twice for the same order</td></tr>
+    </tbody></table></div>
+    <div class="card o"><div class="lab o">Rules we hold every program to</div>
+      <p style="margin:10px 0 0"><b>Count true affiliate revenue.</b> Strip out recaptured demand before judging a program.</p>
+      <p style="margin:10px 0 0"><b>Diversify.</b> If one partner drives a third of revenue, the program is one shutdown away from losing it.</p>
+      <p style="margin:10px 0 0"><b>Right creator, not biggest creator.</b> A large following in the wrong niche sells nothing. For 3ZRO that means home, DIY, renter and sustainable-living creators.</p></div>
+  </div>
+  <div class="lab" style="margin-top:26px">What this looks like in our programs</div>
+  <div class="grid cs3">
+    <div class="card"><div class="lab o">Launched from scratch · home goods brand</div><b class="csn">Profitable in year one</b><p>No program before us. We picked Impact for its creator pool, paired it with LTK, and built a monthly gifting engine. Affiliate revenue covered platform and management costs in year one, and creator content is now the brand's top-performing ad creative. It's scaling to about 3× the monthly creator volume.</p></div>
+    <div class="card"><div class="lab o">Taken over · sustainable fashion brand</div><b class="csn">~1.8× in six months</b><p>Affiliate revenue rose about 1.8×, and revenue from net-new customers more than doubled once cart-recovery sales were stripped out. Creator revenue grew about 2.7× to become the #1 partner, and creator content roughly tripled.</p></div>
+    <div class="card"><div class="lab o">Rebuilt around creative · photography booking platform</div><b class="csn">Creator Day</b><p>The real gap was creative. We built three partner tracks and a Creator Day: creators who match the core customer got a free session in exchange for content and ad rights. A steady pipeline of ad-ready content, with no agency production costs.</p></div>
+  </div>
+  <p class="src">Figures are shown as relative change to protect client confidentiality. Detailed results are available on request under NDA.</p>
+  <div class="lab" style="margin-top:26px">Affiliate program · set-up in month 1, then the greater of the minimum or a share of net affiliate revenue</div>
+  <div class="grid atier">
+    <div class="card rec"><span class="lab o">Recommended for launch</span><h3>Starter</h3><span style="font-size:14px;color:var(--mute)">Early-stage brands, test-and-learn. 3 months, then monthly.</span>
+      <div class="pp"><span>Set-up, month 1</span><b>$2,000</b></div><div class="pp"><span>Months 2+</span><b>$1,500 min or 20%</b></div><div class="pp"><span>% starts past</span><b>$15,000/mo</b></div><div class="pp"><span>Hours · check-ins</span><b>10/mo · monthly</b></div></div>
+    <div class="card"><span class="lab">Next step up</span><h3>Growth</h3><span style="font-size:14px;color:var(--mute)">Active recruiting, deeper attribution, keyword and code monitoring. 12 months.</span>
+      <div class="pp"><span>Set-up, month 1</span><b>$3,500</b></div><div class="pp"><span>Months 2+</span><b>$2,500 min or 15%</b></div><div class="pp"><span>% starts past</span><b>$31,250/mo</b></div><div class="pp"><span>Hours · check-ins</span><b>20/mo · bi-weekly</b></div></div>
+    <div class="card"><span class="lab">Large programs</span><h3>Scale</h3><span style="font-size:14px;color:var(--mute)">75+ partners, placements, UGC rights, keyword protection, forecasting. 12 months.</span>
+      <div class="pp"><span>Set-up, month 1</span><b>$5,000</b></div><div class="pp"><span>Months 2+</span><b>$4,000 min or 10%</b></div><div class="pp"><span>% starts past</span><b>$66,667/mo</b></div><div class="pp"><span>Hours · check-ins</span><b>30+/mo · weekly</b></div></div>
+  </div>
+  <div class="lab" style="margin-top:22px">Creator services · flat monthly fee, with any tier or on their own</div>
+  <div class="grid flat">
+    <div class="card"><b>Influencer gifting &amp; seeding</b><div style="font:13px 'JetBrains Mono',monospace;color:var(--or);margin:4px 0">$2,000/mo</div><span style="font-size:14px;color:var(--mute)">Up to 25 creators a month: sourcing, outreach, shipping, content tracking. Or Lexi's team runs it and we supply the shortlist.</span></div>
+    <div class="card"><b>LTK or ShopMy storefront</b><div style="font:13px 'JetBrains Mono',monospace;color:var(--or);margin:4px 0">$1,500/mo per platform</div><span style="font-size:14px;color:var(--mute)">Storefront set-up, creator recruitment, collections, reporting.</span></div>
+    <div class="card"><b>Full influencer management</b><div style="font:13px 'JetBrains Mono',monospace;color:var(--or);margin:4px 0">From $3,500/mo</div><span style="font-size:14px;color:var(--mute)">Gifting plus paid creator partnerships: briefs, contracts, content approvals.</span></div>
+  </div>
+  <p class="src">Net affiliate revenue = sales tracked through the affiliate platform, less returns, cancellations, taxes and shipping, invoiced monthly in arrears. Partner commissions, bonuses, platform fees, product and shipping for gifting, and creator fees are paid by 3ZRO.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <div class="grid own">
+    <div>
+      <div class="lab o">The team · 7–10 people, all US-based</div>
+      <div class="pp"><span>Benjamin Mitchell</span><span>Partnership lead throughout</span></div>
+      <div class="pp"><span>Client strategy manager</span><span>Day-to-day lead, in your Slack</span></div>
+      <div class="pp"><span>Paid social buyer + strategist</span><span>Meta, TikTok, Pinterest</span></div>
+      <div class="pp"><span>Paid search buyer + strategist</span><span>Google, YouTube, Bing</span></div>
+      <div class="pp"><span>Lifecycle pair</span><span>Klaviyo build, flows, segments</span></div>
+      <div class="pp"><span>Creative strategist + editor</span><span>Briefs, variants, scoring</span></div>
+      <div class="pp"><span>Ashley Bruzas</span><span>Executive sponsor</span></div>
+      <div class="loop"><span class="o">Mason brief</span><span>Lexi shoots</span><span class="o">Mason cuts variants</span><span class="o">Test</span><span class="o">Weekly score</span><span>Next brief</span></div>
+    </div>
+    <div>
+      <div class="lab o" style="margin-bottom:14px">Reporting · live dashboard included</div>
+      <div class="cad"><b>Weekly</b><p>Spend, CAC against allowable, ROAS, creative scores, what we cut or scale, assets due from your team. Moves to every two weeks once we've earned it.</p></div>
+      <div class="cad"><b>Monthly</b><p>Blended MER, contribution by product and country, channel mix, budget moves.</p></div>
+      <div class="cad"><b>Quarterly</b><p>A board-ready summary: what's proven, what the next tranche of spend would buy, and the risks.</p></div>
+    </div>
+  </div>
+  <div class="navl"><a href="#research">← Back</a><a href="#tiers">Next: three ways to launch →</a></div>
+</div></div>
+</section>
+
+<!-- ============ TAB 4 ============ -->
+<section class="tab" id="tab-tiers" hidden>
+<style>.tc{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}@media(max-width:900px){.tc{grid-template-columns:1fr}}
+.tcard{background:var(--paper);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:10px;position:relative}.tcard.rec{border:2px solid var(--or);padding:21px}.tcard .rb{position:absolute;top:-11px;left:18px;background:var(--lime);color:var(--limeink);font:500 11px "JetBrains Mono",monospace;padding:3px 8px}
+.tcard h3{font-size:26px}.tcard .sub{font-size:14px;color:var(--mute)}.tcard .big{font:400 clamp(40px,4.5vw,56px)/1 "Playfair Display",serif}.tcard .big small{font:14px Inter,sans-serif;color:var(--mute)}.tcard .ln{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px;font-size:14px}.tcard .ln b{white-space:nowrap}
+.tcard button{margin-top:auto;background:var(--ink);color:var(--bg);border:0;padding:12px;min-height:44px;font-weight:600}
+.asm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}.asm label{display:grid;gap:6px;font-size:13px}.asm input{background:var(--paper);border:1px solid var(--line);padding:10px;min-height:44px;font-size:16px}@media(max-width:760px){.asm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}.chips button{border:1px solid var(--line);background:var(--paper);padding:8px 14px;min-height:44px;font-size:14px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.out{font:400 18px "Playfair Display",serif;margin-top:12px}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}details ol{margin:6px 0 0;padding-left:20px}details li{padding:4px 0;font-size:15px}
+.neg{color:var(--or)}
+.cl{background:var(--dark);color:#efe9dc}.cl h2{font-size:clamp(30px,4.2vw,50px)}.st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:22px}@media(max-width:700px){.st{grid-template-columns:1fr}}.st div{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #3a352c;font-size:15px}.st i{font:normal 12px "JetBrains Mono",monospace;color:var(--or);padding-top:3px}</style>
+<div class="band"><div class="wrap">
+  <div class="lab o">Three ways to launch · open any one to see everything in it</div>
+  <h1 style="margin-top:12px">Three ways to launch <i>3ZRO</i> direct.</h1>
+  <p class="lede">Each card leads with target orders, then the media cost per order, then the price. Open a plan to uncheck or add services: the targets and price update. Order numbers are <b style="color:var(--ink)">targets, not guarantees</b>.</p>
+  <div class="grid tc" id="tcards"></div>
+
+  <div class="card" style="margin-top:26px">
+    <div class="lab">What 3ZRO keeps each month · working numbers you can change</div>
+    <div class="asm">
+      <label>Cost per click, $<input id="cpc" type="number" step="0.05" min="0.1" value="1.20"></label>
+      <label>Conversion rate, %<input id="cvr" type="number" step="0.1" min="0.1" value="2.0"></label>
+      <label>Average order, $<input id="aov" type="number" step="1" min="1" value="80"></label>
+      <label>Margin before ads, %<input id="mgn" type="number" step="1" min="1" max="99" value="74"></label>
+    </div>
+    <div class="chips" role="group" aria-label="Scenario"><span class="lab" style="margin-right:6px">Scenario</span><button data-c="1.5">Cautious 1.5%</button><button data-c="2.0">Base 2%</button><button data-c="3.0">Strong 3%</button></div>
+    <div class="out" id="cpoOut"></div>
+    <div class="scroll" style="margin-top:16px"><table id="cmp"></table></div>
+    <p class="src">A month at full pace, first orders plus 90-day repeat orders. Mason fees after plan discount; one-time fees not included.</p>
+  </div>
+
+  <details><summary>How we set these targets</summary><ol>
+    <li>Ads buy orders. The base case is $1.20 a click with 2% of visitors buying: about $60 an order. Change either above.</li>
+    <li>Landing pages built and tested on Accipiter lower the cost per order by 15%, in line with our portfolio.</li>
+    <li>Creative variants (more concepts tested each week) lower it by another 15%, the same uplift we model for campaign planning and production in other launches.</li>
+    <li>Affiliates sell on their own. The program is modeled at 30 orders a month, with partners paid a 15% commission by 3ZRO. Mason's affiliate fee is the tier minimum until affiliate revenue passes the tier's threshold. Gifting and seeding build content and reviews, so we don't count orders from them.</li>
+    <li>Email and SMS bring 10% of first-order customers back within 90 days; without them we assume 3%. Working numbers until we have your data.</li>
+    <li>Orders average $80, a mix of the Kit and both bins. Margin before ads is 74%, from your workbook at 1.407 FX. SEO and AI visibility build over months and are not counted in 90-day targets.</li>
+  </ol></details>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="lab o">Investment &amp; terms</div>
+  <h2 style="margin-top:10px">One-time set-up, then monthly fees you can change.</h2>
+  <div class="grid own" style="margin-top:20px">
+    <div class="card scroll"><table class="stack"><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody id="priceRows"></tbody></table></div>
+    <div class="card"><ul class="t" style="margin:0">
+      <li><b>Plan discounts follow plan size, not tier.</b> $15K–$30K a month: 10% off add-ons, onboarding $1,700. $30K and up: 15% off everything except paid media fees, onboarding $1,500. The same plan gets the same price from any starting tier.</li>
+      <li><b>Three-month initial term with a 60-day out.</b></li>
+      <li><b>Media fees start with campaign builds</b>, not at kickoff. Ad spend is paid to the platforms by 3ZRO.</li>
+      <li><b>Your data stays yours</b>, under the NDA and the November amendment. No competing clients in your categories.</li>
+      <li><b>References:</b> Greg Byrnes (Tayst) and John Estrada (RiseWell).</li>
+    </ul></div>
+  </div>
+</div></div>
+<div class="band cl"><div class="wrap">
+  <div class="lab" style="color:#a59e8f">Next steps</div>
+  <h2 style="margin-top:12px">Let's build the growth engine <i>together.</i></h2>
+  <div class="st">
+    <div><i>1</i>Open a plan, adjust it, and copy your selection to Ben</div>
+    <div><i>2</i>Walk through it together on Wed, Dec 16</div>
+    <div><i>3</i>Confirm launch date, prices and DTC-only variants</div>
+    <div><i>4</i>Update the workbook: FX, 3PL fees, return rate</div>
+    <div><i>5</i>Connect the site's signup form to Klaviyo now</div>
+    <div><i>6</i>Final SOW and kickoff, about 60 days before launch</div>
+  </div>
+  <div class="navl"><a href="#pillars" style="color:#e8622c">← Back to the pillars</a></div>
+</div></div>
+</section>
+
+<style>footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);font:12px "JetBrains Mono",monospace;color:var(--mute)}</style>
+<footer>Mason Interactive · 20 Jay Street, Suite 1115, Brooklyn, NY · Prepared for 3ZRO Corporation, December 2026 · Confidential under NDA</footer>
+
+<!-- ============ PLAN POP-UP ============ -->
+<style>.ov{position:fixed;inset:0;z-index:50;background:rgba(10,9,7,.55);display:grid;place-items:start center;overflow-y:auto;padding:4vh 12px}.ov[hidden]{display:none}
+.dlg{background:var(--bg);width:min(1100px,100%);border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}.dh h2{font-size:30px}
+.x{border:1px solid var(--line);background:var(--paper);width:44px;height:44px;font-size:22px}
+.starts{display:flex;gap:6px;flex-wrap:wrap}.starts button{border:1px solid var(--line);background:var(--paper);padding:8px 12px;min-height:44px;font-size:13px}.starts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.db{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0}@media(max-width:860px){.db{grid-template-columns:1fr}}
+.list{padding:8px 20px 20px}.grp{font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--or);margin:18px 0 4px}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}.it input{width:20px;height:20px;accent-color:var(--or);margin-top:2px}.it b{font-weight:600;font-size:15px}.it p{margin:2px 0 0;font-size:13px;color:var(--mute)}.it .f{font:12px "JetBrains Mono",monospace;color:var(--or);text-align:right;white-space:nowrap}
+@media(max-width:600px){.it{grid-template-columns:28px minmax(0,1fr)}.it .f{grid-column:2;text-align:left;white-space:normal}}
+.it.off b,.it.off p,.it.off .f{opacity:.45}.it.off .f::after{content:" · Not included";color:var(--mute)}.lock{font:11px "JetBrains Mono",monospace;color:var(--mute)}
+.side{background:var(--dark);color:#efe9dc;padding:20px}.side .lab{color:#a59e8f}.side .big{font:400 44px/1 "Playfair Display",serif;margin:6px 0}.side .r{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #3a352c}.side .r b{white-space:nowrap}
+.side input[type=range]{accent-color:var(--or);width:100%;min-height:44px}
+.gr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:4px 0;font-size:12px}.trk{position:relative;height:12px;background:#2a261f}.bar{position:absolute;top:2px;height:8px;background:var(--or)}.lline{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--lime)}
+.cp{margin-top:16px;background:var(--lime);color:var(--limeink);border:0;padding:12px 16px;min-height:44px;font-weight:600;width:100%}</style>
+<div class="ov" id="ov" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dT">
+  <div class="dh"><div><div class="lab o" id="dSub"></div><h2 id="dT">Tier B</h2></div>
+    <div class="starts" id="starts"></div><button class="x" id="xBtn" aria-label="Close">×</button></div>
+  <div class="db">
+    <div class="list" id="items"></div>
+    <aside class="side" aria-live="polite">
+      <div class="lab">Media per month · <b id="mV" style="color:#efe9dc"></b></div>
+      <input id="media" type="range" min="5000" max="100000" step="2500" value="30000" aria-label="Media per month">
+      <div class="lab" style="margin-top:10px">Mason per month</div><div class="big" id="dFee"></div>
+      <div style="font-size:13px;color:#cfc8b8" id="dDisc"></div>
+      <div style="margin-top:14px">
+        <div class="r"><span>One-time fees</span><b id="dOnce"></b></div>
+        <div class="r"><span>Target orders / month</span><b id="dOrd"></b></div>
+        <div class="r"><span>Media cost per first order</span><b id="dCpo"></b></div>
+        <div class="r"><span>Target return on media</span><b id="dRoas"></b></div>
+        <div class="r"><span>Kickoff needed by</span><b id="dKick"></b></div>
+      </div>
+      <div class="lab" style="margin-top:16px;margin-bottom:6px">Timing · lime line is launch</div><div id="gantt"></div>
+      <button class="cp" id="copySel">Copy this plan</button><div id="copied" style="font-size:12px;color:#a59e8f;margin-top:6px"></div><div id="sowSlot" style="margin-top:10px"></div>
+    </aside>
+  </div>
+</div></div>
+
+<!-- mason-sow:start (shared Generate SoW module v1.0; keep identical across Project files, or replace with <script src="/mason-sow.js"></script> once hosted) -->
+<script>
+/* mason-sow.js — "Generate SoW" for Mason Interactive Project files. Version 1.0, Dec 2026.
+
+   What it does
+   - Adds a "Generate SoW" button that only Mason staff can see (clients never see it).
+   - Opens a review form: legal name, SoW number, date, intro sentences, fee basis, line items.
+   - Builds the Qwilr API request from Mason's saved blocks and sends it to the Make webhook.
+   - Make creates an unpublished Qwilr draft and sends back its ID; the form links to it.
+
+   How a Project file uses it (see README):
+     1. Include this file BEFORE the page's own script.
+     2. MasonSOW.register(function (tierKey) { return { ...selection... }; });
+     3. Put MasonSOW.buttonHTML(tierKey) wherever the button should appear (e.g. the receipt).
+
+   Turning it on for a Mason browser (once per browser):
+     Open any Project file with ?sow-setup at the end of the address, and paste the
+     Make webhook address and the team key. Nothing secret is stored in the page itself.
+*/
+(function () {
+  'use strict';
+
+  /* ---------------- Qwilr saved blocks (from qwilr-sow-block-map.json) ---------------- */
+  var BLOCKS = {
+    cover: 'JflZKhMZXJhCWtx_I-JMzeIXIPIVqg',
+    intro: 'q4dnBEj1gOP5x_omZwmPR-BZIX3low',
+    background: 'JvXMGXe14BSwI9PcuTX5Cu-LMCAwgA',
+    testimonial: 'l55_ocMLZ63uHfmaejxacBkxLzLaJQ',
+    exhibit: 'MUScG98-ynPSAEWnKA6-g7DJGZxHRA',
+    terms_hourly: 'uY2Ig1J2XD6DddFdmV5V4iynNBn6SA',
+    terms_creator: '5xFMV-SxIMd1772E9cep2oq3d27MCQ',
+    terms_film_ctv: 'HV1ZyHO0P83E8MCMBG8Kk2a8nHCStw',
+    terms_events: '5kLK-rQ3_IfG-54VwVWHU93XaiDVhg',
+    master_terms: 'Cmmcz76mTUzBx7VwMGU0JeBn7HlGNA',
+    accept: 'P9lz40IbkmgTMfALnldEF3jXeP2EOw',
+    footer: 'IWiIVczxHuNHTvAXy2lXZpwd_FcUSg'
+  };
+  var TERMS = [
+    ['hourly', 'terms_hourly', 'Hourly engagement'],
+    ['creator', 'terms_creator', 'Creator content and affiliate'],
+    ['film_ctv', 'terms_film_ctv', 'Commercial production and connected TV'],
+    ['events', 'terms_events', 'Events and trunk shows']
+  ];
+  var LS = 'mason-sow-config';
+  var VERSION = '1.0';
+
+  /* ---------------- helpers ---------------- */
+  function cfg() { try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { return null; } }
+  function saveCfg(c) { try { localStorage.setItem(LS, JSON.stringify(c)); return true; } catch (e) { return false; } }
+  function enabled() { var c = cfg(); return !!(c && c.webhook && c.key); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function money(n) { var neg = n < 0; n = Math.abs(n); var s = '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); return neg ? '−' + s : s; }
+  function today() { return new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
+  function lineTotal(l) { var gross = (+l.unit_price || 0) * (l.quantity == null ? 1 : +l.quantity); return gross * (1 - (+l.discount_pct || 0) / 100); }
+
+  /* ---------------- the selection contract ----------------
+     A Project file's register() callback returns:
+     {
+       project: 'esque-by',                       // short id, used in metadata
+       company_name: 'ESQUE/BY',                  // default; rep confirms the legal name
+       tier_label: 'Tier B',                      // what the client picked
+       intro: { business_goals, services_summary, channels },
+       fee_basis: 'the greater of $5,000 or 5% of monthly media spend',
+       ad_spend: [ { description, monthly } ],    // media budgets; rep chooses in or out of the total
+       sections: [ { title, lines: [
+           { description, unit_price, quantity, unit_label, discount_pct }   // a priced line
+         | { text }                                                            // a text-only line
+       ] } ],
+       terms: ['hourly','creator','film_ctv','events'],   // which extra terms blocks apply
+       testimonial: true                                    // include the testimonial block
+     }
+  */
+  function validate(sel) {
+    var p = [];
+    if (!sel || typeof sel !== 'object') return ['The page did not return a selection.'];
+    if (!sel.company_name) p.push('Company name is missing.');
+    if (!sel.sections || !sel.sections.length) p.push('There are no line items.');
+    (sel.sections || []).forEach(function (s) {
+      (s.lines || []).forEach(function (l) {
+        if (l.text == null && !(+l.unit_price >= 0)) p.push('A line in "' + s.title + '" has no price.');
+      });
+    });
+    (sel.terms || []).forEach(function (t) { if (!TERMS.some(function (x) { return x[0] === t; })) p.push('Unknown terms block: ' + t); });
+    return p;
+  }
+
+  /* Build the Qwilr request body from a selection plus the rep's review answers. */
+  function buildPayload(sel, f) {
+    var sections = sel.sections.map(function (s) { return { title: s.title, lines: s.lines.slice() }; });
+    var media = sel.ad_spend || [];
+    if (media.length && sections.length) {
+      var mLines = media.map(function (a) {
+        return f.adInTotal
+          ? { description: a.description, unit_price: a.monthly, quantity: 1, unit_label: 'per month' }
+          : { text: a.description + ': ' + money(a.monthly) + ' a month, billed separately and not included in the total' };
+      });
+      sections[0].lines = mLines.concat(sections[0].lines);
+    }
+    var quoteSections = sections.filter(function (s) { return s.lines.length; }).map(function (s) {
+      return {
+        description: s.title,
+        settings: { selected: true },
+        lineItems: s.lines.map(function (l) {
+          if (l.text != null) return { type: 'text', description: String(l.text) };
+          var li = { type: 'fixedCost', description: String(l.description), unitPrice: Math.round(+l.unit_price * 100) / 100, quantity: l.quantity == null ? 1 : +l.quantity, unitLabel: l.unit_label || '' };
+          if (+l.discount_pct) li.lineItemDiscount = [{ type: 'percentage', amount: +l.discount_pct }];
+          return li;
+        })
+      };
+    });
+    var blocks = [{ id: BLOCKS.cover }, { id: BLOCKS.intro }, { id: BLOCKS.background }];
+    if (f.testimonial) blocks.push({ id: BLOCKS.testimonial });
+    blocks.push({ id: BLOCKS.exhibit, quoteSections: quoteSections });
+    TERMS.forEach(function (t) { if ((sel.terms || []).indexOf(t[0]) > -1) blocks.push({ id: BLOCKS[t[1]] }); });
+    blocks.push({ id: BLOCKS.master_terms }, { id: BLOCKS.accept }, { id: BLOCKS.footer });
+    return {
+      name: f.company_name + ' | SoW ' + f.sow_number + ' | Mason Interactive',
+      published: false,
+      substitutions: {
+        company_name: f.company_name,
+        sow_number: String(f.sow_number),
+        sow_create_date: f.sow_create_date,
+        business_goals: f.business_goals,
+        services_summary: f.services_summary,
+        channels: f.channels,
+        fee_basis: f.fee_basis
+      },
+      blocks: blocks,
+      metadata: { project: String(sel.project || ''), tier: String(sel.tier_label || ''), generated_by: String(f.generated_by || ''), source: 'mason-sow ' + VERSION }
+    };
+  }
+
+  function totals(payload) {
+    var ex = payload.blocks.filter(function (b) { return b.quoteSections; })[0];
+    return ex.quoteSections.map(function (s) {
+      var sum = 0;
+      s.lineItems.forEach(function (l) {
+        if (l.type !== 'fixedCost') return;
+        var d = l.lineItemDiscount ? l.lineItemDiscount[0].amount : 0;
+        sum += l.unitPrice * l.quantity * (1 - d / 100);
+      });
+      return { title: s.description, total: Math.round(sum * 100) / 100 };
+    });
+  }
+
+  /* ---------------- UI ---------------- */
+  var CSS = '.msow-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px dashed #1d1c1a;border-radius:8px;font:600 14px system-ui,sans-serif;color:#1d1c1a;background:#fff8;text-align:center;padding:0 12px}' +
+    '.msow-btn:hover{background:#fff}.msow-btn:focus-visible{outline:2px solid #1d1c1a;outline-offset:2px}.msow-btn small{font-weight:400;opacity:.65}' +
+    'dialog.msow{width:min(760px,96vw);max-height:92vh;padding:0;border:0;border-radius:14px;background:#fff;color:#1d1c1a;font:15px/1.45 system-ui,sans-serif;box-shadow:0 24px 60px #0004}' +
+    'dialog.msow::backdrop{background:#1d1c1ab3}dialog.msow[open]{display:flex;flex-direction:column}' +
+    '.msow-hd{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #e5e1d8}.msow-hd h2{margin:0;font:600 19px system-ui,sans-serif;flex:1}' +
+    '.msow-x{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;font-size:22px}.msow-x:hover{background:#f2eee7}' +
+    '.msow-bd{overflow:auto;padding:16px 20px;display:grid;gap:14px}.msow-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}' +
+    '.msow label{display:block;font-size:13px;color:#5f5a52;margin:0 0 4px}.msow input[type=text],.msow textarea{width:100%;box-sizing:border-box;border:1px solid #d6cfc3;border-radius:6px;padding:8px 10px;font:15px system-ui,sans-serif;background:#fff;color:#1d1c1a}' +
+    '.msow textarea{min-height:44px;resize:vertical}.msow .req{color:#b3261e}.msow .hint{font-size:12px;color:#77726a;margin-top:3px}' +
+    '.msow-chk{display:flex;gap:8px;align-items:flex-start;font-size:14px}.msow-chk input{margin-top:3px}' +
+    '.msow table{width:100%;border-collapse:collapse;font-size:13px}.msow th,.msow td{text-align:left;padding:6px 4px;border-bottom:1px solid #eee;vertical-align:top}.msow td.n,.msow th.n{text-align:right;white-space:nowrap}' +
+    '.msow .sec td{font-weight:600;background:#f7f5f0}.msow .txt td{color:#5f5a52;font-style:italic}.msow .tot td{font-weight:700}' +
+    '.msow-ft{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 20px;border-top:1px solid #e5e1d8}' +
+    '.msow-go{all:unset;cursor:pointer;background:#1d1c1a;color:#fff;border-radius:8px;padding:10px 16px;font-weight:600}.msow-go[disabled]{opacity:.5;cursor:wait}' +
+    '.msow-sec{all:unset;cursor:pointer;border:1px solid #d6cfc3;border-radius:8px;padding:9px 14px}' +
+    '.msow-msg{padding:10px 12px;border-radius:8px;font-size:14px}.msow-msg.ok{background:#e7f4ea}.msow-msg.err{background:#fde8e6}.msow-msg.warn{background:#fff4dc}' +
+    '@media(max-width:640px){.msow-row{grid-template-columns:1fr}}';
+
+  function injectCSS() {
+    if (document.getElementById('msow-css')) return;
+    var st = document.createElement('style'); st.id = 'msow-css'; st.textContent = CSS; document.head.appendChild(st);
+  }
+
+  function dialog(html) {
+    injectCSS();
+    var d = document.createElement('dialog');
+    d.className = 'msow';
+    d.innerHTML = html;
+    document.body.appendChild(d);
+    d.addEventListener('close', function () { d.remove(); });
+    d.addEventListener('click', function (e) { if (e.target.closest('[data-msow-close]')) d.close(); });
+    d.showModal();
+    return d;
+  }
+
+  var getSel = null;
+
+  function buttonHTML(tierKey) {
+    if (!enabled()) return '';
+    return '<button type="button" class="msow-btn" data-mason-sow="' + esc(tierKey) + '">Generate SoW <small>Mason only</small></button>';
+  }
+
+  /* ---- setup form (?sow-setup) ---- */
+  function openSetup() {
+    var c = cfg() || {};
+    var d = dialog(
+      '<div class="msow-hd"><h2>Turn on Generate SoW in this browser</h2><button class="msow-x" data-msow-close aria-label="Close">×</button></div>' +
+      '<form class="msow-bd" method="dialog">' +
+      '<p style="margin:0">Only Mason staff should do this. It saves the settings in this browser only; the Project files themselves contain nothing secret, and clients never see the button.</p>' +
+      '<div><label for="msow-wh">Make webhook address <span class="req">*</span></label><input type="text" id="msow-wh" value="' + esc(c.webhook) + '" placeholder="https://hook.us1.make.com/…"></div>' +
+      '<div><label for="msow-key">Team key <span class="req">*</span></label><input type="text" id="msow-key" value="' + esc(c.key) + '" autocomplete="off"><div class="hint">The shared phrase the Make scenario checks before creating anything.</div></div>' +
+      '<div><label for="msow-me">Your name</label><input type="text" id="msow-me" value="' + esc(c.name) + '"><div class="hint">Saved on each draft so the team knows who generated it.</div></div>' +
+      '<div class="msow-msg" id="msow-setup-msg" hidden></div></form>' +
+      '<div class="msow-ft">' + (c.webhook ? '<button class="msow-sec" id="msow-off">Turn off in this browser</button>' : '') +
+      '<button class="msow-sec" data-msow-close>Cancel</button><button class="msow-go" id="msow-save">Save</button></div>');
+    d.querySelector('#msow-save').addEventListener('click', function () {
+      var wh = d.querySelector('#msow-wh').value.trim(), key = d.querySelector('#msow-key').value.trim(), me = d.querySelector('#msow-me').value.trim();
+      var m = d.querySelector('#msow-setup-msg');
+      if (!/^https:\/\/hook\.[a-z0-9.]*make\.com\//i.test(wh) || !key) { m.hidden = false; m.className = 'msow-msg err'; m.textContent = 'Enter a Make webhook address (https://hook…make.com/…) and the team key.'; return; }
+      saveCfg({ webhook: wh, key: key, name: me });
+      m.hidden = false; m.className = 'msow-msg ok'; m.textContent = 'Saved. Reloading so the button appears…';
+      setTimeout(function () { location.href = location.href.replace(/([?&])sow-setup(=[^&#]*)?&?/, '$1').replace(/[?&](#|$)/, '$1'); }, 700);
+    });
+    var off = d.querySelector('#msow-off');
+    if (off) off.addEventListener('click', function () { try { localStorage.removeItem(LS); } catch (e) {} location.reload(); });
+  }
+
+  /* ---- review form ---- */
+  function openReview(tierKey) {
+    if (!getSel) { alert('This Project file has not been connected to Generate SoW yet.'); return; }
+    var sel;
+    try { sel = getSel(tierKey); } catch (e) { alert('Could not read the selections on this page: ' + e.message); return; }
+    var probs = validate(sel);
+    var c = cfg() || {};
+    var intro = sel.intro || {};
+    var hasAd = (sel.ad_spend || []).length > 0;
+
+    var d = dialog(
+      '<div class="msow-hd"><h2>Generate SoW · ' + esc(sel.tier_label || '') + '</h2><button class="msow-x" data-msow-close aria-label="Close">×</button></div>' +
+      '<div class="msow-bd">' +
+      (probs.length ? '<div class="msow-msg err">' + probs.map(esc).join('<br>') + '</div>' : '') +
+      '<div class="msow-row">' +
+      '<div><label for="msow-co">Client legal name <span class="req">*</span></label><input type="text" id="msow-co" value="' + esc(sel.company_name) + '"><div class="hint">As it should appear in the contract.</div></div>' +
+      '<div><label for="msow-num">SoW number <span class="req">*</span></label><input type="text" id="msow-num" placeholder="e.g. 7286"><div class="hint">Next number from the SoW tracking sheet.</div></div>' +
+      '<div><label for="msow-date">SoW date</label><input type="text" id="msow-date" value="' + esc(today()) + '"></div></div>' +
+      '<div><label for="msow-goals">Business goals (intro letter)</label><textarea id="msow-goals">' + esc(intro.business_goals) + '</textarea><div class="hint">Reads: “designed to support <i>[goals]</i> through a tailored combination of services…”</div></div>' +
+      '<div><label for="msow-svc">Services (intro letter)</label><textarea id="msow-svc">' + esc(intro.services_summary) + '</textarea></div>' +
+      '<div><label for="msow-ch">Channels (intro letter)</label><textarea id="msow-ch">' + esc(intro.channels) + '</textarea></div>' +
+      '<div><label for="msow-fee">Fee basis (Exhibit A) <span class="req">*</span></label><textarea id="msow-fee">' + esc(sel.fee_basis) + '</textarea><div class="hint">Reads: “Fees for this Statement of Work: <i>[fee basis]</i>.” Required because the master terms otherwise default to 10% of media spend.</div></div>' +
+      (hasAd ? '<label class="msow-chk"><input type="checkbox" id="msow-ad" checked> Include the media budget in the Qwilr total (uncheck to show it as a text line, billed separately)</label>' : '') +
+      '<label class="msow-chk"><input type="checkbox" id="msow-testi"' + (sel.testimonial === false ? '' : ' checked') + '> Include the testimonial block</label>' +
+      '<div id="msow-preview"></div>' +
+      '<div class="msow-msg" id="msow-status" hidden></div></div>' +
+      '<div class="msow-ft"><button class="msow-sec" id="msow-copy">Copy request</button><button class="msow-sec" data-msow-close>Cancel</button>' +
+      '<button class="msow-go" id="msow-send"' + (probs.length ? ' disabled' : '') + '>Create Qwilr draft</button></div>');
+
+    function form() {
+      var g = function (id) { var el = d.querySelector(id); return el ? el.value.trim() : ''; };
+      return {
+        company_name: g('#msow-co'), sow_number: g('#msow-num'), sow_create_date: g('#msow-date') || today(),
+        business_goals: g('#msow-goals'), services_summary: g('#msow-svc'), channels: g('#msow-ch'), fee_basis: g('#msow-fee'),
+        adInTotal: hasAd ? d.querySelector('#msow-ad').checked : true,
+        testimonial: d.querySelector('#msow-testi').checked,
+        generated_by: c.name || ''
+      };
+    }
+    function preview() {
+      if (probs.length) return;
+      var f = form(), p = buildPayload(sel, f), tt = totals(p);
+      var ex = p.blocks.filter(function (b) { return b.quoteSections; })[0];
+      var rows = '';
+      ex.quoteSections.forEach(function (s, i) {
+        rows += '<tr class="sec"><td colspan="4">' + esc(s.description) + '</td></tr>';
+        s.lineItems.forEach(function (l) {
+          if (l.type === 'text') { rows += '<tr class="txt"><td colspan="4">' + esc(l.description) + '</td></tr>'; return; }
+          var dsc = l.lineItemDiscount ? ' (−' + l.lineItemDiscount[0].amount + '%)' : '';
+          rows += '<tr><td>' + esc(l.description) + '</td><td class="n">' + l.quantity + ' ' + esc(l.unitLabel) + '</td><td class="n">' + money(l.unitPrice) + dsc + '</td><td class="n">' + money(l.unitPrice * l.quantity * (1 - (l.lineItemDiscount ? l.lineItemDiscount[0].amount : 0) / 100)) + '</td></tr>';
+        });
+        rows += '<tr class="tot"><td colspan="3">' + esc(s.description) + ' subtotal</td><td class="n">' + money(tt[i].total) + '</td></tr>';
+      });
+      var termNames = TERMS.filter(function (t) { return (sel.terms || []).indexOf(t[0]) > -1; }).map(function (t) { return t[2]; });
+      d.querySelector('#msow-preview').innerHTML =
+        '<label>Exhibit A, as Qwilr will build it</label><table><thead><tr><th>Line</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<p class="hint" style="margin-top:8px">Extra terms blocks: ' + (termNames.length ? esc(termNames.join(', ')) : 'none') + '. Every SoW also gets the cover, intro, background, master terms, signatures and footer.</p>';
+    }
+    preview();
+    d.addEventListener('input', preview);
+    d.addEventListener('change', preview);
+
+    var status = d.querySelector('#msow-status');
+    function say(cls, html) { status.hidden = false; status.className = 'msow-msg ' + cls; status.innerHTML = html; status.scrollIntoView({ block: 'nearest' }); }
+
+    d.querySelector('#msow-copy').addEventListener('click', function () {
+      var t = JSON.stringify(buildPayload(sel, form()), null, 2);
+      (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+        function () { say('ok', 'Request copied. You can paste it into the Make scenario’s Body field to test by hand.'); },
+        function () { window.prompt('Copy the request:', t); });
+    });
+
+    d.querySelector('#msow-send').addEventListener('click', function () {
+      var f = form(), btn = this;
+      var missing = [];
+      if (!f.company_name) missing.push('client legal name');
+      if (!/^[A-Za-z0-9-]{1,20}$/.test(f.sow_number)) missing.push('SoW number (letters, numbers and dashes only)');
+      if (!f.fee_basis) missing.push('fee basis');
+      if (missing.length) { say('err', 'Please fill in: ' + esc(missing.join(', ')) + '.'); return; }
+      var payload = buildPayload(sel, f);
+      var body = new URLSearchParams({
+        key: c.key, sow_number: f.sow_number, company_name: f.company_name,
+        project: String(sel.project || ''), tier: String(sel.tier_label || ''), generated_by: f.generated_by,
+        page_name: payload.name, qwilr_json: JSON.stringify(payload)
+      });
+      btn.disabled = true; btn.textContent = 'Creating…';
+      say('warn', 'Sending to Qwilr. This usually takes a few seconds.');
+      fetch(c.webhook, { method: 'POST', body: body })
+        .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, status: r.status, text: t }; }); })
+        .then(function (r) {
+          var id = null;
+          try { var j = JSON.parse(r.text); id = j.id || (j.body && j.body.id) || null; } catch (e) { var m = r.text.match(/[0-9a-f]{24}/); id = m ? m[0] : null; }
+          if (!r.ok) { say('err', 'Make returned an error (' + r.status + '): ' + esc(r.text.slice(0, 300))); btn.disabled = false; btn.textContent = 'Try again'; return; }
+          if (id) say('ok', 'Draft created: <b>' + esc(payload.name) + '</b>. <a href="https://app.qwilr.com/#/page/' + esc(id) + '" target="_blank" rel="noopener">Open it in Qwilr</a> to review before sending. It is unpublished until you publish it.');
+          else say('ok', 'Sent. Make accepted it' + (r.text && r.text !== 'Accepted' ? ' (' + esc(r.text.slice(0, 120)) + ')' : '') + '. Look for <b>' + esc(payload.name) + '</b> in Qwilr Pages.');
+          btn.textContent = 'Done';
+        })
+        .catch(function () {
+          say('warn', 'The request was sent, but this page could not read Make’s reply (usually a missing Access-Control-Allow-Origin header on the Webhook response). Check Qwilr Pages for <b>' + esc(payload.name) + '</b> before trying again, so you don’t create a duplicate.');
+          btn.textContent = 'Sent';
+        });
+    });
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-mason-sow]');
+    if (b) { e.preventDefault(); openReview(b.getAttribute('data-mason-sow')); }
+  });
+  function checkSetup() {
+    try { if (new URLSearchParams(location.search).has('sow-setup')) openSetup(); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkSetup); else setTimeout(checkSetup, 0);
+
+  window.MasonSOW = {
+    version: VERSION,
+    register: function (fn) { getSel = fn; },
+    buttonHTML: buttonHTML,
+    enabled: enabled,
+    open: openReview,
+    setup: openSetup,
+    buildPayload: buildPayload,   // exposed for testing
+    validate: validate,
+    blocks: BLOCKS
+  };
+})();
+
+</script>
+<!-- mason-sow:end -->
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>(n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
+const fmt2=n=>'$'+n.toFixed(2);
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const md=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+let L=parse('2027-05-01');
+
+/* ---- services ---- */
+const P=[
+ {name:'Build the foundation',tag:'Every plan starts here',ids:['mea','str','soc','sea','cre']},
+ {name:'Lower the cost per order',tag:'Convert more of the traffic you pay for',ids:['cro','aff','inf','seo','aiv']},
+ {name:'Keep customers coming back',tag:'Own the relationship after the first order',ids:['lif','amz']}];
+const SV={
+ mea:{n:'Tracking, analytics & dashboard',d:'Pixels, Conversions API, GA4 and a live dashboard, about 45–60 days before launch.',lock:1,s:-60,e:-40,ex:['Every client','The live dashboard you saw in the Nov 5 call, on phone or desktop: spend, core metrics, weekly and monthly projections.']},
+ str:{n:'Growth strategy & fractional CMO',d:'Planning, forecasting, weekly leadership, board-ready reporting.',lock:1,s:-60,e:90,ex:['Casio G-Shock','We run most of North America for the brand, from planning to reporting.']},
+ soc:{n:'Paid social',d:'Meta, TikTok, Pinterest: prospecting, retargeting, creative testing.',s:-21,e:90,ex:['Home goods portfolio','$714K in Meta spend returned $3.02M across our home-goods brands.']},
+ sea:{n:'Paid search & Shopping',d:'Google Search, Shopping, YouTube, Bing. Branded search catches retail shoppers looking you up.',s:-21,e:90,ex:['Floof Living','Search, Shopping and display ads for an artisan pillow brand: collection launches and Black Friday offers.']},
+ cre:{n:'Performance creative variants',d:'We brief Lexi, then cut test variants from your footage. 4 assets for every $5,000 of media.',s:-45,e:90,ex:['Bethge','One shoot, about 50 ads, each testing a different reason to buy.']},
+ cro:{n:'Landing pages & conversion',d:'Launch pages built and tested on Accipiter, plus product-page A/B tests.',s:-30,e:90,ex:['Hampden Clothing','Accipiter scores every landing page each week. The homepage and New Arrivals rose from 7.0 to 7.9 between late September and early December.']},
+ aff:{n:'Affiliate program',d:'Program build on Impact or similar, commission terms, launch partners with links and codes, then monthly recruiting and reporting. Starts on Starter.',s:-30,e:90,ex:['Home goods brand, launched from scratch','A creator-led program on Impact and LTK that was profitable in year one: affiliate revenue covered platform and management costs, and creator content became the brand\'s top-performing ad creative.']},
+ inf:{n:'Influencer gifting & seeding',d:'Up to 25 creators a month: sourcing, outreach, shipping coordination, content tracking. Product and shipping at cost.',s:-45,e:90,ex:['Sustainable fashion brand, taken over','We sourced niche-matched creators on LTK and re-engaged lapsed ones. Creator content roughly tripled, revenue from net-new customers more than doubled in six months, and the brand reports top creator posts outperform its studio creative as ads.']},
+ seo:{n:'SEO',d:'Technical and on-page SEO, including Google Shopping optimization, so the brand is found from the first site launch.',s:-60,e:90,ex:['Google Shopping SEO · lifestyle brand','156% more purchases in optimized categories, 1,856% more organic Shopping revenue year over year, and 26% more revenue than the previous period.']},
+ aiv:{n:'AI search visibility',d:'Show up in ChatGPT, Perplexity, Claude and Google AI answers, tracked in Profound.',s:-60,e:90,ex:['What you see in Profound','We track up to 200 prompts and report visibility by topic, prompt and AI platform. You see which pages AI cites as sources, your share of voice against competitors, and the sentiment of AI answers about 3ZRO. Profound\'s AI Marketer then recommends what to fix or publish next.']},
+ lif:{n:'Email & SMS lifecycle',d:'Klaviyo: waitlist, welcome, cart and browse abandonment, post-purchase, SMS alerts. Four-week build.',s:-45,e:90,ex:['Mason email practice','We aim for every $1 in email to return about $40, and for email to drive 30–40% of a brand\'s revenue once it matures.']},
+ amz:{n:'Amazon',d:'Separate goals from the .com. Evaluate once the .com is proven.',s:90,e:90,ex:['Tech subscription brand','Sponsored Products, Brands and Display campaigns cut the cost to acquire each customer by 50%, lifted orders 30% and subscriber lifetime value 30%.']}};
+const AFT={starter:{n:'Starter',setup:2000,min:1500,pct:.20,th:15000},growth:{n:'Growth',setup:3500,min:2500,pct:.15,th:31250},scale:{n:'Scale',setup:5000,min:4000,pct:.10,th:66667}};
+let affT='starter';
+function affRev(){return 30*(+document.getElementById('aov').value||80)}
+function fee(id,m){switch(id){
+ case'str':return 2000;case'soc':return Math.max(2500,.08*m*.7);case'sea':return Math.max(2500,.08*m*.3);
+ case'cre':return 500*Math.floor(4*m/5000);case'cro':return 3500;case'aff':{const a=AFT[affT],r=affRev();return r>a.th?Math.max(a.min,a.pct*r):a.min}case'inf':return 2000;case'seo':return 3000;case'aiv':return 2500;case'lif':return 2000;default:return 0}}
+function feeLbl(id,m){switch(id){
+ case'mea':return '$2,000 one-time';case'str':return '$200/hr · 10-hr min';case'soc':case'sea':return fmt(fee(id,m))+'/mo';
+ case'cre':return fmt(fee(id,m))+'/mo · '+Math.floor(4*m/5000)+' assets';case'aff':{const a=AFT[affT];return a.n+': '+fmt(a.setup)+' set-up · '+fmt(a.min)+'/mo min or '+a.pct*100+'%'}case'inf':return '$2,000/mo';case'lif':return '$5,000 build + $2,000/mo';case'amz':return 'Quoted separately';default:return fmt(fee(id,m))+'/mo'}}
+const TIERS={a:{n:'Tier A',t:'Lowest effective dose',m:15000,on:['mea','str','soc','sea']},
+ b:{n:'Tier B',t:'The recommendation',m:30000,on:['mea','str','soc','sea','lif','cro']},
+ c:{n:'Tier C',t:'Shoot for the moon',m:30000,on:['mea','str','soc','sea','lif','cro','cre','aff','seo','aiv']}};
+
+function price(sel,m){
+ const list=sel.reduce((a,id)=>a+fee(id,m),0),media=['soc','sea'].filter(i=>sel.includes(i)).reduce((a,i)=>a+fee(i,m),0);
+ const addons=['lif','cro','aff','inf','seo','aiv'].filter(i=>sel.includes(i)).reduce((a,i)=>a+fee(i,m),0);
+ let off=0,band='under $15K: list price',onb=2000,bf=1,bandN=1;
+ if(list>=30000){off=(list-media)*.15;band='$30K and up: 15% off everything except paid media fees';onb=1500;bf=.85;bandN=3}
+ else if(list>=15000){off=addons*.1;band='$15K–$30K: 10% off add-ons';onb=1700;bandN=2}
+ const once=onb+(sel.includes('lif')?5000*bf:0)+(sel.includes('aff')?AFT[affT].setup*bf:0);
+ return {list,off,total:list-off,band,once,onb,bandN,media}}
+function model(sel,m){
+ const cpc=+$('cpc').value||1.2,cvr=(+$('cvr').value||2)/100,aov=+$('aov').value||80,mg=(+$('mgn').value||74)/100;
+ let cpo=cpc/cvr;if(sel.includes('cro'))cpo*=.85;if(sel.includes('cre'))cpo*=.85;
+ const paid=m/cpo,aff=sel.includes('aff')?30:0,first=paid+aff,rep=first*(sel.includes('lif')?.10:.03),orders=first+rep,rev=orders*aov;
+ const affCost=aff*aov*.15,p=price(sel,m);/* commissions paid to partners by 3ZRO */
+ return {cpo,first,rep,orders,rev,make:rev*(1-mg),keep:rev*mg-m-p.total-affCost,roas:rev/m,affCost,p}}
+
+/* ---- pillars ---- */
+$('pillarList').innerHTML=P.map((g,i)=>`<div class="pil"><header><span class="num">${i+1}</span><h2>${g.name}</h2><span class="tg">${g.tag}</span></header>
+ <div class="svs">${g.ids.map(id=>{const s=SV[id];return `<div class="sv"><h4>${s.n}</h4><p>${s.d}</p><div class="pz">${id==='aff'?'Starter from $2,000 set-up + $1,500/mo':feeLbl(id,30000)}</div>
+ ${s.ex?`<div class="ex"><b>Example · ${s.ex[0]}</b>${s.ex[1]}</div>`:`<div class="ex need"><b>Example</b>Real Mason example to come.</div>`}</div>`}).join('')}</div></div>`).join('');
+
+/* ---- tier cards & compare ---- */
+function cards(){
+ $('tcards').innerHTML=Object.entries(TIERS).map(([k,t])=>{const r=model(t.on,t.m);return `<div class="tcard ${k==='b'?'rec':''}">${k==='b'?'<span class="rb">Recommended</span>':''}
+  <div class="lab">${t.n} · ${fmt(t.m)} media</div><h3>${t.t}</h3>
+  <div><div class="lab">Target orders a month</div><div class="big">${Math.round(r.orders).toLocaleString('en-US')}</div></div>
+  <div class="ln"><span>Target media cost per order</span><b>${fmt2(r.cpo)}</b></div>
+  <div class="ln"><span>Mason per month</span><b>${fmt(r.p.total)}</b></div>
+  <div class="ln"><span>One-time</span><b>${fmt(r.p.once)}</b></div>
+  <button data-open="${k}">Open ${t.n}</button></div>`}).join('');
+ const R=Object.values(TIERS).map(t=>model(t.on,t.m));
+ const def=[['Ads',(r,t)=>fmt(t.m)],['Mason',(r)=>fmt(r.p.total)],['Making and shipping',r=>fmt(r.make)],['Affiliate commissions (to partners)',r=>fmt(r.affCost)],['First orders',r=>Math.round(r.first).toLocaleString('en-US')],['Repeat orders (90 days)',r=>Math.round(r.rep).toLocaleString('en-US')],['Revenue',r=>fmt(r.rev)],['Return on media',r=>r.roas.toFixed(2)+'×'],['What 3ZRO keeps',r=>`<b class="${r.keep<0?'neg':''}">${fmt(r.keep)}</b>`]];
+ const T=Object.values(TIERS);
+ $('cmp').innerHTML=`<thead><tr><th></th>${T.map(t=>`<th class="n">${t.n}</th>`).join('')}</tr></thead><tbody>${def.map(([l,f])=>`<tr><td>${l}</td>${R.map((r,i)=>`<td class="n">${f(r,T[i])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ const base=(+$('cpc').value||1.2)/((+$('cvr').value||2)/100);
+ $('cpoOut').textContent=`= ${fmt2(base)} in ads per order before landing pages and creative testing.`;
+ document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',(+b.dataset.c).toFixed(1)===(+$('cvr').value).toFixed(1)));
+}
+['cpc','cvr','aov','mgn'].forEach(id=>$(id).addEventListener('input',()=>{cards();if(!$('ov').hidden)dlg()}));
+document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('cvr').value=b.dataset.c;cards()}});
+
+/* price table */
+$('priceRows').innerHTML=[['Tracking, analytics & dashboard','$2,000 one-time onboarding'],['Growth strategy & fractional CMO','$200/hour, 10-hour monthly minimum'],['Paid social · Meta, TikTok, Pinterest','$2,500/mo, or 8% of spend at scale'],['Paid search · Google, YouTube, Bing','$2,500/mo, or 8% of spend at scale'],['Performance creative variants','$500 per asset · 4 per $5,000 of media'],['Landing pages & conversion (Accipiter)','$3,500/mo'],['Affiliate program · Starter','$2,000 set-up, then $1,500/mo min or 20% of net affiliate revenue past $15K/mo'],['Affiliate program · Growth','$3,500 set-up, then $2,500/mo min or 15% past $31,250/mo · 12-month term'],['Affiliate program · Scale','$5,000 set-up, then $4,000/mo min or 10% past $66,667/mo · 12-month term'],['Influencer gifting & seeding','$2,000/mo, up to 25 creators · product & shipping at cost'],['LTK or ShopMy storefront','$1,500/mo per platform'],['Paid influencer campaigns','About 10% on top of the influencer budget'],['Affiliate software (e.g. Impact)','About $500/mo, billed separately by the platform'],['Full influencer management','From $3,500/mo · creator fees paid by 3ZRO'],['SEO','$3,000/mo'],['AI search visibility','$2,500/mo'],['Email & SMS · Klaviyo','$5,000 build + $2,000/mo'],['Amazon','Quoted separately, when evaluated']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+
+/* ---- dialog ---- */
+let cur='b',sel=[],media=30000;
+function start(k){cur=k;sel=[...TIERS[k].on];media=TIERS[k].m;$('media').value=media;dlg()}
+function dlg(){
+ const t=TIERS[cur],custom=JSON.stringify([...sel].sort())!==JSON.stringify([...t.on].sort())||media!==t.m;
+ $('dT').textContent=t.n+(custom?' · customized':'');$('dSub').textContent=t.t+' · uncheck what you don\'t want';
+ $('starts').innerHTML=Object.entries(TIERS).map(([k,x])=>`<button data-s="${k}" aria-pressed="${k===cur}">Start from ${k.toUpperCase()}</button>`).join('');
+ $('items').innerHTML=P.map(g=>`<div class="grp">${g.name}</div>`+g.ids.map(id=>{const s=SV[id],on=sel.includes(id);return `<label class="it ${on?'':'off'}"><input type="checkbox" data-i="${id}" ${on?'checked':''} ${s.lock?'disabled':''}><span><b>${s.n}</b><p>${s.d}</p>${s.lock?'<span class="lock">In every plan</span>':''}${id==='aff'?`<select data-aft aria-label="Affiliate tier" style="margin-top:6px;min-height:40px;padding:6px 8px;border:1px solid var(--line);background:var(--paper);font-size:14px">${Object.entries(AFT).map(([k,a])=>`<option value="${k}" ${k===affT?'selected':''}>${a.n}: ${fmt(a.setup)} set-up, ${fmt(a.min)}/mo min or ${a.pct*100}%</option>`).join('')}</select>`:''}</span><span class="f">${feeLbl(id,media)}</span></label>`}).join('')).join('');
+ const r=model(sel,media);
+ $('mV').textContent=fmt(media);$('dFee').textContent=fmt(r.p.total);
+ $('dDisc').textContent=r.p.off?`List ${fmt(r.p.list)} · plan discount −${fmt(r.p.off)} (${r.p.band})`:`Plan size ${fmt(r.p.list)} · ${r.p.band}`;
+ $('dOnce').textContent=fmt(r.p.once);$('dOrd').textContent=Math.round(r.orders).toLocaleString('en-US');$('dCpo').textContent=fmt2(r.cpo);$('dRoas').textContent=r.roas.toFixed(2)+'×';
+ $('sowSlot').innerHTML=window.MasonSOW?MasonSOW.buttonHTML(cur):'';
+ const lead=Math.min(...sel.map(i=>SV[i].s));$('dKick').textContent=md(add(L,lead))+', '+add(L,lead).getFullYear();
+ const A=-75,B=90,pc=x=>(x-A)/(B-A)*100;
+ $('gantt').innerHTML=sel.filter(i=>SV[i].s<B).map(i=>{const s=SV[i];return `<div class="gr"><span>${s.n}</span><div class="trk"><div class="bar" style="left:${pc(s.s)}%;width:${pc(Math.max(s.e,s.s+7))-pc(s.s)}%"></div><div class="lline" style="left:${pc(0)}%"></div></div></div>`}).join('');
+}
+function openT(k){$('ov').hidden=false;start(k);document.body.style.overflow='hidden';setTimeout(()=>$('xBtn').focus(),0)}
+function closeT(){$('ov').hidden=true;document.body.style.overflow='';if(/^#tier-/.test(location.hash))history.replaceState(null,'','#tiers')}
+$('tcards').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)location.hash='tier-'+b.dataset.open});
+$('xBtn').addEventListener('click',closeT);$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeT()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeT()});
+$('starts').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)start(b.dataset.s)});
+$('items').addEventListener('change',e=>{if(e.target.matches('select[data-aft]')){affT=e.target.value;if(!sel.includes('aff'))sel=[...sel,'aff'];dlg();cards();return}const c=e.target.closest('input[data-i]');if(!c)return;const id=c.dataset.i;sel=c.checked?[...sel,id]:sel.filter(x=>x!==id);dlg()});
+$('media').addEventListener('input',e=>{media=+e.target.value;dlg()});
+$('copySel').addEventListener('click',()=>{const r=model(sel,media);
+ const txt=[`3ZRO plan (started from ${TIERS[cur].n})`,`Launch: ${L.toDateString()}`,`Media: ${fmt(media)}/mo`,`Mason: ${fmt(r.p.total)}/mo (${r.p.band}) · one-time ${fmt(r.p.once)}`,`Target orders: ${Math.round(r.orders)}/mo · media cost per first order ${fmt2(r.cpo)}`,'Included:'].concat(sel.map(i=>'- '+SV[i].n)).join('\n');
+ navigator.clipboard.writeText(txt).then(()=>$('copied').textContent='Copied. Paste it into an email to Ben.',()=>$('copied').textContent='Copy was blocked here.')});
+
+/* ---- economics (research tab) ---- */
+const PR=[{n:'The Kit',p:64.99,c:13.00},{n:'Garbage bin 30L',p:69.99,c:13.80},{n:'Garbage bin 50L',p:89.99,c:20.25}];
+$('prod').innerHTML=PR.map((p,i)=>`<option value="${i}" ${i===2?'selected':''}>${p.n} · $${p.p}</option>`).join('');
+function econ(){const p=PR[+$('prod').value],fx=+$('fx').value,r=+$('roas').value,sub=Math.max(0,+$('sub').value||0),ret=Math.max(0,+$('ret').value||0)/100,pp=Math.max(0,+$('pp').value||0);
+ const cogs=p.c/fx,fe=p.p*.029,rt=p.p*ret,con=p.p-cogs-fe-sub-rt-pp,cm=con/p.p,cac=p.p/r;
+ $('roasV').textContent=r.toFixed(1)+'×';$('k1').innerHTML=fmt2(con)+' <small style="font-size:.5em;color:var(--mute)">'+Math.round(cm*100)+'%</small>';$('k2').textContent=(1/cm).toFixed(2)+'×';$('k3').textContent=fmt2(cac);
+ const parts=[['Price',p.p,''],['COGS',-cogs,'n'],['Payment fee 2.9%',-fe,'n'],['Shipping you cover',-sub,'n'],['Returns',-rt,'n'],['Pick & pack',-pp,'n'],['Ad cost at target',-cac,'n'],['Left per order',con-cac,'g']];
+ $('wf').innerHTML='<div class="lab" style="margin-bottom:8px">Per order, first purchase</div>'+parts.map(([l,v,c])=>`<div class="wr"><span>${l}</span><div><div class="bx ${c}" style="width:${Math.max(0,Math.abs(v)/p.p*100)}%"></div></div><span>${v<0?'−':''}${fmt2(Math.abs(v))}</span></div>`).join('')}
+['prod','roas','fx','sub','ret','pp'].forEach(id=>$(id).addEventListener('input',econ));
+$('roasBars').innerHTML=[['Newer luxury home brand',2.1,1],['Heritage textile brand',2.8],['Established luxury home décor',6.7],['All home-goods brands',4.2]].map(([n,v,me])=>`<div class="r"><span>${n}</span><div><div class="x ${me?'me':''}" style="width:${v/6.7*100}%"></div></div><span>${v.toFixed(1)}×</span></div>`).join('');
+
+/* ---- dates ---- */
+function dates(){$('sLaunch').textContent=md(L);$('q1').textContent=md(add(L,-60))+' – '+md(add(L,-1));$('q2').textContent=md(L)+' – '+md(add(L,59));$('q3').textContent=md(add(L,60))+' – '+md(add(L,180));$('f1').textContent='At kickoff, '+md(add(L,-60));$('f2').textContent='By '+md(add(L,-45));$('f3').textContent='By '+md(add(L,-14));$('f4').textContent=md(add(L,-45))+' onward';$('kick').textContent=md(add(L,-60));
+ $('r1').textContent=md(add(L,-60))+' – '+md(add(L,-31));$('r2').textContent=md(add(L,-30))+' – '+md(add(L,-1));$('r3').textContent=md(L)+' – '+md(add(L,29));if(!$('ov').hidden)dlg()}
+$('launch').addEventListener('change',e=>{if(e.target.value){L=parse(e.target.value);try{localStorage.setItem('3zro-launch',e.target.value)}catch(_){}dates()}});
+try{const s=localStorage.getItem('3zro-launch');if(s){$('launch').value=s;L=parse(s)}}catch(e){}
+
+/* ---------- Generate SoW (mason-sow.js) ----------
+   Turns the selected tier into the standard SoW selection. Mason staff only: the button
+   appears only in browsers set up with ?sow-setup. Prices come from fee() and price(), so the SoW
+   always matches what the client sees on this page, including a customized plan in the pop-up. */
+const SOW_PROJECT='3zro';
+const SOW_COMPANY='3ZRO Corporation';          /* default; the rep confirms the legal name */
+const SOW_GOALS='launching 3ZRO\'s direct-to-consumer business profitably, with a clear path to a 2.5x return on ad spend';
+function sowList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
+function sowSelection(t){
+ const live=!$('ov').hidden&&t===cur, s=live?[...sel]:[...TIERS[t].on], m=live?media:TIERS[t].m;
+ const has=i=>s.includes(i), p=price(s,m), b=p.bandN;
+ const dAll=b===3?15:0, dAdd=b===3?15:b===2?10:0, custom=live&&(JSON.stringify([...s].sort())!==JSON.stringify([...TIERS[t].on].sort())||m!==TIERS[t].m);
+ const monthly=[],once=[];
+ monthly.push({description:'Growth strategy and fractional CMO, by the hour (10-hour monthly minimum)',unit_price:200,quantity:10,unit_label:'hours/mo',discount_pct:dAll});
+ if(has('soc'))monthly.push({description:'Paid social management: Meta, TikTok, Pinterest ($2,500 or 8% of that spend, whichever is greater)',unit_price:Math.round(fee('soc',m)),quantity:1,unit_label:'per month'});
+ if(has('sea'))monthly.push({description:'Paid search and Shopping management: Google, YouTube, Bing ($2,500 or 8% of that spend, whichever is greater)',unit_price:Math.round(fee('sea',m)),quantity:1,unit_label:'per month'});
+ if(has('cre'))monthly.push({description:'Performance creative variants cut from 3ZRO footage (4 per $5,000 of media)',unit_price:500,quantity:Math.floor(4*m/5000),unit_label:'per ad',discount_pct:dAll});
+ const A={lif:'Email and SMS lifecycle management (Klaviyo)',cro:'Landing pages and conversion testing on Accipiter',inf:'Influencer gifting and seeding, up to 25 creators a month',seo:'SEO',aiv:'AI search visibility, tracked in Profound'};
+ if(has('aff')){const a=AFT[affT];monthly.push({description:`Affiliate program, ${a.n} tier (monthly minimum)`,unit_price:a.min,quantity:1,unit_label:'per month',discount_pct:dAdd});
+  monthly.push({text:`Affiliate program fee: the greater of ${fmt(a.min)} or ${a.pct*100}% of net affiliate revenue once it passes ${fmt(a.th)} a month, invoiced monthly in arrears. Partner commissions, bonuses and platform fees (e.g. Impact, about $500 a month) are paid by 3ZRO.`});}
+ ['lif','cro','inf','seo','aiv'].forEach(i=>{if(has(i))monthly.push({description:A[i],unit_price:fee(i,m),quantity:1,unit_label:'per month',discount_pct:dAdd})});
+ if(has('inf'))monthly.push({text:'Gifted product and shipping for creator seeding are billed at cost'});
+ if(has('amz'))monthly.push({text:'Amazon management: quoted separately when evaluated'});
+ once.push({description:'Onboarding: tracking, analytics and live dashboard (Meta, Google, GA4, Klaviyo)',unit_price:2000,quantity:1,unit_label:'one-time',discount_pct:b===3?25:b===2?15:0});
+ if(has('lif'))once.push({description:'Email and SMS build: waitlist, welcome, cart, browse and post-purchase flows',unit_price:5000,quantity:1,unit_label:'one-time',discount_pct:dAll});
+ if(has('aff'))once.push({description:`Affiliate program set-up, ${AFT[affT].n} tier: platform, commission terms, launch partners`,unit_price:AFT[affT].setup,quantity:1,unit_label:'one-time',discount_pct:dAll});
+ const ad=(has('soc')||has('sea'))?[{description:'Paid social and search ad spend (paid to the platforms by 3ZRO)',monthly:m}]:[];
+ const svc=['growth strategy'];
+ if(has('soc')||has('sea'))svc.push('paid media');if(has('cre'))svc.push('performance creative');if(has('lif'))svc.push('email/SMS');
+ if(has('cro'))svc.push('landing pages');if(has('aff'))svc.push('an affiliate program');if(has('inf'))svc.push('creator seeding');if(has('seo')||has('aiv'))svc.push('organic/AI search');
+ const ch=[];if(has('soc'))ch.push('Meta, TikTok, Pinterest');if(has('sea'))ch.push('Google');if(has('lif'))ch.push('email/SMS');if(has('aff')||has('inf'))ch.push('creator partnerships');if(has('seo')||has('aiv'))ch.push('organic/AI search');
+ const fb='10 hours a month of strategy at $200 an hour, plus $2,500 a month per paid media channel group or 8% of that group\'s monthly media spend, whichever is greater'
+  +(b===3?', with 15% off all other Mason fees at this plan size':b===2?', with 10% off add-on services at this plan size':'');
+ const terms=['hourly'];if(has('aff')||has('inf'))terms.push('creator');
+ return {project:SOW_PROJECT,company_name:SOW_COMPANY,tier_label:TIERS[t].n+' · '+TIERS[t].t+(custom?' (custom version)':''),
+  intro:{business_goals:SOW_GOALS,services_summary:sowList(svc),channels:sowList(ch.length?ch:['owned channels'])},
+  fee_basis:fb,ad_spend:ad,
+  sections:[{title:'Monthly services',lines:monthly},{title:'One-time',lines:once}],
+  terms,testimonial:true};
+}
+if(window.MasonSOW)MasonSOW.register(sowSelection);
+
+/* ---- routing ---- */
+const TABS=['where','research','pillars','tiers'];
+function route(){let h=location.hash.slice(1);let tk=null;if(/^tier-[abc]$/.test(h)){tk=h.slice(5);h='tiers'}if(!TABS.includes(h))h='where';
+ TABS.forEach(t=>{$('tab-'+t).hidden=t!==h});document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(tk)openT(tk);else if(!$('ov').hidden){$('ov').hidden=true;document.body.style.overflow=''}
+ if(!tk)window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+econ();dates();cards();route();
+}
+</script>
+<script>try{if(!sessionStorage.getItem('3zro-opened')){sessionStorage.setItem('3zro-opened','1');navigator.sendBeacon('/api/proposal-open',JSON.stringify({p:location.pathname,pick:new URLSearchParams(location.search).get('pick')||''}))}}catch(e){}</script>
+</body>
+</html>
