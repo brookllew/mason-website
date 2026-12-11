@@ -168,6 +168,7 @@ const PROPOSALS = {
   '/97366350eb26e9565ff6af0d': 'Pacific Cotton (SWAASA) go-to-market proposal',
   '/f5bbc3a9ee070aa3febc5099': 'sensea US launch proposal',
   '/acbe5ae9854d19f0ba6f6cb3': 'ROAM Luggage creative plan',
+  '/63b9abf5c7f066a098a8ed46': 'ESQUE/BY growth plan',
 };
 const ALERT_CHANNEL = process.env.PROPOSAL_ALERT_CHANNEL || 'UJFBER41Y'; // Brook (DM)
 const recentOpens = new Map(); // ip|page -> last ping time; one ping per 30 min
