@@ -385,9 +385,11 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
 .kin label{max-width:190px}
 .kconv{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .kpre{display:grid;gap:8px;align-content:start;padding-top:22px}
-.kpre .seg button{white-space:nowrap}
+.kpre .seg{width:max-content;max-width:100%}.kpre .seg button{white-space:nowrap;flex:none;padding:0 14px}
 .kcpo{margin:0;font-size:14px;color:#3d3d39}.kcpo b{font:400 22px "Source Serif 4",Georgia,serif;color:var(--ink)}
 .kin small{font-size:12px;color:var(--mute)}
+.kprc{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}.kprc h3{margin:0}.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}.pgrid>div{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:16px}.pgrid h4{margin:0 0 2px;font:600 16px 'DM Sans',sans-serif}.pgrid .pn{font-size:12px;color:var(--mute);margin:0 0 10px;min-height:32px}.pgrid .kin{flex-direction:column;gap:10px;margin:0 0 12px}.pgrid .kin label{max-width:none;grid-template-columns:1fr auto;align-items:center}.pgrid .kin label span{font-size:19px}.pgrid .kin input{width:62px}.pout{margin:0;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}.pout div{display:flex;justify-content:space-between;gap:8px}.pout b{font:400 19px 'Source Serif 4',Georgia,serif}.pout .neg{color:var(--org)}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr}}
 .ktw{overflow-x:auto}
 .ktab{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}
 .ktab th{text-align:right;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
@@ -540,6 +542,18 @@ h1,h2,.huge,.ph,.statrow b,.pstats b,.pmore b,.big,.fig0,.nm,.pr,.en,.mo{font-we
    <p class="bcap">Stills and videos from Bethge's one-day shoot. The same day produced every ad in the test.</p>
    <p class="hint" style="margin:0">Craftsmanship, German heritage, gifting and luxury each got their own ads, and Meta found the audience for each winning message. sensea's reasons to buy are different: peace of mind, privacy, independence, the heat wave in Florida. The method is the same.</p>
   </div>
+  <div class="proof" style="margin-top:18px">
+   <p class="mono">Mason client data, AOV and CVR</p>
+   <div class="scroll"><table class="ptab"><thead><tr><th>Brand</th><th class="n">Order value</th><th class="n">Conversion</th></tr></thead><tbody>
+    <tr><td>A luggage brand</td><td class="n">$194</td><td class="n">1.75%</td></tr>
+    <tr><td>Another luggage brand</td><td class="n">$150</td><td class="n">1.47%</td></tr>
+    <tr><td>Another luggage brand</td><td class="n">$1,111</td><td class="n">0.72%</td></tr>
+    <tr><td>A clothing brand</td><td class="n">$1,236</td><td class="n">0.27%</td></tr>
+   </tbody></table></div>
+   <h3 class="ph" style="font-size:clamp(22px,2.6vw,30px);margin:26px 0 8px">AOV and CVR are inversely correlated.</h3>
+   <figure style="margin:0"><svg viewBox="0 0 640 290" role="img" aria-label="Scatter of average order value against conversion rate for four Mason clients in 2024: as order value rises, conversion falls." style="width:100%;height:auto;font:12px 'DM Sans',sans-serif;fill:var(--mute)"><line x1="60" x2="610" y1="250.0" y2="250.0" stroke="var(--line)" stroke-width="1"/><text x="52" y="254.0" text-anchor="end">0%</text><line x1="60" x2="610" y1="192.5" y2="192.5" stroke="var(--line)" stroke-width="1"/><text x="52" y="196.5" text-anchor="end">0.5%</text><line x1="60" x2="610" y1="135.0" y2="135.0" stroke="var(--line)" stroke-width="1"/><text x="52" y="139.0" text-anchor="end">1%</text><line x1="60" x2="610" y1="77.5" y2="77.5" stroke="var(--line)" stroke-width="1"/><text x="52" y="81.5" text-anchor="end">1.5%</text><line x1="60" x2="610" y1="20.0" y2="20.0" stroke="var(--line)" stroke-width="1"/><text x="52" y="24.0" text-anchor="end">2%</text><text x="60.0" y="270" text-anchor="middle">$0</text><text x="217.1" y="270" text-anchor="middle">$400</text><text x="374.3" y="270" text-anchor="middle">$800</text><text x="531.4" y="270" text-anchor="middle">$1,200</text><line x1="60" y1="41.8" x2="610" y2="223.1" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 5"/><g><circle cx="136.2" cy="48.8" r="7" fill="var(--lime)" stroke="var(--bg2)" stroke-width="2"><title>AOV $194, CVR 1.75%</title></circle><text x="148.2" y="52.8" text-anchor="start" fill="var(--ink)" stroke="var(--bg2)" stroke-width="5" paint-order="stroke" stroke-linejoin="round">$194 · 1.75%</text></g><g><circle cx="118.9" cy="81.0" r="7" fill="var(--lime)" stroke="var(--bg2)" stroke-width="2"><title>AOV $150, CVR 1.47%</title></circle><text x="130.9" y="85.0" text-anchor="start" fill="var(--ink)" stroke="var(--bg2)" stroke-width="5" paint-order="stroke" stroke-linejoin="round">$150 · 1.47%</text></g><g><circle cx="496.5" cy="167.2" r="7" fill="var(--lime)" stroke="var(--bg2)" stroke-width="2"><title>AOV $1,111, CVR 0.72%</title></circle><text x="484.5" y="171.2" text-anchor="end" fill="var(--ink)" stroke="var(--bg2)" stroke-width="5" paint-order="stroke" stroke-linejoin="round">$1,111 · 0.72%</text></g><g><circle cx="545.6" cy="218.9" r="7" fill="var(--lime)" stroke="var(--bg2)" stroke-width="2"><title>AOV $1,236, CVR 0.27%</title></circle><text x="533.6" y="222.9" text-anchor="end" fill="var(--ink)" stroke="var(--bg2)" stroke-width="5" paint-order="stroke" stroke-linejoin="round">$1,236 · 0.27%</text></g><text x="335" y="288" text-anchor="middle">Average order value (AOV)</text></svg></figure>
+   <p class="hint" style="margin:6px 0 0">Conversion rate (CVR) is the share of site visitors who bought. The dashed line is the trend across the four brands. From 2024 data, so treat it as a direction, not a forecast.</p>
+  </div>
  </div></div>
  <div class="band" style="padding-top:0"><div class="wrap">
   <a class="next" href="#pillars">Next: how we'd launch it <span aria-hidden="true">→</span></a>
@@ -578,9 +592,9 @@ h1,h2,.huge,.ph,.statrow b,.pstats b,.pmore b,.big,.fig0,.nm,.pr,.en,.mo{font-we
    </div>
    <div class="kin">
     <label>Device price<span class="kf">$<input type="number" id="in-price" min="0" step="10" value="750"></span><small>What a buyer pays</small></label>
-    <label>Your cost per device<span class="kf">$<input type="number" id="in-cogs" min="0" step="10" value="400"></span><small>To make and ship it. Our guess until you share yours</small></label>
+    <label>Your cost per device<span class="kf">$<input type="number" id="in-cogs" min="0" step="10" value="250"></span><small>To make and ship it. Your number</small></label>
     <label>Membership, a month<span class="kf">$<input type="number" id="in-memb" min="0" step="1" value="49"></span><small>The price you gave us on our first call</small></label>
-    <label>Subscription rate<span class="kf"><input type="number" id="in-attach" min="0" max="100" step="1" value="90">%</span><small>Share of buyers who subscribe. Our assumption</small></label>
+    <label>Subscription rate<span class="kf"><input type="number" id="in-attach" min="0" max="100" step="1" value="100">%</span><small>Share of buyers who subscribe. Your number: no membership, no alerts</small></label>
     <label>Members who cancel<span class="kf"><input type="number" id="in-churn" min="0" max="100" step="0.5" value="3">% a month</span><small>Our assumption</small></label>
    </div>
    <div class="kch">
@@ -593,6 +607,11 @@ h1,h2,.huge,.ph,.statrow b,.pstats b,.pmore b,.big,.fig0,.nm,.pr,.en,.mo{font-we
    </div>
    <div class="ktw"><table class="ktab"><thead><tr><th></th><th>Tier A</th><th>Tier B</th><th>Tier C</th></tr></thead><tbody id="keep"></tbody></table></div>
    <p class="hint" style="margin:12px 0 0">Memberships start the month a device is bought. Card fees, returns, taxes and Tier C's extra orders while the TV flight runs are not counted. Targets, not guarantees.</p>
+   <div class="kprc">
+    <h3>Compare your three prices on the pilot plan</h3>
+    <p class="hint" style="margin:2px 0 0">Tier A plus paid creator videos: $22,000 a month and $29,000 one-time, spend in year one only. Uses the cost per click, device cost, subscription rate and cancellations above. One device per home. Default conversion rates follow the price-to-conversion data on the Research tab; change them.</p>
+    <div class="pgrid" id="prices"></div>
+   </div>
   </section>
 
   <details class="how card">
@@ -644,9 +663,9 @@ const CVRP={low:.8,base:1.2,high:1.8}; /* conversion-rate presets, % of clicks t
 let CPC=3.6,CVR=1.2; /* cost per order = CPC / CVR */
 const cpoBase=()=>CPC/(CVR/100);
 let scen='base';
-let PRICE=750,ATTACH=.9,CHURN=.03;
+let PRICE=750,ATTACH=1,CHURN=.03;
 const CRATE=500,AFF_ORDERS=10,CTV_MEDIA=120000,CPM=19,SHOOT=24000;
-let MEMB=49,COGS=400; /* membership price Sebastian gave on the first call; device cost is our guess until he shares his */
+let MEMB=49,COGS=250; /* membership price Sebastian gave on the first call; device cost and 100% subscribe are sensea's own numbers (Dec 14 feedback) */
 const memb12=()=>MEMB*ATTACH*(1-Math.pow(1-CHURN,12))/CHURN; /* first-year membership revenue per device order */
 const MEDIA=[5000,10000,20000,40000];
 
@@ -835,7 +854,27 @@ function keep(){
  document.querySelectorAll('.v-cpo,#o-cpo').forEach(e=>e.textContent=usd(cpoBase()));
  document.querySelectorAll('.v-m12').forEach(e=>e.textContent=usd(memb12()));
  kcharts(S);
+ prices();
 }
+
+/* ---------- sensea's three pricing models, on the pilot plan (Tier A + paid creator videos) ---------- */
+const PM=[{n:'$99 option',p:99,m:75.99,c:1.5,min:6,note:'6-month membership minimum'},{n:'$499 option',p:499,m:41.99,c:1.0,min:0,note:''},{n:'$999 option',p:999,m:9.99,c:0.7,min:0,note:'$799 second device, $599 after; one per home here'}];
+function prices(){
+ const box=$('#prices');if(!box)return;
+ const r=calc({...PRESET.a,ugc:1}),mo=r.monthly,one=r.oneTime,q=1-CHURN;
+ const f=v=>`<b class="${v<0?'neg':''}">${v<0?'−'+usd(-v):'+'+usd(v)}</b>`;
+ if(!box.dataset.built){box.innerHTML=PM.map((x,i)=>`<div><h4>${x.n}</h4><p class="pn">${x.note}</p><div class="kin">
+  <label>Device<span class="kf">$<input type="number" data-pm="${i}" data-f="p" min="0" step="10" value="${x.p}"></span></label>
+  <label>Membership<span class="kf">$<input type="number" data-pm="${i}" data-f="m" min="0" step="1" value="${x.m}"></span></label>
+  <label>Conversion<span class="kf"><input type="number" data-pm="${i}" data-f="c" min="0.1" step="0.1" value="${x.c}">%</span></label></div><div class="pout" id="pout${i}"></div></div>`).join('');box.dataset.built=1;}
+ PM.forEach((x,i)=>{
+  const cpo=CPC/(Math.max(x.c,.01)/100)*.85,n=r.media/cpo;let cum=0,y1=0;const C=[];
+  for(let k=1;k<=36;k++){const y=k<=12;let act=0;for(let s=1;s<=Math.min(k,12);s++)act+=n*ATTACH*Math.pow(q,Math.max(0,(k-s)-x.min));
+   cum+=(y?n*x.p:0)+act*x.m-(y?n*COGS+mo:0)-(k===1?one:0);C.push(cum);if(k===12)y1=cum;}
+  let pay=null;for(let k=0;k<36;k++){if(C.slice(k).every(v=>v>=0)){pay=k+1;break}}
+  $('#pout'+i).innerHTML=`<div><span>Homes a month</span><b>${num(n)}</b></div><div><span>Year one</span>${f(y1)}</div><div><span>By Feb 2030</span>${f(cum)}</div><div><span>Pays back</span><b>${pay?'Month '+pay+' ('+MON(pay-1)+')':'Not by 2030'}</b></div>`;});
+}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.pm!=null){PM[+t.dataset.pm][t.dataset.f]=+t.value||0;prices();}});
 const KC=[['media','var(--c-media)','Media'],['prod','var(--c-prod)','Production'],['ops','var(--c-ops)','Ad ops (Mason)'],['dev','var(--c-dev)','Making the devices']];
 const KR=[['devRev','var(--c-dsale)','Device sales'],['subs','var(--c-subs)','Subscriptions']];
 let KY={};
