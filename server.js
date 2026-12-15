@@ -165,7 +165,6 @@ function proxyToWordPress(req, res) {
 // Gmail scanners) that fetch the HTML but never run scripts don't trigger it.
 const PROPOSALS = {
   '/f116d58c4b1a394cb2efa98c': 'SNHU Professional Skills proposal',
-  '/4288b5cffd1024eddbd177c5': 'SNHU Professional Skills proposal (revised, FDE launch)',
   '/97366350eb26e9565ff6af0d': 'Pacific Cotton (SWAASA) go-to-market proposal',
   '/f5bbc3a9ee070aa3febc5099': 'sensea US launch proposal',
   '/acbe5ae9854d19f0ba6f6cb3': 'ROAM Luggage creative plan',
