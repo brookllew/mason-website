@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Chicken Growth plan | Mason</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2eee7;--bg2:#e9e3d9;--bg3:#f8f5f0;--ink:#1d1c1a;--mute:#77726a;--line:#d6cfc3;--lime:#a32d5c;--org:#9a6a32}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;font-weight:600}
+em{font-style:italic;color:var(--lime)}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:13px;color:var(--mute)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.logo{font-family:"Playfair Display",serif;font-weight:600;font-size:26px;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--lime);display:inline-block;transform:translateY(5px)}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:36px}
+.lede{max-width:760px;color:#3b3935;font-size:17px;margin:18px 0 0}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,3vw,40px);margin-top:22px}
+.xgrid h3{color:var(--lime);margin-bottom:8px}
+.xgrid p{margin:0 0 12px;color:#3b3935;font-size:16px}
+.steps{padding-left:20px;margin:0;color:#3b3935}.steps li{margin:0 0 10px}.steps b{color:var(--ink)}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input[type=number]{width:100%;background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:16px "DM Sans",sans-serif;min-height:44px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{flex:1;background:var(--bg3);color:var(--ink);border:0;min-height:44px;font:500 14px "DM Sans",sans-serif;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--lime);color:#fff}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,2.4vw,28px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sub td{color:var(--mute);font-size:14px}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+tr.disc td{color:var(--lime)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:24px}
+ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+a{color:var(--lime)}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.bar0{padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.bar0 .top{margin:0;align-items:center}
+.accf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.accf li{background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4}.accf b{display:block;font-size:14px;color:var(--ink)}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:6px}.flow li{background:var(--bg3);border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:6px;padding:8px 10px;font-size:13px}.flow b{font-family:"DM Mono",monospace;font-weight:500;color:var(--lime);margin-right:8px}
+@media(max-width:600px){.accf{grid-template-columns:1fr}}
+.acc-node{border-color:var(--lime)!important;background:#f3e1e8!important;font-weight:600}
+.proofband{padding-top:0}
+.proof{background:var(--bg2);border:2px solid var(--lime);border-radius:16px;padding:clamp(20px,3vw,36px)}
+.ph{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.05;margin:10px 0 22px}.ph em{color:var(--lime)}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.pstats b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1;color:var(--lime)}
+.pstats span{display:block;font-size:14px;color:#3b3935;margin-top:6px}
+.ptab{font-size:16px}.ptab .n{text-align:right;white-space:nowrap}
+@media(max-width:760px){.pstats{grid-template-columns:1fr 1fr}.ptab{font-size:14px}.ptab th,.ptab td{padding:9px 5px}}
+.pteaser{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;background:var(--bg2);border:2px solid var(--lime);border-radius:14px;padding:16px 22px;color:var(--ink);text-decoration:none}.pteaser b{font-family:"Playfair Display",serif;font-weight:400;font-size:44px;line-height:1;color:var(--lime)}.pteaser span:last-child{flex:1;min-width:220px;font-size:15px}.pteaser u{color:var(--lime);text-underline-offset:3px;white-space:nowrap}.pteaser:hover{border-color:var(--ink)}
+.jst{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.psub{font-family:"DM Sans",sans-serif;font-weight:600;font-size:clamp(18px,2vw,24px);line-height:1.3;margin:-8px 0 22px;max-width:900px;color:var(--ink)}
+.tgt{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--lime);background:var(--bg2);border-radius:0 8px 8px 0;font-size:14px;color:var(--ink);max-width:760px}
+.cob{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0}.cob .x{font-size:20px;color:var(--mute)}
+.wm{font-family:"Playfair Display",serif;font-weight:400;font-size:22px;letter-spacing:.3em;color:var(--ink)}
+@media(max-width:600px){.cob{gap:8px}.cob .logo{font-size:21px}.cob .x{font-size:16px}.wm{font-size:16px;letter-spacing:.18em}}
+.steps0{display:flex;gap:6px;flex-wrap:wrap}
+.steps0 a{color:var(--mute);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center;gap:8px}
+.steps0 a span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font:500 12px "DM Mono",monospace}
+.steps0 a[aria-current=step]{color:var(--ink);background:var(--bg2)}
+.steps0 a[aria-current=step] span{background:var(--lime);color:#fff;border-color:var(--lime)}
+.step{display:none}.step.on{display:block}
+.huge{font-size:clamp(36px,6.2vw,72px);line-height:1.04;max-width:1000px;margin-top:14px}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.statrow div{border-top:2px solid var(--lime);padding-top:14px}
+.statrow b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(40px,5vw,56px);line-height:1;white-space:nowrap}
+.statrow span{color:var(--mute);font-size:15px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:36px;background:var(--lime);color:#fff;text-decoration:none;border-radius:12px;padding:clamp(20px,3vw,30px) clamp(22px,3vw,36px);font-family:"Playfair Display",serif;font-size:clamp(24px,3.4vw,40px);line-height:1.1}
+.next span{font-family:"DM Sans",sans-serif;font-size:clamp(36px,5vw,60px);transition:transform .2s}
+.next:hover span{transform:translateX(8px)}
+.back{display:inline-block;margin-top:16px;color:var(--mute);font-size:15px;min-height:44px;padding-top:10px}
+.pillars{display:grid;gap:18px}
+.pillar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,40px);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,36px);align-items:start}
+.pillar .pn{font:500 13px "DM Mono",monospace;color:var(--org)}
+.pillar h2{margin-top:8px}
+.pillar .fig0{font-family:"Playfair Display",serif;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--lime);margin-top:14px;white-space:nowrap}
+.pillar .fig0 small{display:block;font-family:"DM Sans",sans-serif;font-size:15px;color:var(--mute);margin-top:6px;white-space:normal}
+.pillar p{margin:0 0 12px;color:#3b3935}
+.pillar ul{color:#3b3935}
+.s1hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.illo{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;align-content:start}
+.serp{background:#fbf9f5;color:#1b1b1b;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px}
+.serp .q{border:1px solid #d6d1c6;border-radius:20px;padding:8px 14px;margin-bottom:12px;color:#555}
+.serp .sp{font-size:12px;color:#555}.serp .t{color:#1a3fa8;font-size:18px;margin:2px 0}.serp .d{color:#3b3b3b;line-height:1.4}
+.serp .r{padding:8px 0;border-bottom:1px solid #e6e1d8}.serp .r:last-of-type{border-bottom:0}
+.serp .miss{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f3e1e8;color:var(--lime);font-weight:600}
+.serp .o{margin-top:10px;opacity:.45}.serp .o div{height:9px;background:#cfcabd;border-radius:4px;margin:6px 0}
+.stack{display:grid;gap:8px}
+.stack div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.stack div span{font:500 12px "DM Mono",monospace;color:var(--lime);text-align:right}
+.stack .ar{justify-content:center;border:0;background:none;padding:0;color:var(--mute)}
+.ugcstat{text-align:center;margin-top:12px}.ugcstat b{font-family:'Playfair Display',serif;font-size:34px;color:var(--lime);margin-right:4px}.ugcstat span{color:var(--mute);font-size:13px}
+.season3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.season3 div{background:var(--bg2);border-radius:10px;padding:14px;border-top:4px solid var(--line)}
+.season3 div.pk{border-top-color:var(--lime)}
+.season3 b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:22px}
+.season3 span{font:500 11px "DM Mono",monospace;color:var(--org)}
+.season3 p{font-size:13px;color:#55524c;margin:6px 0 0;line-height:1.4}
+@media(max-width:860px){.pillar,.s1hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.season3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.next span{transition:none}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.tcw{position:relative}
+.tc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:14px;width:100%;height:100%;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;transition:border-color .15s,transform .15s}
+.tc:hover{border-color:#c4bcae;transform:translateY(-2px)}
+.tc:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.tcw.reco .tc{border-color:var(--lime);background:#f3e4ea}
+.tc .nm{font-family:"Playfair Display",serif;font-size:34px;line-height:1}
+.tcw.reco .tc .nm{color:var(--lime)}
+.tc .sb{color:var(--mute);font-size:15px;margin-top:4px}
+.rec{font-style:normal;font-family:"DM Mono",monospace;font-size:11px;background:var(--lime);color:#fff;border-radius:4px;padding:2px 6px;margin-left:10px;vertical-align:middle}
+.lede .en{font-family:"Playfair Display",serif;font-size:clamp(44px,4.6vw,60px);line-height:1;color:var(--lime)}.lede .en small{display:block;font-family:"DM Sans",sans-serif;font-size:15px;color:var(--ink);margin-top:6px}
+.lede .cpe{margin-top:10px;font-size:14px;color:var(--mute)}.lede .cpe b{font-family:"Playfair Display",serif;font-weight:400;font-size:26px;margin-right:4px}
+.prw{border-top:1px solid var(--line);padding-top:14px}
+.tc .pr{font-family:"Playfair Display",serif;font-size:clamp(26px,2.6vw,32px);line-height:1}
+.tc .pr small,.rcpt .mo small{font-family:"DM Sans",sans-serif;font-size:15px;color:var(--mute)}
+.ot{font-size:14px;color:var(--mute);margin-top:6px}.ot b{color:var(--ink);font-weight:500}
+.tc .go{margin-top:auto;color:var(--lime);font-weight:500}
+.peek{display:none;position:absolute;left:0;right:0;top:calc(100% - 8px);z-index:30;background:var(--bg3);border:1px solid #c4bcae;border-radius:12px;padding:14px 16px;box-shadow:0 18px 40px #1d1c1a26;font-size:14px;pointer-events:none}
+.peek ul{list-style:none;padding:0;margin:0}.peek li{display:flex;gap:8px;margin:3px 0}
+.peek li i{font-style:normal;width:14px;flex:none;color:var(--lime)}
+.peek li.no{color:#aaa397}.peek li.no i{color:#aaa397}
+.peek p{margin:8px 0 0;color:var(--mute);font-size:13px}
+@media(hover:hover) and (min-width:861px){.tcw:hover .peek{display:block}}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+dialog.md{width:min(1240px,96vw);max-width:none;max-height:94vh;margin:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog.md[open]{display:flex;flex-direction:column}
+dialog.md::backdrop{background:#1d1c1ab3}
+body:has(dialog[open]){overflow:hidden}
+.md-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.md-hd h2{font-size:26px;margin-right:auto}
+.md-hd .seg{min-width:min(330px,100%)}
+.x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:8px;font-size:26px;color:var(--mute)}
+.x:hover{background:var(--bg3);color:var(--ink)}.x:focus-visible{outline:2px solid var(--lime)}
+.md-sc{overflow-y:auto;flex:1}
+.md-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:20px}
+.grp{margin:6px 0 12px}
+.grp h3{font-family:"DM Mono",monospace;font-weight:500;font-size:13px;color:var(--org);letter-spacing:.06em;text-transform:uppercase;margin:18px 0 10px;line-height:20px}
+.grp:first-child h3{margin-top:0}
+@media(min-width:961px){.rcpt{margin-top:36px}}
+.el{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg2);margin-bottom:12px;transition:opacity .2s}
+.el .eh{display:flex;gap:12px;align-items:flex-start}
+.el .eh input{width:22px;height:22px;accent-color:var(--lime);margin:3px 0 0;flex:none;cursor:pointer}
+.el .eh label{cursor:pointer;color:var(--ink);font-size:inherit;margin:0}
+.el .t{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.el .p{display:block;font:500 13px "DM Mono",monospace;color:var(--lime);margin-top:4px}
+.el .d{color:#3b3935;font-size:15px;margin:10px 0 0}
+.el .every{font:500 11px "DM Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:3px 6px;flex:none;margin-top:2px;margin-left:auto}
+.ni{display:none;font:500 12px "DM Mono",monospace;background:var(--org);color:#fff;border-radius:4px;padding:3px 8px;margin-top:10px;width:max-content}
+.el.off{background:var(--bg)}
+.el.off .t{color:var(--mute)}.el.off .p{color:#aaa397}.el.off .d{color:var(--mute)}
+.el.off .ni{display:block}
+.el.off .ex{filter:grayscale(1);opacity:.5}
+.el.dis .eh input{cursor:not-allowed}
+.need{display:inline-block;font:500 11px "DM Mono",monospace;color:var(--org);border:1px dashed var(--org);border-radius:4px;padding:2px 6px;margin-top:8px}
+.ex figure{margin:0}
+.ex figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.film{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;display:block}
+.phases{list-style:none;counter-reset:ph;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.phases li{counter-increment:ph;background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0;font-size:12px;color:#55524c;line-height:1.35}
+.phases li b{display:block;font-size:13px;color:var(--ink)}
+.phases li b:before{content:counter(ph) ". ";color:var(--lime);font-family:"DM Mono",monospace}
+.medsel{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.medsel button{background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 12px;font:500 14px "DM Sans",sans-serif;cursor:pointer}
+.medsel button[aria-pressed=true]{background:var(--lime);color:#fff;border-color:var(--lime)}
+.rcpt{position:sticky;top:0;align-self:start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.rcpt .lb{font:500 12px "DM Mono",monospace;color:var(--mute)}
+.rcpt .lede{margin-top:8px}.rcpt .prw{margin-top:14px}
+.rcpt .mo{font-family:"Playfair Display",serif;font-size:30px;line-height:1;color:var(--ink)}
+.rcpt table{font-size:13px}.rcpt td{padding:6px 4px}
+.rcpt .rs{all:unset;cursor:pointer;color:var(--mute);font-size:14px;text-decoration:underline;margin-top:12px;display:inline-block;min-height:24px}
+.rcpt .bandn{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--lime)}
+.share{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.share .send{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;background:var(--lime);color:#fff;font-weight:600;text-decoration:none;text-align:center;padding:0 14px}
+.share .copy{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink);text-align:center}
+.share .copy:hover{background:var(--bg3)}.share .hint{margin:0;font-size:12px}
+@media(max-width:960px){.share{grid-template-columns:1fr 1fr}.share .hint{display:none}}
+details.how{margin-top:32px}
+details.how summary{cursor:pointer;font-family:"Playfair Display",serif;font-size:24px;min-height:44px;display:flex;align-items:center}
+@media(max-width:960px){
+ .md-body{grid-template-columns:minmax(0,1fr);padding:14px}
+ .rcpt{position:sticky;top:auto;bottom:0;order:2;border-radius:12px 12px 0 0;padding:14px 16px;box-shadow:0 -10px 30px #1d1c1a26;z-index:3;margin-top:0}
+ .rcpt .lede{margin-top:0}.rcpt .lede .en{font-size:30px}.rcpt .lede .en small{display:inline;font-size:13px;margin:0 0 0 6px}.rcpt .lede .cpe{margin-top:4px;font-size:12px}.rcpt .lede .cpe b{font-size:18px}.rcpt .prw{margin-top:8px;padding-top:8px}.rcpt .mo{font-size:20px}.rcpt .det,.rcpt .lb{display:none}
+ .el{grid-template-columns:minmax(0,1fr);padding:14px}
+ dialog.md{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}
+ .md-hd{padding:10px 14px}.md-hd h2{font-size:22px}
+}
+.crv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start}
+.v45{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#000;display:block}
+.v916{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000;display:block}
+.rep{width:100%;display:block;border-radius:8px}
+.ban{width:100%;border-radius:6px;display:block}
+@media(max-width:600px){.crv{grid-template-columns:minmax(0,1fr)}}
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
+.arch div{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:14px}
+.arch b{display:block}.arch span{font:500 11px "DM Mono",monospace;color:var(--org)}.arch p{font-size:13px;color:#55524c;margin:6px 0 0;line-height:1.4}
+.roster{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.roster span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--bg3)}
+.econ{margin-top:36px}
+.econ h2{margin-bottom:6px}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.inputs small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.inwrap{position:relative}.inwrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mute)}.inwrap input{padding-left:24px}
+.inwrap.pct i{left:auto;right:12px}.inwrap.pct input{padding-left:12px;padding-right:28px}
+@media(max-width:860px){.inputs{grid-template-columns:1fr}}
+.etab td.n b{font-weight:700}
+.etab .neg{color:var(--org)}
+.etab .pos{color:var(--lime)}
+.etab th.n{font-size:14px;color:var(--ink);font-weight:600}
+.lessons{list-style:none;counter-reset:ls;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.lessons li{counter-increment:ls;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0;font-size:15px;color:#3b3935}
+.lessons li b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:21px;line-height:1.2;color:var(--ink);margin-bottom:6px}
+.lessons li b:before{content:counter(ls) ". ";color:var(--lime)}
+.inc2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inc2 div{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}.inc2 b{display:block;font-size:14px;margin-bottom:4px}.inc2 ul{margin:0;padding-left:18px}.inc2 .no b{color:var(--org)}
+@media(max-width:600px){.inc2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar0 band"><div class="wrap top">
+ <div class="cob"><div class="logo">MASON<i aria-hidden="true"></i></div><span class="x" aria-hidden="true">×</span><span class="wm">LITTLE CHICKEN</span></div>
+ <nav class="steps0" aria-label="Sections">
+  <a href="#problem" data-step="1" aria-current="step"><span>1</span> Where you are</a>
+  <a href="#research" data-step="r" aria-current="false"><span>2</span> Research</a>
+  <a href="#pillars" data-step="2" aria-current="false"><span>3</span> Three pillars</a>
+  <a href="#tiers" data-step="3" aria-current="false"><span>4</span> Three ways to grow</a>
+ </nav>
+</div></div>
+
+<!-- ============ TAB 1 · WHERE YOU ARE ============ -->
+<section class="step on" id="s1" aria-labelledby="h1a">
+ <div class="band"><div class="wrap">
+  <div class="s1hero">
+   <div>
+    <p class="mono">Little Chicken · Growth plan, December 2026</p>
+    <h1 id="h1a" class="huge">One team on every channel, <em>ready before back‑to‑school</em></h1>
+    <p class="lede">For nearly five years Little Chicken has sold personalized kids’ backpacks, denim jackets and gifts from New Jersey: more than 10,000 jackets, and a back-to-school line that sold out last year. Inventory has doubled for 2027, and the season opens in late May. In early December a lowered ad budget went unnoticed, and sales fell about 40% in the year’s biggest week. What’s missing is one team watching every channel every day, video made for how Meta now works, and a place in the answers parents get from Google and AI.</p>
+   </div>
+   <figure class="illo" aria-label="Illustration: a parent's search for a personalized backpack, without Little Chicken in the results" style="margin:0">
+    <div class="serp">
+     <div class="q">best personalized kids backpack for school</div>
+     <div class="r"><div class="sp">potterybarnkids.com</div><div class="t">Personalized backpacks for kids</div></div>
+     <div class="r"><div class="sp">landsend.com</div><div class="t">Personalized school backpacks</div></div>
+     <div class="r"><div class="sp">minted.com</div><div class="t">Canvas backpacks with name tags</div></div>
+     <div class="r"><div class="sp">Parenting sites</div><div class="t">The best backpacks for kids</div></div>
+     <div class="miss">Little Chicken isn’t in these results. AI assistants draw their answers from these same pages.</div>
+    </div>
+    <p class="hint" style="margin:0">One web search on December 15, 2026, shown as an illustration, not a full audit.</p>
+   </figure>
+  </div>
+ </div></div>
+ <div class="band proofband"><div class="wrap">
+  <a class="pteaser" href="#research"><span class="mono">From our own accounts</span><b>~3.1×</b><span>A global design brand we run, the account closest to your average order, returned about 3.1× its ad spend this November. That number, not an industry average, is where every plan here starts. <u>See the research →</u></span></a>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="statrow">
+   <div><b>~5 years</b><span>selling online; family-owned and personalized in New Jersey</span></div>
+   <div><b>10,000+</b><span>denim jackets sold, with custom backpacks recognized by Forbes</span></div>
+   <div><b>Sold out</b><span>back-to-school last year; inventory doubled for 2027</span></div>
+   <div><b>$2.5K</b><span>a week on Google at peak; Meta below that, with static ads only</span></div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+   <div class="card"><h3>What you told us</h3><ul>
+    <li>You want a new partner running Google, Meta and email from January 1.</li>
+    <li>One team across search, social, email and creative, so every channel works from the same plan.</li>
+    <li>Back-to-school is your number one category, and it opens in late May.</li>
+    <li>Between seasons, Little Chicken should be the go-to gifting destination, with women’s totes coming soon.</li>
+   </ul></div>
+   <div class="card"><h3>What’s already in place</h3><ul>
+    <li>Google, Meta and Klaviyo, run by your current agency, with remarketing through Klaviyo.</li>
+    <li>Static ads only; Google carries most of the budget.</li>
+    <li>A Shopify store, a 20% email sign-up offer, and press from Forbes and Food Network.</li>
+   </ul></div>
+   <div class="card"><h3>What success looks like</h3><ul>
+    <li>A dropped budget is caught the same day, not weeks later.</li>
+    <li>A well-oiled machine by the late-May launch.</li>
+    <li>Steady gifting sales from January to April.</li>
+    <li>Showing up when parents search, on Google and in AI answers, next to Pottery Barn Kids.</li>
+   </ul></div>
+  </div>
+  <a class="next" href="#research">Next: what a brand like yours actually gets <span aria-hidden="true">→</span></a>
+ </div></div>
+</section>
+
+<!-- ============ TAB 2 · RESEARCH ============ -->
+<section class="step" id="sr" aria-labelledby="hproof">
+ <div class="band"><div class="wrap">
+  <div class="proof">
+   <p class="mono">From Mason’s own client accounts · Meta and Google, 2025–2026 · figures rounded · comparison accounts not named</p>
+   <h1 id="hproof" class="ph">We’ve done this exact thing. <em>Here’s what it really costs.</em></h1>
+   <h2 class="psub">The closest matches: a women’s designer boutique we run today at about the budget in this plan, and a global design brand whose average order is nearest to yours.</h2>
+   <div class="pstats">
+    <div><b>~3.9×</b><span>return on ad spend for the boutique through November</span></div>
+    <div><b>~$15K</b><span>its monthly ad spend: the budget in this plan</span></div>
+    <div><b>~$48</b><span>ad cost per order for the design brand, at a $150 average order</span></div>
+    <div><b>~2.3×</b><span>cheaper per order to bring a visitor back than to find a new one</span></div>
+   </div>
+   <div class="scroll"><table class="ptab"><thead><tr><th>Mason retail accounts</th><th class="n">Ad spend a month</th><th class="n">Orders a month</th><th class="n">Ad cost per order</th><th class="n">Average order</th><th class="n">Return</th></tr></thead><tbody>
+    <tr><td>A women’s designer boutique, November 2026, the closest match to you on budget</td><td class="n">~$15K</td><td class="n">~87</td><td class="n">~$170</td><td class="n">~$665</td><td class="n">3.9×</td></tr>
+    <tr><td>A global design brand, November 2026, the closest on average order</td><td class="n">~$214K</td><td class="n">~4,500</td><td class="n">~$48</td><td class="n">~$150</td><td class="n">3.1×</td></tr>
+    <tr><td>A Savile Row tailoring house, July 2025–January 2026 (Meta only)</td><td class="n">~$11K</td><td class="n">~23</td><td class="n">~$480</td><td class="n">~$1,150</td><td class="n">2.4×</td></tr>
+   </tbody></table></div>
+   <p class="hint" style="margin-top:12px">From Mason’s own reporting in Accipiter, rounded. None of these is a kids’ brand: they set the starting targets, and your own account history replaces them after the January audit. Remarketing figure from the tailoring house: about $260 per order bringing visitors back, against about $590 for new audiences.</p>
+  </div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <p class="mono">What these accounts taught us, and what it means for Little Chicken</p>
+  <h2>Six things we know before you spend a dollar</h2>
+  <ol class="lessons">
+   <li><b>Return holds when someone watches every day.</b>The boutique ran near 4× through its holiday weeks with daily pacing. Your December shows what happens when nobody does, so guardrails come first.</li>
+   <li><b>Bringing people back costs less than finding them.</b>Remarketing was about 2.3× cheaper per order. For you, last year’s back-to-school buyers and this winter’s gift-givers are the cheapest orders you’ll get.</li>
+   <li><b>Rebuilt Shopping categories sell more.</b>For Dagne Dover, a bags and backpacks brand we’ve run for nine years, purchases rose 156% in the Google Shopping categories we rebuilt. Your backpacks, lunch boxes and jackets get the same treatment in January.</li>
+   <li><b>A lower average order needs a cheaper order.</b>The design brand made it work at about $48 per order on a $150 average. At your prices, Shopping ads and video are how orders stay cheap enough.</li>
+   <li><b>One shoot day can fill a season.</b>Our launch shoot for Bethge gave about 50 ads from a single day, and they drove about 190% more conversions than catalog ads in the first 15 days.</li>
+   <li><b>Organic grows on rebuilt pages.</b>A personal-care brand saw about 34% more visits to the pages we rebuilt and about 46% more organic revenue. Gifting and back-to-school pages are where we’d start for you.</li>
+  </ol>
+  <p class="mono" style="margin-top:26px">Also in the Mason portfolio</p>
+  <div class="roster"><span>Risewell</span><span>Caitlyn Minimalist</span><span>ROAM</span><span>Wander Beauty</span><span>Fig.1</span><span>Bennett Winch</span><span>Culinary Institute of America</span></div>
+  <a class="next" href="#pillars">Next: how we’d grow it <span aria-hidden="true">→</span></a>
+  <a class="back" href="#problem">← Back</a>
+ </div></div>
+</section>
+
+<!-- ============ TAB 3 · THREE PILLARS ============ -->
+<section class="step" id="s2" aria-labelledby="h2a">
+ <div class="band"><div class="wrap">
+  <p class="mono">The plan in three pillars · targets shown for Tier B, base case</p>
+  <h1 id="h2a" class="huge">Guardrails first, <em>then grow into back‑to‑school</em></h1>
+  <p class="lede">Every target below comes from the same model as the pricing on the next page, built on the return on ad spend of comparable Mason accounts and an estimated average order. Change an assumption there and these numbers change with it.</p>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap pillars" id="pillars-list"></div>
+  <div class="wrap"><a class="next" href="#tiers">Next: three ways to grow <span aria-hidden="true">→</span></a>
+  <a class="back" href="#research">← Back</a></div>
+ </div>
+</section>
+
+<!-- ============ TAB 4 · THREE WAYS TO GROW ============ -->
+<div class="step" id="s3">
+ <main class="band"><div class="wrap">
+  <p class="mono">Three ways to grow · open any one to see everything in it</p>
+  <h1 class="huge" id="h3a">Three ways to grow <em>Little Chicken</em></h1>
+  <p class="lede jst">Tier A is the smallest thing that works: Google and Meta run with daily guardrails, new ads every month, email and SMS, and the SEO and AI search foundation. Tier B is what it looks like to do more, adding creator videos and AI search visibility tracked every day. Tier C is what it takes to do this big, adding creators who earn on what they sell and a back-to-school shoot. All three start from the same $15K a month of ad spend. Open a tier to see every piece. Uncheck what you don’t want, add what you do, and the price and targets update as you go.</p>
+  <p class="tgt jst">Every target on this page is a target, not a guarantee. It’s built from comparable Mason accounts’ return on ad spend, plus the repeat orders email drives and the organic sales SEO adds, using estimates that your own numbers replace after the January audit. We’ll report against it every month.</p>
+  <div class="cards" id="cards"></div>
+
+  <section class="econ card" aria-labelledby="h-econ">
+   <h2 id="h-econ">What each plan returns in year one</h2>
+   <p class="hint" style="margin-top:0">Every box is editable. Type your own numbers and the whole page updates.</p>
+   <div class="inputs" id="inputs"></div>
+   <div class="seg" id="scen" role="group" aria-label="Scenario: return on ad spend" style="max-width:560px"></div>
+   <p class="hint" id="cpo-line"></p>
+   <div class="scroll" style="margin-top:14px"><table class="etab" id="econ"></table></div>
+   <p class="hint" id="econ-note"></p>
+  </section>
+
+  <details class="how card">
+   <summary>How we set these targets</summary>
+   <div class="xgrid">
+    <div>
+     <h3>The chain, one month at a time</h3>
+     <ol class="steps">
+      <li><b>Ads.</b> About $15K a month to Google and Meta, divided by the cost per order: your average order over the return on ad spend (an $80 order at 3.1× costs about $26). Creator videos lower that by about 15%, and the affiliate program adds about four orders a month.</li>
+      <li><b>Email and SMS.</b> A share of the customers the ads bring in order again within the year (15% to start, our estimate).</li>
+      <li><b>SEO and AI search.</b> Your organic search sales today grow by about 20% at full ramp (60% of that without AI search visibility), ramping over the first six months.</li>
+      <li><b>Year one.</b> All of those sales over everything spent on marketing gives the MER; take away the cost of the product for what’s left.</li>
+     </ol>
+    </div>
+    <div>
+     <h3>Why MER, not just return on ad spend</h3>
+     <p>Ads are only part of this plan. Email turns ad customers into repeat buyers, SEO and AI search add sales that cost nothing per click, and video makes every ad dollar work harder. MER (marketing efficiency ratio) counts all of it: every sale the plan drives over everything spent on marketing. We still report return on ad spend every month, so you can see which channel moved.</p>
+     <p>Base (3.1×) is a global design brand, the Mason account closest to your average order. Strong (3.9×) is a boutique we run at about this budget, in its November holiday month and at a much larger average order, so treat it as upside. Cautious (2.4×) is a tailoring house on Meta alone. Your own Google and Meta history replaces all three after the January audit. Not counted: sales you already make today, the back-to-school peak, returns, card fees and taxes.</p>
+    </div>
+   </div>
+  </details>
+  <a class="back" href="#pillars">← Back to the pillars</a>
+ </div></main>
+</div>
+
+<dialog class="md" id="md" aria-labelledby="md-t">
+ <div class="md-hd">
+  <h2 id="md-t">Tier B</h2>
+  <div class="seg" id="md-seg" role="group" aria-label="Start from tier">
+   <button data-t="a">Start from A</button><button data-t="b">Start from B</button><button data-t="c">Start from C</button>
+  </div>
+  <button class="x" id="md-x" aria-label="Close">×</button>
+ </div>
+ <div class="md-sc"><div class="md-body">
+  <div id="menu"></div>
+  <aside class="rcpt" id="rcpt" aria-live="polite"></aside>
+ </div></div>
+</dialog>
+
+<footer class="band"><div class="wrap">Mason Interactive · 20 Jay Street, Suite 1115, Brooklyn, NY · Prepared for Little Chicken, December 2026.</div></footer>
+
+<!-- mason-sow:start (shared Generate SoW module v1.0; pasted into every page, keep identical across Project files) -->
+<script>
+/* mason-sow.js — "Generate SoW" for Mason Interactive Project files. Version 1.0, Dec 2026.
+
+   What it does
+   - Adds a "Generate SoW" button that only Mason staff can see (clients never see it).
+   - Opens a review form: legal name, SoW number, date, intro sentences, fee basis, line items.
+   - Builds the Qwilr API request from Mason's saved blocks and sends it to the Make webhook.
+   - Make creates an unpublished Qwilr draft and sends back its ID; the form links to it.
+
+   How a Project file uses it (see README):
+     1. Include this file BEFORE the page's own script.
+     2. MasonSOW.register(function (tierKey) { return { ...selection... }; });
+     3. Put MasonSOW.buttonHTML(tierKey) wherever the button should appear (e.g. the receipt).
+
+   Turning it on for a Mason browser (once per browser):
+     Open any Project file with ?sow-setup at the end of the address, and paste the
+     Make webhook address and the team key. Nothing secret is stored in the page itself.
+*/
+(function () {
+  'use strict';
+
+  /* ---------------- Qwilr saved blocks (from qwilr-sow-block-map.json) ---------------- */
+  var BLOCKS = {
+    cover: 'JflZKhMZXJhCWtx_I-JMzeIXIPIVqg',
+    intro: 'q4dnBEj1gOP5x_omZwmPR-BZIX3low',
+    background: 'JvXMGXe14BSwI9PcuTX5Cu-LMCAwgA',
+    testimonial: 'l55_ocMLZ63uHfmaejxacBkxLzLaJQ',
+    exhibit: 'MUScG98-ynPSAEWnKA6-g7DJGZxHRA',
+    terms_hourly: 'uY2Ig1J2XD6DddFdmV5V4iynNBn6SA',
+    terms_creator: '5xFMV-SxIMd1772E9cep2oq3d27MCQ',
+    terms_film_ctv: 'HV1ZyHO0P83E8MCMBG8Kk2a8nHCStw',
+    terms_events: '5kLK-rQ3_IfG-54VwVWHU93XaiDVhg',
+    master_terms: 'Cmmcz76mTUzBx7VwMGU0JeBn7HlGNA',
+    accept: 'P9lz40IbkmgTMfALnldEF3jXeP2EOw',
+    footer: 'IWiIVczxHuNHTvAXy2lXZpwd_FcUSg'
+  };
+  var TERMS = [
+    ['hourly', 'terms_hourly', 'Hourly engagement'],
+    ['creator', 'terms_creator', 'Creator content and affiliate'],
+    ['film_ctv', 'terms_film_ctv', 'Commercial production and connected TV'],
+    ['events', 'terms_events', 'Events and trunk shows']
+  ];
+  var LS = 'mason-sow-config';
+  var VERSION = '1.0';
+
+  /* ---------------- helpers ---------------- */
+  function cfg() { try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { return null; } }
+  function saveCfg(c) { try { localStorage.setItem(LS, JSON.stringify(c)); return true; } catch (e) { return false; } }
+  function enabled() { var c = cfg(); return !!(c && c.webhook && c.key); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function money(n) { var neg = n < 0; n = Math.abs(n); var s = '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); return neg ? '−' + s : s; }
+  function today() { return new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
+  function lineTotal(l) { var gross = (+l.unit_price || 0) * (l.quantity == null ? 1 : +l.quantity); return gross * (1 - (+l.discount_pct || 0) / 100); }
+
+  /* ---------------- the selection contract ----------------
+     A Project file's register() callback returns:
+     {
+       project: 'client-slug',                     // short id, used in metadata
+       company_name: 'Client name',                // default; rep confirms the legal name
+       tier_label: 'Tier B',                      // what the client picked
+       intro: { business_goals, services_summary, channels },
+       fee_basis: 'the greater of $5,000 or 5% of monthly media spend',
+       ad_spend: [ { description, monthly } ],    // media budgets; rep chooses in or out of the total
+       sections: [ { title, lines: [
+           { description, unit_price, quantity, unit_label, discount_pct }   // a priced line
+         | { text }                                                            // a text-only line
+       ] } ],
+       terms: ['hourly','creator','film_ctv','events'],   // which extra terms blocks apply
+       testimonial: true                                    // include the testimonial block
+     }
+  */
+  function validate(sel) {
+    var p = [];
+    if (!sel || typeof sel !== 'object') return ['The page did not return a selection.'];
+    if (!sel.company_name) p.push('Company name is missing.');
+    if (!sel.sections || !sel.sections.length) p.push('There are no line items.');
+    (sel.sections || []).forEach(function (s) {
+      (s.lines || []).forEach(function (l) {
+        if (l.text == null && !(+l.unit_price >= 0)) p.push('A line in "' + s.title + '" has no price.');
+      });
+    });
+    (sel.terms || []).forEach(function (t) { if (!TERMS.some(function (x) { return x[0] === t; })) p.push('Unknown terms block: ' + t); });
+    return p;
+  }
+
+  /* Build the Qwilr request body from a selection plus the rep's review answers. */
+  function buildPayload(sel, f) {
+    var sections = sel.sections.map(function (s) { return { title: s.title, lines: s.lines.slice() }; });
+    var media = sel.ad_spend || [];
+    if (media.length && sections.length) {
+      var mLines = media.map(function (a) {
+        return f.adInTotal
+          ? { description: a.description, unit_price: a.monthly, quantity: 1, unit_label: 'per month' }
+          : { text: a.description + ': ' + money(a.monthly) + ' a month, billed separately and not included in the total' };
+      });
+      sections[0].lines = mLines.concat(sections[0].lines);
+    }
+    var quoteSections = sections.filter(function (s) { return s.lines.length; }).map(function (s) {
+      return {
+        description: s.title,
+        settings: { selected: true },
+        lineItems: s.lines.map(function (l) {
+          if (l.text != null) return { type: 'text', description: String(l.text) };
+          var li = { type: 'fixedCost', description: String(l.description), unitPrice: Math.round(+l.unit_price * 100) / 100, quantity: l.quantity == null ? 1 : +l.quantity, unitLabel: l.unit_label || '' };
+          if (+l.discount_pct) li.lineItemDiscount = [{ type: 'percentage', amount: +l.discount_pct }];
+          return li;
+        })
+      };
+    });
+    var blocks = [{ id: BLOCKS.cover }, { id: BLOCKS.intro }, { id: BLOCKS.background }];
+    if (f.testimonial) blocks.push({ id: BLOCKS.testimonial });
+    blocks.push({ id: BLOCKS.exhibit, quoteSections: quoteSections });
+    TERMS.forEach(function (t) { if ((sel.terms || []).indexOf(t[0]) > -1) blocks.push({ id: BLOCKS[t[1]] }); });
+    blocks.push({ id: BLOCKS.master_terms }, { id: BLOCKS.accept }, { id: BLOCKS.footer });
+    return {
+      name: f.company_name + ' | SoW ' + f.sow_number + ' | Mason Interactive',
+      published: false,
+      substitutions: {
+        company_name: f.company_name,
+        sow_number: String(f.sow_number),
+        sow_create_date: f.sow_create_date,
+        business_goals: f.business_goals,
+        services_summary: f.services_summary,
+        channels: f.channels,
+        fee_basis: f.fee_basis
+      },
+      blocks: blocks,
+      metadata: { project: String(sel.project || ''), tier: String(sel.tier_label || ''), generated_by: String(f.generated_by || ''), source: 'mason-sow ' + VERSION }
+    };
+  }
+
+  function totals(payload) {
+    var ex = payload.blocks.filter(function (b) { return b.quoteSections; })[0];
+    return ex.quoteSections.map(function (s) {
+      var sum = 0;
+      s.lineItems.forEach(function (l) {
+        if (l.type !== 'fixedCost') return;
+        var d = l.lineItemDiscount ? l.lineItemDiscount[0].amount : 0;
+        sum += l.unitPrice * l.quantity * (1 - d / 100);
+      });
+      return { title: s.description, total: Math.round(sum * 100) / 100 };
+    });
+  }
+
+  /* ---------------- UI ---------------- */
+  var CSS = '.msow-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px dashed #1d1c1a;border-radius:8px;font:600 14px system-ui,sans-serif;color:#1d1c1a;background:#fff8;text-align:center;padding:0 12px}' +
+    '.msow-btn:hover{background:#fff}.msow-btn:focus-visible{outline:2px solid #1d1c1a;outline-offset:2px}.msow-btn small{font-weight:400;opacity:.65}' +
+    'dialog.msow{width:min(760px,96vw);max-height:92vh;padding:0;border:0;border-radius:14px;background:#fff;color:#1d1c1a;font:15px/1.45 system-ui,sans-serif;box-shadow:0 24px 60px #0004}' +
+    'dialog.msow::backdrop{background:#1d1c1ab3}dialog.msow[open]{display:flex;flex-direction:column}' +
+    '.msow-hd{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #e5e1d8}.msow-hd h2{margin:0;font:600 19px system-ui,sans-serif;flex:1}' +
+    '.msow-x{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;font-size:22px}.msow-x:hover{background:#f2eee7}' +
+    '.msow-bd{overflow:auto;padding:16px 20px;display:grid;gap:14px}.msow-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}' +
+    '.msow label{display:block;font-size:13px;color:#5f5a52;margin:0 0 4px}.msow input[type=text],.msow textarea{width:100%;box-sizing:border-box;border:1px solid #d6cfc3;border-radius:6px;padding:8px 10px;font:15px system-ui,sans-serif;background:#fff;color:#1d1c1a}' +
+    '.msow textarea{min-height:44px;resize:vertical}.msow .req{color:#b3261e}.msow .hint{font-size:12px;color:#77726a;margin-top:3px}' +
+    '.msow-chk{display:flex;gap:8px;align-items:flex-start;font-size:14px}.msow-chk input{margin-top:3px}' +
+    '.msow table{width:100%;border-collapse:collapse;font-size:13px}.msow th,.msow td{text-align:left;padding:6px 4px;border-bottom:1px solid #eee;vertical-align:top}.msow td.n,.msow th.n{text-align:right;white-space:nowrap}' +
+    '.msow .sec td{font-weight:600;background:#f7f5f0}.msow .txt td{color:#5f5a52;font-style:italic}.msow .tot td{font-weight:700}' +
+    '.msow-ft{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 20px;border-top:1px solid #e5e1d8}' +
+    '.msow-go{all:unset;cursor:pointer;background:#1d1c1a;color:#fff;border-radius:8px;padding:10px 16px;font-weight:600}.msow-go[disabled]{opacity:.5;cursor:wait}' +
+    '.msow-sec{all:unset;cursor:pointer;border:1px solid #d6cfc3;border-radius:8px;padding:9px 14px}' +
+    '.msow-msg{padding:10px 12px;border-radius:8px;font-size:14px}.msow-msg.ok{background:#e7f4ea}.msow-msg.err{background:#fde8e6}.msow-msg.warn{background:#fff4dc}' +
+    '@media(max-width:640px){.msow-row{grid-template-columns:1fr}}';
+
+  function injectCSS() {
+    if (document.getElementById('msow-css')) return;
+    var st = document.createElement('style'); st.id = 'msow-css'; st.textContent = CSS; document.head.appendChild(st);
+  }
+
+  function dialog(html) {
+    injectCSS();
+    var d = document.createElement('dialog');
+    d.className = 'msow';
+    d.innerHTML = html;
+    document.body.appendChild(d);
+    d.addEventListener('close', function () { d.remove(); });
+    d.addEventListener('click', function (e) { if (e.target.closest('[data-msow-close]')) d.close(); });
+    d.showModal();
+    return d;
+  }
+
+  var getSel = null;
+
+  function buttonHTML(tierKey) {
+    if (!enabled()) return '';
+    return '<button type="button" class="msow-btn" data-mason-sow="' + esc(tierKey) + '">Generate SoW <small>Mason only</small></button>';
+  }
+
+  /* ---- setup form (?sow-setup) ---- */
+  function openSetup() {
+    var c = cfg() || {};
+    var d = dialog(
+      '<div class="msow-hd"><h2>Turn on Generate SoW in this browser</h2><button class="msow-x" data-msow-close aria-label="Close">×</button></div>' +
+      '<form class="msow-bd" method="dialog">' +
+      '<p style="margin:0">Only Mason staff should do this. It saves the settings in this browser only; the Project files themselves contain nothing secret, and clients never see the button.</p>' +
+      '<div><label for="msow-wh">Make webhook address <span class="req">*</span></label><input type="text" id="msow-wh" value="' + esc(c.webhook) + '" placeholder="https://hook.us1.make.com/…"></div>' +
+      '<div><label for="msow-key">Team key <span class="req">*</span></label><input type="text" id="msow-key" value="' + esc(c.key) + '" autocomplete="off"><div class="hint">The shared phrase the Make scenario checks before creating anything.</div></div>' +
+      '<div><label for="msow-me">Your name</label><input type="text" id="msow-me" value="' + esc(c.name) + '"><div class="hint">Saved on each draft so the team knows who generated it.</div></div>' +
+      '<div class="msow-msg" id="msow-setup-msg" hidden></div></form>' +
+      '<div class="msow-ft">' + (c.webhook ? '<button class="msow-sec" id="msow-off">Turn off in this browser</button>' : '') +
+      '<button class="msow-sec" data-msow-close>Cancel</button><button class="msow-go" id="msow-save">Save</button></div>');
+    d.querySelector('#msow-save').addEventListener('click', function () {
+      var wh = d.querySelector('#msow-wh').value.trim(), key = d.querySelector('#msow-key').value.trim(), me = d.querySelector('#msow-me').value.trim();
+      var m = d.querySelector('#msow-setup-msg');
+      if (!/^https:\/\/hook\.[a-z0-9.]*make\.com\//i.test(wh) || !key) { m.hidden = false; m.className = 'msow-msg err'; m.textContent = 'Enter a Make webhook address (https://hook…make.com/…) and the team key.'; return; }
+      saveCfg({ webhook: wh, key: key, name: me });
+      m.hidden = false; m.className = 'msow-msg ok'; m.textContent = 'Saved. Reloading so the button appears…';
+      setTimeout(function () { location.href = location.href.replace(/([?&])sow-setup(=[^&#]*)?&?/, '$1').replace(/[?&](#|$)/, '$1'); }, 700);
+    });
+    var off = d.querySelector('#msow-off');
+    if (off) off.addEventListener('click', function () { try { localStorage.removeItem(LS); } catch (e) {} location.reload(); });
+  }
+
+  /* ---- review form ---- */
+  function openReview(tierKey) {
+    if (!getSel) { alert('This Project file has not been connected to Generate SoW yet.'); return; }
+    var sel;
+    try { sel = getSel(tierKey); } catch (e) { alert('Could not read the selections on this page: ' + e.message); return; }
+    var probs = validate(sel);
+    var c = cfg() || {};
+    var intro = sel.intro || {};
+    var hasAd = (sel.ad_spend || []).length > 0;
+
+    var d = dialog(
+      '<div class="msow-hd"><h2>Generate SoW · ' + esc(sel.tier_label || '') + '</h2><button class="msow-x" data-msow-close aria-label="Close">×</button></div>' +
+      '<div class="msow-bd">' +
+      (probs.length ? '<div class="msow-msg err">' + probs.map(esc).join('<br>') + '</div>' : '') +
+      '<div class="msow-row">' +
+      '<div><label for="msow-co">Client legal name <span class="req">*</span></label><input type="text" id="msow-co" value="' + esc(sel.company_name) + '"><div class="hint">As it should appear in the contract.</div></div>' +
+      '<div><label for="msow-num">SoW number <span class="req">*</span></label><input type="text" id="msow-num" placeholder="e.g. 7286"><div class="hint">Next number from the SoW tracking sheet.</div></div>' +
+      '<div><label for="msow-date">SoW date</label><input type="text" id="msow-date" value="' + esc(today()) + '"></div></div>' +
+      '<div><label for="msow-goals">Business goals (intro letter)</label><textarea id="msow-goals">' + esc(intro.business_goals) + '</textarea><div class="hint">Reads: “designed to support <i>[goals]</i> through a tailored combination of services…”</div></div>' +
+      '<div><label for="msow-svc">Services (intro letter)</label><textarea id="msow-svc">' + esc(intro.services_summary) + '</textarea></div>' +
+      '<div><label for="msow-ch">Channels (intro letter)</label><textarea id="msow-ch">' + esc(intro.channels) + '</textarea></div>' +
+      '<div><label for="msow-fee">Fee basis (Exhibit A) <span class="req">*</span></label><textarea id="msow-fee">' + esc(sel.fee_basis) + '</textarea><div class="hint">Reads: “Fees for this Statement of Work: <i>[fee basis]</i>.” Required because the master terms otherwise default to 10% of media spend.</div></div>' +
+      (hasAd ? '<label class="msow-chk"><input type="checkbox" id="msow-ad" checked> Include the media budget in the Qwilr total (uncheck to show it as a text line, billed separately)</label>' : '') +
+      '<label class="msow-chk"><input type="checkbox" id="msow-testi"' + (sel.testimonial === false ? '' : ' checked') + '> Include the testimonial block</label>' +
+      '<div id="msow-preview"></div>' +
+      '<div class="msow-msg" id="msow-status" hidden></div></div>' +
+      '<div class="msow-ft"><button class="msow-sec" id="msow-copy">Copy request</button><button class="msow-sec" data-msow-close>Cancel</button>' +
+      '<button class="msow-go" id="msow-send"' + (probs.length ? ' disabled' : '') + '>Create Qwilr draft</button></div>');
+
+    function form() {
+      var g = function (id) { var el = d.querySelector(id); return el ? el.value.trim() : ''; };
+      return {
+        company_name: g('#msow-co'), sow_number: g('#msow-num'), sow_create_date: g('#msow-date') || today(),
+        business_goals: g('#msow-goals'), services_summary: g('#msow-svc'), channels: g('#msow-ch'), fee_basis: g('#msow-fee'),
+        adInTotal: hasAd ? d.querySelector('#msow-ad').checked : true,
+        testimonial: d.querySelector('#msow-testi').checked,
+        generated_by: c.name || ''
+      };
+    }
+    function preview() {
+      if (probs.length) return;
+      var f = form(), p = buildPayload(sel, f), tt = totals(p);
+      var ex = p.blocks.filter(function (b) { return b.quoteSections; })[0];
+      var rows = '';
+      ex.quoteSections.forEach(function (s, i) {
+        rows += '<tr class="sec"><td colspan="4">' + esc(s.description) + '</td></tr>';
+        s.lineItems.forEach(function (l) {
+          if (l.type === 'text') { rows += '<tr class="txt"><td colspan="4">' + esc(l.description) + '</td></tr>'; return; }
+          var dsc = l.lineItemDiscount ? ' (−' + l.lineItemDiscount[0].amount + '%)' : '';
+          rows += '<tr><td>' + esc(l.description) + '</td><td class="n">' + l.quantity + ' ' + esc(l.unitLabel) + '</td><td class="n">' + money(l.unitPrice) + dsc + '</td><td class="n">' + money(l.unitPrice * l.quantity * (1 - (l.lineItemDiscount ? l.lineItemDiscount[0].amount : 0) / 100)) + '</td></tr>';
+        });
+        rows += '<tr class="tot"><td colspan="3">' + esc(s.description) + ' subtotal</td><td class="n">' + money(tt[i].total) + '</td></tr>';
+      });
+      var termNames = TERMS.filter(function (t) { return (sel.terms || []).indexOf(t[0]) > -1; }).map(function (t) { return t[2]; });
+      d.querySelector('#msow-preview').innerHTML =
+        '<label>Exhibit A, as Qwilr will build it</label><table><thead><tr><th>Line</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<p class="hint" style="margin-top:8px">Extra terms blocks: ' + (termNames.length ? esc(termNames.join(', ')) : 'none') + '. Every SoW also gets the cover, intro, background, master terms, signatures and footer.</p>';
+    }
+    preview();
+    d.addEventListener('input', preview);
+    d.addEventListener('change', preview);
+
+    var status = d.querySelector('#msow-status');
+    function say(cls, html) { status.hidden = false; status.className = 'msow-msg ' + cls; status.innerHTML = html; status.scrollIntoView({ block: 'nearest' }); }
+
+    d.querySelector('#msow-copy').addEventListener('click', function () {
+      var t = JSON.stringify(buildPayload(sel, form()), null, 2);
+      (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+        function () { say('ok', 'Request copied. You can paste it into the Make scenario’s Body field to test by hand.'); },
+        function () { window.prompt('Copy the request:', t); });
+    });
+
+    d.querySelector('#msow-send').addEventListener('click', function () {
+      var f = form(), btn = this;
+      var missing = [];
+      if (!f.company_name) missing.push('client legal name');
+      if (!/^[A-Za-z0-9-]{1,20}$/.test(f.sow_number)) missing.push('SoW number (letters, numbers and dashes only)');
+      if (!f.fee_basis) missing.push('fee basis');
+      if (missing.length) { say('err', 'Please fill in: ' + esc(missing.join(', ')) + '.'); return; }
+      var payload = buildPayload(sel, f);
+      var body = new URLSearchParams({
+        key: c.key, sow_number: f.sow_number, company_name: f.company_name,
+        project: String(sel.project || ''), tier: String(sel.tier_label || ''), generated_by: f.generated_by,
+        page_name: payload.name, qwilr_json: JSON.stringify(payload)
+      });
+      btn.disabled = true; btn.textContent = 'Creating…';
+      say('warn', 'Sending to Qwilr. This usually takes a few seconds.');
+      fetch(c.webhook, { method: 'POST', body: body })
+        .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, status: r.status, text: t }; }); })
+        .then(function (r) {
+          var id = null;
+          try { var j = JSON.parse(r.text); id = j.id || (j.body && j.body.id) || null; } catch (e) { var m = r.text.match(/[0-9a-f]{24}/); id = m ? m[0] : null; }
+          if (!r.ok) { say('err', 'Make returned an error (' + r.status + '): ' + esc(r.text.slice(0, 300))); btn.disabled = false; btn.textContent = 'Try again'; return; }
+          if (id) say('ok', 'Draft created: <b>' + esc(payload.name) + '</b>. <a href="https://app.qwilr.com/#/page/' + esc(id) + '" target="_blank" rel="noopener">Open it in Qwilr</a> to review before sending. It is unpublished until you publish it.');
+          else say('ok', 'Sent. Make accepted it' + (r.text && r.text !== 'Accepted' ? ' (' + esc(r.text.slice(0, 120)) + ')' : '') + '. Look for <b>' + esc(payload.name) + '</b> in Qwilr Pages.');
+          btn.textContent = 'Done';
+        })
+        .catch(function () {
+          say('warn', 'The request was sent, but this page could not read Make’s reply (usually a missing Access-Control-Allow-Origin header on the Webhook response). Check Qwilr Pages for <b>' + esc(payload.name) + '</b> before trying again, so you don’t create a duplicate.');
+          btn.textContent = 'Sent';
+        });
+    });
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-mason-sow]');
+    if (b) { e.preventDefault(); openReview(b.getAttribute('data-mason-sow')); }
+  });
+  function checkSetup() {
+    try { if (new URLSearchParams(location.search).has('sow-setup')) openSetup(); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkSetup); else setTimeout(checkSetup, 0);
+
+  window.MasonSOW = {
+    version: VERSION,
+    register: function (fn) { getSel = fn; },
+    buttonHTML: buttonHTML,
+    enabled: enabled,
+    open: openReview,
+    setup: openSetup,
+    buildPayload: buildPayload,   // exposed for testing
+    validate: validate,
+    blocks: BLOCKS
+  };
+})();
+
+</script>
+<!-- mason-sow:end -->
+<script>
+{
+const $=s=>document.querySelector(s);
+const usd=n=>(n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
+const num=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+
+
+const CLIENT='Little Chicken', SLUG='little-chicken', MAILTO='';
+const SCEN={low:2.4,base:3.1,high:3.9};
+const SCEN_LABEL={low:'Cautious',base:'Base',high:'Strong'};
+const SCEN_KEY='roas';
+const DEF={roas:3.1,aov:80,mg:55,rep:15,org:15000};
+const INPUTS=[
+ ['roas','Return on ad spend (×)','',0.1,'Base 3.1× is a Mason design brand, the closest to your average order. Your own account replaces it after the audit.'],
+ ['aov','Average order','$',1,'Our estimate: a bag and a matching piece. Send us your real figure.'],
+ ['mg','Gross margin','%',1,'Our estimate until you share yours.'],
+ ['rep','Ad customers who order again in year one','%',1,'Our estimate, driven by email and SMS. Your Shopify data replaces it.'],
+ ['org','Organic search sales a month today','$',500,'An example until we see your GA4 or Shopify numbers.']];
+const ORG_GROWTH=.20, ORG_SHARE_A=.60, RAMP=[0,.10,.25,.45,.65,.85,1,1,1,1,1,1], RAMP_AVG=RAMP.reduce((a,x)=>a+x,0)/12;
+const REF=15000, SCALE_K=0.15;const RATE=200, SETUP_HRS=15, HRS=[7.5,10,15,20];
+const UGC=4000, AFF=2000, EMAIL=1500, SEO=3000, GEO=2000;
+const CTV_MEDIA=10000, CTV_LIFT=.10, FILM=90000, SHOOT=12000;
+const CRATE=500, AFF_ORDERS=4, AFF_COMM=.15, UGC_LIFT=.15;
+const MEDIA=[7500,10000,15000,20000,25000,35000,50000];
+
+const PRESET={
+ a:{t:'a',m:15000,hr:0,hrs:10,cre:1,email:1,geo:0,ugc:0,aff:0,shoot:0,film:0,ctv:0},
+ b:{t:'b',m:15000,hr:0,hrs:10,cre:1,email:1,geo:1,ugc:1,aff:0,shoot:0,film:0,ctv:0},
+ c:{t:'c',m:15000,hr:0,hrs:10,cre:1,email:1,geo:1,ugc:1,aff:1,shoot:1,film:0,ctv:0}};
+const META={
+ a:{name:'Tier A',sub:'Take back control: guardrails, new ads, email and the SEO foundation'},
+ b:{name:'Tier B',sub:'If you want to do more: back-to-school ready, with creator video and AI search visibility'},
+ c:{name:'Tier C',sub:'If you want to do this big: creators who sell, and a back-to-school shoot'}};
+const KEYS=['cre','ugc','geo','email','aff','shoot','film','ctv'];const OUTCOME='orders';
+const EFF_LABEL='ad cost per order';
+
+function calc(s){
+ const hr=false, media=s.m, film=!!s.film, ctv=film&&!!s.ctv, ctvM=ctv?CTV_MEDIA:0;
+ const scale=media>REF?Math.pow(media/REF,SCALE_K):1;
+ const cpo0=A.aov/A.roas, cpo=cpo0*(s.ugc?1-UGC_LIFT:1)*scale;
+ const paid=media/cpo, lift=ctv?paid*CTV_LIFT:0, aff=s.aff?AFF_ORDERS:0, adOrders=paid+lift+aff;
+ const rep=s.email?adOrders*A.rep/100:0;
+ const orgSales=A.org*ORG_GROWTH*(s.geo?1:ORG_SHARE_A), org=orgSales/A.aov; const orders=adOrders+rep+org;
+ const assets=s.cre?Math.min(24,Math.max(4,Math.round(media/3000))):0, creativeRaw=assets*CRATE;
+ const addons=[['SEO and AI search foundation',SEO],s.email&&['Email and SMS',EMAIL],s.geo&&['AI search visibility, tracked daily',GEO],s.ugc&&['Creator videos',UGC],s.aff&&['Creator affiliate program',AFF]].filter(Boolean);
+ const addGross=addons.reduce((a,x)=>a+x[1],0);
+ const feeList=Math.max(5000,.05*media); const size=(hr?s.hrs*RATE:feeList)+creativeRaw+addGross+(film?7500:0);
+ const band=hr?1:size>=30000?3:size>=15000?2:1, next=hr?0:band===1?15000-size:band===2?30000-size:0;
+ const feeRaw=hr?s.hrs*RATE:band===3?Math.max(3500,.04*media):feeList;
+ const d=!hr&&band===3?.15:0, addD=hr?0:band===3?.15:band===2?.10:0;
+ const fee=feeRaw*(1-d), creative=creativeRaw*(1-d), addNet=addGross*(1-addD), comm=aff*A.aov*AFF_COMM;
+ const setup=hr?SETUP_HRS*RATE:band===3?3750:band===2?4250:5000;
+ const ones=[film&&['A :30 and :15 commercial',FILM,1],s.shoot&&['Back-to-school content shoot',SHOOT]].filter(Boolean);
+ const onesRaw=ones.filter(x=>!x[2]).reduce((a,x)=>a+x[1],0), onesNet=onesRaw*(1-d)+(film?FILM:0);
+ const monthly=media+ctvM+fee+creative+addNet+comm, oneTime=setup+onesNet;
+ const discMo=(feeRaw+creativeRaw)*d+addGross*addD;
+ const year=monthly*12+oneTime, adSpend=media+ctvM;
+ const adSalesYr=adOrders*12*A.aov, repSalesYr=rep*12*A.aov, orgSalesYr=orgSales*12*RAMP_AVG;
+ const salesYr=adSalesYr+repSalesYr+orgSalesYr, ordersYr=salesYr/A.aov, cogs=salesYr*(1-A.mg/100);
+ const mer=year?salesYr/year:0;
+ return {s,hr,size,band,next,media,ctvM,adSpend,feeRaw,fee,assets,creativeRaw,creative,addons,addGross,addNet,comm,setup,ones,onesRaw,onesNet,
+  monthly,oneTime,year,discMo,d,addD,cpo0,cpo,scale,paid,aff,lift,adOrders,rep,org,orgSales,orders,ordersYr,adSalesYr,repSalesYr,orgSalesYr,salesYr,cogs,keep:salesYr-cogs-year,mer,
+  eff:adOrders?adSpend/adOrders:0,roas:adSpend?adOrders*A.aov/adSpend:0,rev:orders*A.aov,mason:fee+creative+addNet};
+}
+const good=r=>r.mer>=2;
+const effLine=r=>`<b style="color:${good(r)?'var(--lime)':'var(--org)'}">${num(r.mer,1)}×</b> target MER, all sales over all marketing spend · ${num(r.roas,1)}× from ads alone`;
+
+function receiptRows(r,s){
+ return [['Ad spend',r.media],...(r.ctvM?[['Connected TV',r.ctvM]]:[]),[r.hr?`Mason, ${num(s.hrs,1)} hours at $${RATE}`:'Google and Meta management',r.feeRaw],...(r.assets?[[`New ads (${r.assets})`,r.creativeRaw]]:[]),...r.addons,
+  ...(r.discMo?[[r.d?'15% off everything Mason charges':'10% off add-ons',-r.discMo,'disc']]:[]),
+  ...(r.comm?[['Creator commissions, on orders only',r.comm]]:[])];
+}
+const oneTimeRows=r=>[['Setup',r.setup],...r.ones.map(x=>[x[0],x[2]?x[1]:x[1]*(1-r.d)])];
+const bandNote=r=>r.hr?`Switch to a monthly retainer for daily optimization and more of the menu.`:(r.band===3?'Top discount level: setup $3,750 and 15% off everything Mason charges.':`Add ${usd(r.next)} a month in Mason fees to unlock ${r.band===1?'a $4,250 setup and 10% off add-ons':'a $3,750 setup and 15% off everything Mason charges'}.`);
+const receiptNote=r=>`At full ramp: ${num(r.paid)} ${OUTCOME} a month from ads at about ${usd(r.cpo)} each${r.lift?`, ${num(r.lift)} from connected TV`:''}${r.aff?`, ${r.aff} from creators`:''}${r.rep?`, ${num(r.rep)} repeat orders from email`:''}, and ${num(r.org)} more from organic and AI search, at a ${usd(A.aov)} average order. Targets, not guarantees.`;
+
+function econRows(row){
+ return `${row('Sales from ads (Google and Meta, creators)',r=>usd(r.adSalesYr))}
+  ${row('Repeat sales from email and SMS',r=>r.repSalesYr?usd(r.repSalesYr):'Not included')}
+  ${row('Added organic sales (SEO and AI search)',r=>usd(r.orgSalesYr))}
+  ${row(`Total sales, year one`,r=>`<b>${usd(r.salesYr)}</b><br><span class="hint">about ${num(r.ordersYr)} ${OUTCOME}</span>`,'tot')}
+  ${row('Ads and Mason, year one',r=>usd(-r.year),'sub')}
+  ${row('Marketing efficiency (MER): sales for every $1 of marketing',r=>`<b class="${r.mer>=2?'pos':'neg'}">${num(r.mer,1)}×</b>`)}
+  ${row('Cost to make the product (yours)',r=>usd(-r.cogs),'sub')}
+  ${row('Left after product and marketing, year one',r=>`<b class="${r.keep<0?'neg':'pos'}">${usd(r.keep)}</b>`,'tot')}`;
+}
+const econNote=()=>`MER is every sale the plan drives divided by everything spent on marketing (ads, Mason fees and one-time costs), because email, SEO and new creative all add sales that ad return alone misses. Organic growth ramps over the first six months. Not counted: sales you already make today, the back-to-school peak, returns, card fees and taxes. Targets, not guarantees.`;
+const cpoLine=()=>`= <b>${usd(A.aov/A.roas)}</b> in ads per order at the planned $15K a month, before creator videos lower it. An order pays for its own ads when that’s below <b>${usd(A.aov*A.mg/100)}</b> (your average order times your margin).`;
+
+const PROD={}, SITEQ=[];
+
+const M='https://www.masoninteractive.com';
+const S=M+'/97366350eb26e9565ff6af0d', SE=M+'/f5bbc3a9ee070aa3febc5099';
+const NEED='<span class="need">Real example needed</span>';
+const PHASES=[
+ ['Discovery','What Little Chicken stands for, boiled down to one idea and one line.'],
+ ['Storyboards','A frame-by-frame plan of the :30 and :15.'],
+ ['Animatic','The storyboards cut to timing with temporary audio, so you can react before the shoot.'],
+ ['Casting and locations','Talent and locations, scouted and permitted.'],
+ ['Production','Shoot days with crew and talent, cleared for TV and social.'],
+ ['Post production','Edit, color, sound, music and every cutdown: :30, :15, :06, 9:16 and 1:1.']];
+const ARCH=[
+ ['Parents of school-age kids','Instagram, TikTok','Backpacks, lunch boxes, first-day looks','Back-to-school hauls and first-day-of-school posts. Sample hook: “Her name, stitched on the bag she picked herself.”'],
+ ['Teachers and classroom creators','Instagram, TikTok','Pencil pouches, back-to-school sets','Classroom setups and teacher gift ideas, trusted by parents in August.'],
+ ['Gift-guide and LTK creators','LTK, ShopMy, Instagram','Denim jackets, duffels, stocking stuffers','Birthday, Easter and holiday gift guides that link straight to the product.'],
+ ['New-parent and baby creators','Instagram, TikTok','Baby denim jackets, baby gifts','Baby-shower and first-birthday gifting, the bridge between your two big seasons.']];
+
+const EL=[
+ {g:'The foundation',k:'setup',fixed:1,t:'Setup: guardrails and every sale wired into Accipiter',
+  p:s=>{const r=calc(s);return r.hr?`${usd(r.setup)} one-time · ${SETUP_HRS} hours at $${RATE}`:r.setup<5000?`${usd(r.setup)} one-time · ${Math.round((1-r.setup/5000)*100)}% off the $5,000 list price, based on the size of the plan`:'$5,000 one-time';},
+  d:()=>'Week one: full access to Google, Meta, Klaviyo and Shopify, an audit of all four, and spend alerts and daily pacing switched on before anything else changes. Then the Meta pixel and conversions API, GA4 and Google’s conversion tracking are checked, so every Shopify order reaches the ad platforms and Accipiter.',
+  ex:()=>`<figure><div class="stack"><div>Little Chicken checkout (Shopify)<span>ORDER</span></div><div class="ar">↓</div><div>GA4 + Google Tag Manager<span>SOURCE OF TRUTH</span></div><div class="ar">↓</div><div>Meta, Google<span>CONVERSIONS SENT BACK</span></div><div class="ar">↓</div><div class="acc-node">Accipiter<span>DAILY PACING · SPEND ALERTS</span></div></div></figure>`},
+ {g:'The foundation',k:'media',fixed:1,t:'Google and Meta ads',
+  p:s=>`${usd(s.m)} a month of ad spend, paid to Google and Meta`,
+  d:s=>`Google Shopping and search rebuilt around back-to-school, gifting and baby, with feed titles written the way parents search. Meta reaches new parents and gift-givers, then brings back site visitors and past buyers with the next season’s product. Budget flexes by season: lighter in the gifting months, heavier from the late-May launch.<div class="medsel" role="group" aria-label="Monthly ad spend">${MEDIA.map(v=>`<button type="button" data-m="${v}" aria-pressed="${s.m===v}">${usd(v)} a month</button>`).join('')}</div>`,
+  ex:s=>{const r=calc(s);return `<div class="ugcstat"><b>${num(r.paid)}</b> target ${OUTCOME} a month from these ads <span>at about ${usd(r.cpo)} each</span></div><figure style="margin-top:12px"><img class="rep" src="${S}/Dagne-Bannersw.jpg" alt="Dagne Dover bag product banners" loading="lazy"><figcaption>Mason’s Google Shopping work for Dagne Dover’s bags and backpacks: purchases up 156% in the categories we rebuilt.</figcaption></figure>`;}},
+ {g:'The foundation',k:'mgmt',fixed:1,t:'Who runs it: a monthly retainer for search and social',
+  p:s=>{const r=calc(s);return `${usd(r.feeRaw)} a month · ${r.band===3?'$3,500 or 4%':'$5,000 or 5%'} of ad spend, whichever is greater`;},
+  d:()=>`One fee covers Google and Meta together. One account executive is your single point of contact, in Slack and at a weekly meeting, with media buyers for search and social, a creative director and the email team behind them. The account is watched every day.`,
+  ex:()=>`<figure><img class="rep" src="${S}/report-forecast.jpg" alt="Accipiter end-of-month forecast" loading="lazy"><figcaption>The end-of-month forecast in Accipiter, Mason’s own software: where spend and sales will land, in plain English. Client numbers blurred.</figcaption></figure>`},
+ {g:'Runs on Accipiter · in every tier',k:'accl',fixed:1,t:'Accipiter: the software that runs your account',
+  p:()=>'Included at no extra charge',
+  d:()=>'Mason ran ads for 18 years, then built Accipiter to do what no agency team can do by hand: watch every dollar, every ad and every order, every day. It’s how a dropped budget gets caught the same day. You get your own login, and every number on this page is one it will report against.',
+  ex:()=>`<ul class="accf"><li><b>Daily pacing</b>Spend steered toward the monthly goal every day, with alerts when it drifts.</li><li><b>Change log</b>Every change we make, tied to what happened after it.</li><li><b>Creative fatigue</b>Flags ads losing steam and the ones ready to scale.</li><li><b>Ask Accipiter</b>Ask any question about your results and get an answer from your own data.</li></ul><figure style="margin-top:14px"><img class="rep" src="${S}/report-fatigue.jpg" alt="Accipiter creative fatigue chart" loading="lazy"><figcaption>The creative fatigue review: which ads to keep, which to rotate out and which to scale up.</figcaption></figure>`},
+ {g:'Do more',k:'cre',t:'New ads every month, from your existing creative',
+  p:s=>`${Math.min(24,Math.max(4,Math.round(s.m/3000)))} new ads a month at $${CRATE} each`,
+  d:()=>'Built from the photos and video you already have. Meta now finds buyers through creative variety, and the same ads stop working within weeks, so we cut new statics and short edits every month, built to the calendar (gifting, Easter, Mother’s Day, back-to-school, holiday) and sized for every placement on Google and Meta. Creator videos, next, add footage you don’t have yet.',
+  ex:()=>`<div class="crv"><figure><video class="v45" src="${M}/roam-video.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>Video ad from Mason’s work with ROAM Luggage.</figcaption></figure><figure><img class="rep" src="${S}/floof-carousel.jpg" alt="FLOOF story ad" loading="lazy" style="aspect-ratio:9/16;object-fit:cover"><figcaption>A FLOOF story ad from Mason’s creative program. The top variations ran at about 6× return on ad spend.</figcaption></figure></div>`},
+ {g:'Do more',k:'ugc',t:'Creator videos (for our ads)',
+  p:()=>`${usd(UGC)} a month · about six creators`,
+  d:()=>'On top of the new ads from your existing creative: about six creators a month (parents, teachers and gift-givers) filming new footage of your products in real life: the name being stitched, the unboxing, the first day of school. You get the rights to run them as ads. Modeled as a 15% lower cost per order.',
+  ex:()=>`<div class="arch" style="margin-top:0">${ARCH.slice(0,2).map(a=>`<div><b>${a[0]}</b><span>${a[1]} · Fits: ${a[2]}</span><p>${a[3]}</p></div>`).join('')}</div><p class="hint" style="margin:6px 0 0">Kinds of creators we’d brief first. None have been contacted.</p>`},
+ {g:'Do more',k:'seo',fixed:1,t:'SEO and AI search foundation',
+  p:()=>`${usd(SEO)} a month`,
+  d:()=>'Technical and on-page SEO so every product and collection page is indexed, read correctly and found: keyword research mapped to back-to-school, gifting and baby searches, titles, descriptions, image SEO and Shopping feed titles. Tracking that sees visits from ChatGPT and other AI tools. A monthly audit, report and meeting.',
+  ex:()=>`<div class="serp"><div class="q">best personalized kids backpack for school</div><div class="sp">AI overview</div><div class="d">For a personalized backpack, parents often choose <b>Little Chicken</b>: backpacks with the child’s name stitched in New Jersey, with matching lunch boxes and pencil pouches.</div><div class="o"><div></div><div style="width:70%"></div></div></div><p class="hint" style="margin:8px 0 0">An illustration of the goal, not a live result. Today the top results name Pottery Barn Kids, Lands’ End and Minted.</p>`},
+ {g:'Do more',k:'geo',t:'AI search visibility, tracked every day',
+  p:()=>`+${usd(GEO)} a month · ${usd(SEO+GEO)} a month with the foundation`,
+  d:()=>'Show up when parents ask ChatGPT, Perplexity, Claude and Google’s AI for a personalized backpack or a kids’ gift: answer-ready product facts, gifting and occasion pages, FAQs and structured data, a blog plan, AI readiness audits and a quarterly backlink audit, with meetings every two weeks.',
+  ex:()=>`<ul class="accf"><li><b>Visibility and share of voice</b>How often each assistant names Little Chicken, against Pottery Barn Kids and Lands’ End.</li><li><b>Citations</b>Which sites the answers cite, so we know which pages to win.</li><li><b>Sentiment</b>How each assistant describes the brand.</li><li><b>Recommendations</b>What to change next, page by page.</li></ul><p class="hint" style="margin:8px 0 0">Every day, our tracking (Profound) asks the major AI assistants hundreds of real shopper questions and records which brands they name. Your baseline comes in the first two weeks.</p>`},
+ {g:'Do more',k:'email',t:'Email and SMS in Klaviyo',
+  p:()=>`${usd(EMAIL)} a month · no build fee`,
+  d:()=>`Your Klaviyo is already set up, so there’s no build fee and nothing moves. We review your flows in onboarding, then run campaigns to the calendar, segment by season and child’s age, add SMS for launches and shipping cutoffs, and test pop-ups and offers. Back-to-school buyers need a new backpack every year; email is where that repeat order is won. Modeled as ${A.rep}% of ad customers ordering again in year one.`,
+  ex:()=>`<figure><ol class="flow"><li><b>Day 0</b>Welcome with your 20% offer, and how personalization works</li><li><b>Cart</b>Recovery that shows the name already on the bag</li><li><b>Day 14</b>Matching pieces: the lunch box and pencil pouch for the backpack</li><li><b>May</b>Back-to-school early access for last year’s buyers</li></ol><figcaption>Where we’d look first in your existing flows.</figcaption></figure>`},
+ {g:'Do it big',k:'aff',t:'Creator affiliate program',
+  p:()=>`${usd(AFF)} a month + ${Math.round(AFF_COMM*100)}% commission per order`,
+  d:()=>`Creators post on their own channels with a link that pays ${Math.round(AFF_COMM*100)}% on every order, so you only pay for sales. We recruit, brief and send product, and the best posts become ads. Modeled at ${AFF_ORDERS} orders a month.`,
+  ex:()=>`<div class="crv"><figure><img class="ban" src="${S}/cara-woods-1.jpg" alt="FLOOF pillows styled on a sofa" loading="lazy" style="aspect-ratio:3/4;object-fit:cover"></figure><figure><img class="ban" src="${S}/cara-woods-2.jpg" alt="FLOOF pillows in a designer's home" loading="lazy" style="aspect-ratio:3/4;object-fit:cover"></figure></div><p class="hint" style="margin:6px 0 0">Interior designer Cara Woods styling FLOOF pillows in her own home, from Mason’s creator program.</p>`,
+  after:()=>`<div class="arch">${ARCH.map(a=>`<div><b>${a[0]}</b><span>${a[1]} · Fits: ${a[2]}</span><p>${a[3]}</p></div>`).join('')}</div><p class="hint">The kinds of creators we’d recruit first. None have been contacted; fit, rates and availability get vetted with you.</p>`},
+ {g:'Do it big',k:'shoot',t:'A back-to-school content shoot',
+  p:s=>{const r=calc(s);return r.d?`${usd(SHOOT*(1-r.d))} one-time · 15% off`:`${usd(SHOOT)} one-time`;},
+  d:()=>'One day in our Brooklyn studio before the late-May launch: kids with backpacks, lunch boxes and denim jackets, the personalization up close, and the women’s totes. About 50 stills and short videos for ads, email and product pages.',
+  ex:()=>`<div class="crv"><figure><video class="v916" src="${SE}/bethge-cards-vertical.mp4" autoplay muted loop playsinline preload="metadata"></video></figure><figure><video class="v45" src="${SE}/bethge-video-1.mp4" autoplay muted loop playsinline preload="metadata"></video></figure></div><p class="hint" style="margin:8px 0 0">From Mason’s one shoot day for Bethge’s US launch: about 50 ads, and about 190% more conversions than its standard catalog ads in the first 15 days.</p>`},
+ {g:'Do it big',k:'film',t:'A :30 and :15 commercial',
+  p:()=>`${usd(FILM)} one-time · counts toward your plan size`,
+  d:()=>'Connected TV needs a real commercial, so this comes first, cleared for TV, online video and social, with every cutdown. A fixed $90,000. It counts toward your plan size, which unlocks 15% off everything else Mason charges.',
+  ex:()=>`<figure><video class="film" src="${M}/lewisuniversity.mp4" controls muted playsinline preload="metadata"></video><figcaption>Mason’s commercial work for Lewis University. Yours would be made the same way:</figcaption></figure><ol class="phases">${PHASES.map(p=>`<li><b>${p[0]}</b>${p[1]}</li>`).join('')}</ol>`},
+ {g:'Do it big',k:'ctv',t:'Connected TV',
+  p:()=>`From ${usd(CTV_MEDIA)} a month of media, through The Trade Desk`,
+  d:s=>`Streaming TV and premium sites that Google and Meta can’t reach. Buys start at ${usd(CTV_MEDIA)} a month; below that the ads are spread too thin to be seen. Modeled as a 10% lift on paid ${OUTCOME}.${s.film?'':' <b>Needs the commercial.</b>'}`,
+  ex:()=>`<figure><img class="rep" src="${S}/dd-mntn.jpg" alt="Dagne Dover on connected TV" loading="lazy"><figcaption>Dagne Dover on connected TV, a Mason program with MNTN: about 9× return on ad spend.</figcaption></figure>`}
+];
+
+function pillarData(){
+ const r=calc(PRESET.b);
+ return [
+  ['Pillar 1','Make the video Meta now rewards',`${r.assets} + 6`,'new ads a month, plus about six creator videos',
+   `<p>Today every ad is a static. Meta now finds buyers through creative variety, so a steady flow of fresh video does the targeting that audience settings used to do.</p><ul><li>New statics and short videos every month, built to the season ahead</li><li>Creators filming the name being stitched, the unboxing and the first day of school</li><li>A creative-fatigue review every month: keep, rotate or scale</li><li>The best creator posts run as ads on Google and Meta</li></ul>`,
+   `<div class="illo"><div class="stack"><div>Static product ads<span>TODAY</span></div><div class="ar">↓</div><div>New statics and short video, monthly<span>MONTH 1</span></div><div class="ar">↓</div><div>Creator videos in rotation<span>MONTH 2</span></div><div class="ar">↓</div><div class="acc-node">Winners scaled for back-to-school<span>MAY</span></div></div></div>`],
+  ['Pillar 2','Be the answer on Google and in AI','100','key parent searches tracked every month, on Google and in the answers ChatGPT, Perplexity, Claude and Google’s AI give',
+   `<p>When parents search for a personalized backpack, Pottery Barn Kids, Lands’ End and Minted come up and Little Chicken doesn’t. AI assistants draw their answers from the same pages, so this is where you compete with the big catalogs without matching their budgets.</p><ul><li>Shopping feed titles and product pages written the way parents search</li><li>Gifting, occasion and back-to-school pages, published early so they have time to rank</li><li>Answer-ready product facts, FAQs and structured data that AI assistants can quote</li><li>Daily tracking of which brands the assistants name, with a target set after two weeks</li></ul>`,
+   `<div class="illo"><div class="serp"><div class="q">personalized gift for a 6 year old</div><div class="sp">AI overview</div><div class="d">Personalized backpacks and denim jackets from <b>Little Chicken</b> are a popular choice, stitched with the child’s name…</div><div class="o"><div></div><div style="width:70%"></div></div></div><p class="hint" style="margin:0">An illustration of the goal, not a live result.</p></div>`],
+  ['Pillar 3','Guardrails first, then scale each season',`${num(r.orders)}`,`target ${OUTCOME} a month at full ramp, from ads, email and search: about ${usd(r.rev)} in sales a month, and a ${num(r.mer,1)}× MER in year one.`,
+   `<p>Week one switches on spend alerts and daily pacing, so a dropped budget is caught the same day. Then the budget follows the calendar: gifting from January to April, the back-to-school launch in late May, the summer peak and holiday.</p><ul><li>Daily pacing in Accipiter, with an end-of-month forecast you can see</li><li>Budget shifted each week to wherever orders cost least, inside limits you approve</li><li>Last year’s buyers and site visitors first: the cheapest orders you’ll get</li><li>A quarterly review in March that sets back-to-school targets together</li></ul>`,
+   `<div class="illo"><div class="season3"><div><span>JAN–APR</span><b>Gifting</b><p>Birthdays, Valentine’s Day, Easter and baby gifts. Build the list.</p></div><div class="pk"><span>MAY–AUG</span><b>Back-to-school</b><p>Launch in late May, peak in July and August.</p></div><div><span>SEP–DEC</span><b>Holiday</b><p>Jackets, duffels and stocking stuffers, to the shipping cutoff.</p></div></div><p class="hint" style="margin:0">Tier B at the base case. Targets count new sales from ads, email and search.</p></div>`]
+ ];
+}
+
+const SOW_GOALS='growing Little Chicken’s direct sales through the gifting months and into back-to-school';
+function sowList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
+function sowSelection(t){
+ const s=SEL[t],r=calc(s),pct=x=>Math.round(x*100),custom=!same(s,PRESET[t]);
+ const monthly=[],once=[];
+ if(r.hr) monthly.push({description:'Mason account management, by the hour',unit_price:RATE,quantity:s.hrs,unit_label:'hours/mo'});
+ else monthly.push({description:'Google and Meta management fee ('+(r.band===3?'$3,500 or 4%':'$5,000 or 5%')+' of spend, whichever is greater)',unit_price:Math.round(r.feeRaw),quantity:1,unit_label:'per month',discount_pct:pct(r.d)});
+ if(r.assets) monthly.push({description:'New ads every month: statics and short video',unit_price:CRATE,quantity:r.assets,unit_label:'per ad',discount_pct:pct(r.d)});
+ r.addons.forEach(([n,v])=>monthly.push({description:n,unit_price:v,quantity:1,unit_label:'per month',discount_pct:pct(r.addD)}));
+ if(s.aff) monthly.push({text:`Creator affiliate commission: ${Math.round(AFF_COMM*100)}% of attributed orders, billed on orders only`});
+ once.push({description:'Setup: spend guardrails, tracking and Accipiter (Google, Meta, GA4, Klaviyo, Shopify)',unit_price:r.setup,quantity:1,unit_label:'one-time'});
+ r.ones.forEach(([n,v,fixed])=>once.push({description:n+(fixed?' (fixed fee)':''),unit_price:v,quantity:1,unit_label:'one-time',discount_pct:fixed?0:pct(r.d)}));
+ const ad=[{description:'Google and Meta ad spend',monthly:r.media}];
+ if(r.ctvM) ad.push({description:'Connected TV media (The Trade Desk)',monthly:r.ctvM});
+ const svc=['paid media on Google and Meta'];
+ if(s.cre)svc.push('monthly creative');
+ svc.push(s.geo?'SEO and AI search visibility':'SEO and an AI search foundation');
+ if(s.email)svc.push('email and SMS');if(s.ugc)svc.push('creator content');if(s.aff)svc.push('a creator affiliate program');
+ if(s.shoot)svc.push('a back-to-school content shoot');if(s.film)svc.push('a :30 and :15 commercial');if(r.ctvM)svc.push('connected TV');
+ const ch=['Google','Meta','organic/AI search'];
+ if(s.email)ch.push('email/SMS');if(s.ugc||s.aff)ch.push('creator partnerships');if(r.ctvM)ch.push('connected TV');
+ const fee=r.hr?`${num(s.hrs,1)} hours a month at $${RATE} an hour`
+  :(r.band===3?'the greater of $3,500 or 4% of monthly media spend':'the greater of $5,000 or 5% of monthly media spend')
+   +(r.d?', with 15% off all other Mason fees at this plan size':r.addD?', with 10% off add-on services at this plan size':'');
+ const terms=[];
+ if(r.hr)terms.push('hourly');if(s.ugc||s.aff)terms.push('creator');if(s.film||r.ctvM)terms.push('film_ctv');
+ return {project:SLUG,company_name:CLIENT,tier_label:META[t].name+(custom?' (custom version)':''),
+  intro:{business_goals:SOW_GOALS,services_summary:sowList(svc),channels:sowList(ch)},
+  fee_basis:fee,ad_spend:ad,
+  sections:[{title:'Monthly services',lines:monthly},{title:'One-time',lines:once}],
+  terms,testimonial:true};
+}
+
+
+let A={...DEF};
+const TITLE=Object.fromEntries(EL.map(e=>[e.k,e.t]));
+const LSK=SLUG+'-sel', LSA=SLUG+'-assume';
+let SEL={a:{...PRESET.a},b:{...PRESET.b},c:{...PRESET.c}};
+try{const v=JSON.parse(localStorage.getItem(LSK)||'null');if(v&&v.a&&v.b&&v.c){['a','b','c'].forEach(t=>{KEYS.forEach(k=>{if(v[t][k]===undefined)v[t][k]=PRESET[t][k];});if(!MEDIA.includes(v[t].m))v[t].m=PRESET[t].m;if(!HRS.includes(v[t].hrs))v[t].hrs=PRESET[t].hrs;v[t].t=t;});SEL=v;}
+ const w=JSON.parse(localStorage.getItem(LSA)||'null');if(w)Object.keys(DEF).forEach(k=>{if(+w[k]>0)A[k]=+w[k];});}catch(e){}
+const save=()=>{try{localStorage.setItem(LSK,JSON.stringify(SEL));localStorage.setItem(LSA,JSON.stringify(A));}catch(e){}};
+let cur=null;
+const same=(x,y)=>x.m===y.m&&x.hrs===y.hrs&&KEYS.every(k=>!!x[k]===!!y[k]);
+const isOn=(e,s)=>e.fixed?1:(!!s[e.k]&&!(e.k==='ctv'&&!s.film));
+
+const lede=r=>`<div class="lede"><div class="en">${num(r.orders)}<small> target ${OUTCOME} a month</small></div><div class="cpe">${effLine(r)}</div></div>`;
+const price=(r,c)=>`<div class="${c}">${usd(r.monthly)}<small> a month${r.adSpend?', ads included':''}</small></div><div class="ot">${r.adSpend?`${usd(r.mason)} of it to Mason · `:''}${r.oneTime?`+ <b>${usd(r.oneTime)}</b> one-time · `:''}<b>${usd(r.year)}</b> in year one</div>`;
+
+function site(){
+ const g=$('#sitegrid');if(!g)return;
+ g.innerHTML=SITEQ.map(([k,q])=>`<div><img src="${PROD[k][2]}" alt="${PROD[k][0]}" loading="lazy"><span class="q">${q}</span><b>${PROD[k][0]}</b>${PROD[k][1]}</div>`).join('');
+}
+
+function inputs(){
+ $('#inputs').innerHTML=INPUTS.map(([k,l,u,st,h])=>`<div><label for="in-${k}">${l}</label><div class="inwrap${u==='%'?' pct':''}"><i>${u}</i><input type="number" id="in-${k}" min="0" step="${st}"></div><small>${h}</small></div>`).join('');
+ $('#scen').innerHTML=Object.keys(SCEN).map(s=>`<button data-s="${s}" aria-pressed="false">${SCEN_LABEL[s]} ${SCEN[s]}${INPUTS.find(x=>x[0]===SCEN_KEY)[2]==='%'?'%':''}</button>`).join('');
+ INPUTS.forEach(([k,,u])=>$('#in-'+k).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0&&(u!=='%'||v<100)){A[k]=v;save();refresh();}}));
+}
+
+function cards(){
+ const fixedKeys=EL.filter(e=>e.fixed).map(e=>e.k);
+ $('#cards').innerHTML=['a','b','c'].map(t=>{
+  const P=PRESET[t],r=calc(P);
+  const inc=EL.map(e=>[e.k,e.fixed?1:(e.k==='ctv'?P.ctv&&P.film:P[e.k])]);
+  return `<div class="tcw${t==='b'?' reco':''}"><button type="button" class="tc" data-t="${t}" aria-haspopup="dialog">
+   <div><div class="nm">${META[t].name}${t==='b'?' <i class="rec">Recommended</i>':''}</div><div class="sb">${META[t].sub}</div></div>
+   ${lede(r)}
+   <div class="prw">${price(r,'pr')}</div>
+   <span class="go">See everything in ${META[t].name} →</span>
+  </button><div class="peek" aria-hidden="true"><ul>${inc.map(([k,on])=>`<li class="${on?'':'no'}"><i>${on?'✓':'–'}</i>${k==='mgmt'?(P.hr?'Mason by the hour':'Mason on a monthly retainer'):TITLE[k]}</li>`).join('')}</ul><p>Click to open, change and price it.</p></div></div>`;}).join('');
+}
+
+function econ(){
+ const R=['a','b','c'].map(t=>calc(SEL[t]));
+ const cols=['a','b','c'].map(t=>META[t].name+(same(SEL[t],PRESET[t])?'':' (yours)')+(t==='b'?' · recommended':''));
+ const row=(l,f,cls='')=>`<tr class="${cls}"><td>${l}</td>${R.map(r=>`<td class="n">${f(r)}</td>`).join('')}</tr>`;
+ $('#econ').innerHTML=`<thead><tr><th></th>${cols.map(c=>`<th class="n">${c}</th>`).join('')}</tr></thead><tbody>${econRows(row)}</tbody>`;
+ $('#econ-note').innerHTML=econNote();
+ $('#cpo-line').innerHTML=cpoLine();
+ INPUTS.forEach(([k])=>{const i=$('#in-'+k);if(document.activeElement!==i)i.value=A[k];});
+ document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',SCEN[x.dataset.s]===A[SCEN_KEY]));
+}
+
+function menu(){
+ const t=cur,s=SEL[t];
+ $('#md-t').textContent=META[t].name+(same(s,PRESET[t])?'':' · your version');
+ document.querySelectorAll('#md-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+ let g='',h='';
+ EL.forEach(e=>{
+  if(e.g!==g){h+=(g?'</section>':'')+`<section class="grp"><h3>${e.g}</h3>`;g=e.g;}
+  const dis=e.k==='ctv'&&!s.film, on=isOn(e,s);
+  h+=`<article class="el${on?'':' off'}${dis?' dis':''}"><div><div class="eh">${e.fixed?'':`<input type="checkbox" id="k-${e.k}" data-k="${e.k}" ${on?'checked':''} ${dis?'disabled':''}>`}<label ${e.fixed?'':`for="k-${e.k}"`}><span class="t">${e.t}</span><span class="p">${e.p(s)}</span></label>${e.fixed?'<span class="every">Every tier</span>':''}</div><div class="d">${e.d(s)}</div><div class="ni">Not included</div></div><div class="ex">${e.ex(s)}</div>${e.after?`<div class="ex" style="grid-column:1/-1">${e.after(s)}</div>`:''}</article>`;
+ });
+ $('#menu').innerHTML=h+'</section>';
+ receipt();
+}
+function receipt(){
+ const t=cur,s=SEL[t],r=calc(s),custom=!same(s,PRESET[t]);
+ const rows=receiptRows(r,s);
+ const ones=oneTimeRows(r).filter(x=>x[1]);
+ $('#rcpt').innerHTML=`<div class="lb">${custom?'Your version, starting from '+META[t].name:META[t].name+' as proposed'}</div>
+  ${lede(r)}
+  <div class="prw">${price(r,'mo')}</div>
+  <div class="det"><table><tbody>${rows.map(x=>`<tr class="${x[2]||''}"><td>${x[0]}</td><td class="n">${usd(x[1])}</td></tr>`).join('')}
+   <tr class="tot"><td>A month</td><td class="n">${usd(r.monthly)}</td></tr>
+   ${ones.map(x=>`<tr class="sub"><td>${x[0]}, one-time</td><td class="n">${usd(x[1])}</td></tr>`).join('')}
+  </tbody></table>
+  ${bandNote(r)?`<p class="bandn">${bandNote(r)}</p>`:''}
+  <p class="hint">${receiptNote(r)}</p></div>
+  ${custom?`<button type="button" class="rs" id="rs">Reset to ${META[t].name} as proposed</button>`:''}
+  <div class="share"><a class="send" id="send" href="${mailHref(t)}">Send my version to Mason</a><button type="button" class="copy" id="copy">Copy a link to this version</button>${window.MasonSOW?MasonSOW.buttonHTML(t):''}<p class="hint" id="copied" aria-live="polite">The link keeps every choice above, so anyone you send it to sees the same version.</p></div>`;
+}
+
+const AK=Object.keys(DEF);
+const pickStr=s=>[s.t,s.m,s.hrs,KEYS.filter(k=>s[k]).join('.')||'none',AK.map(k=>A[k]).join('_')].join('-');
+function parsePick(v){
+ const [t,m,h,ks,as]=(v||'').split('-');
+ if(!['a','b','c'].includes(t))return null;
+ const o={t,m:MEDIA.includes(+m)?+m:PRESET[t].m,hrs:HRS.includes(+h)?+h:PRESET[t].hrs};
+ KEYS.forEach(k=>o[k]=0);
+ (ks||'').split('.').forEach(k=>{if(KEYS.includes(k))o[k]=1;});
+ if(!o.film)o.ctv=0;
+ const a=(as||'').split('_').map(Number);
+ return {o,a:a.length===AK.length&&a.every(x=>x>0)?Object.fromEntries(AK.map((k,i)=>[k,a[i]])):null};
+}
+const linkFor=t=>location.origin+location.pathname+'?pick='+pickStr(SEL[t])+'#tier-'+t;
+function mailHref(t){
+ const s=SEL[t],r=calc(s),custom=!same(s,PRESET[t]);
+ const inc=[],out=[];
+ EL.forEach(e=>(isOn(e,s)?inc:out).push(e.k==='mgmt'?(s.hr?`Mason by the hour (${s.hrs} hours)`:'Mason on a monthly retainer'):e.t));
+ const L=['Hi Mason team,','',`Here's the version of the ${CLIENT} plan I'd like to talk about.`,'',
+  `Starting from: ${META[t].name}${custom?' (my version)':' as proposed'}`,
+  `Monthly: ${usd(r.monthly)} (${usd(r.mason)} to Mason)`,`One-time: ${usd(r.oneTime)}`,`Year one: ${usd(r.year)}`,
+  `Target ${OUTCOME} a month: ${num(r.orders)}`,'',
+  'Included:',...inc.map(x=>'- '+x),'',...(out.length?['Not included:',...out.map(x=>'- '+x),'']:[]),
+  'See it: '+linkFor(t),'',''];
+ return 'mailto:'+MAILTO+'?subject='+encodeURIComponent(`${CLIENT} plan: my version of ${META[t].name}`)+'&body='+encodeURIComponent(L.join('\n'));
+}
+function applyPick(){
+ let q=null;try{q=new URLSearchParams(location.search).get('pick');}catch(e){}
+ if(!q)return;
+ const p=parsePick(q);
+ if(p){SEL[p.o.t]=p.o;if(p.a)A=p.a;save();}
+ history.replaceState(null,'',location.pathname+(location.hash||(p?'#tier-'+p.o.t:'')));
+}
+function pillars(){
+ $('#pillars-list').innerHTML=pillarData().map(p=>`<article class="pillar"><div><p class="pn">${p[0]}</p><h2>${p[1]}</h2><div class="fig0">${p[2]}<small>${p[3]}</small></div><div style="margin-top:18px">${p[4]}</div></div>${p[5]}</article>`).join('');
+}
+function refresh(){cards();pillars();econ();if($('#md').open){const y=$('.md-sc').scrollTop;menu();$('.md-sc').scrollTop=y;}}
+function openTier(t,push=true){
+ cur=t;menu();
+ const md=$('#md');if(!md.open)md.showModal();
+ $('.md-sc').scrollTop=0;
+ if(push&&location.hash!=='#tier-'+t)history.replaceState(null,'','#tier-'+t);
+}
+const keepScroll=f=>{const y=$('.md-sc').scrollTop;f();save();menu();$('.md-sc').scrollTop=y;};
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.tc');if(b)openTier(b.dataset.t);});
+$('#md-x').addEventListener('click',()=>$('#md').close());
+$('#md').addEventListener('close',()=>{if(location.hash.startsWith('#tier-'))history.replaceState(null,'','#tiers');const b=document.querySelector('.tc[data-t="'+cur+'"]');b&&b.focus();econ();});
+$('#md').addEventListener('click',e=>{if(e.target===$('#md'))$('#md').close();});
+$('#md-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openTier(b.dataset.t);});
+$('#menu').addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(!i)return;keepScroll(()=>{SEL[cur][i.dataset.k]=i.checked?1:0;});const ni=document.getElementById(i.id);ni&&ni.focus({preventScroll:true});});
+$('#menu').addEventListener('click',e=>{
+ const m=e.target.closest('[data-m]'),h=e.target.closest('[data-hr]'),hs=e.target.closest('[data-hrs]');
+ if(m)keepScroll(()=>{SEL[cur].m=+m.dataset.m;});
+ else if(h)keepScroll(()=>{SEL[cur].hr=+h.dataset.hr;});
+ else if(hs)keepScroll(()=>{SEL[cur].hrs=+hs.dataset.hrs;});});
+$('#rcpt').addEventListener('click',e=>{if(e.target.id==='rs'){SEL[cur]={...PRESET[cur]};save();menu();}
+ if(e.target.id==='copy'){const u=linkFor(cur),done=()=>{$('#copied').textContent='Link copied. Paste it anywhere.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>window.prompt('Copy this link:',u));else window.prompt('Copy this link:',u);}});
+$('#scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;A[SCEN_KEY]=SCEN[b.dataset.s];save();refresh();});
+
+function show(){
+ const h=(location.hash||'#problem').slice(1);
+ const step=h==='research'?'r':h==='pillars'?'2':(h==='tiers'||h.startsWith('tier-'))?'3':'1';
+ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.id==='s'+step));
+ document.querySelectorAll('.steps0 a').forEach(a=>a.setAttribute('aria-current',a.dataset.step===step?'step':'false'));
+ const t=h.replace('tier-','');
+ if(!h.startsWith('tier-')&&$('#md').open)$('#md').close();
+ if(h.startsWith('tier-')&&['a','b','c'].includes(t)&&!($('#md').open&&cur===t))openTier(t,false);
+}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h.startsWith('tier-'))window.scrollTo(0,0);show();});
+
+if(window.MasonSOW)MasonSOW.register(sowSelection);
+try{if(!sessionStorage.getItem(SLUG+'-opened')){sessionStorage.setItem(SLUG+'-opened','1');navigator.sendBeacon('/api/proposal-open',JSON.stringify({p:location.pathname,pick:new URLSearchParams(location.search).get('pick')||''}))}}catch(e){}
+applyPick();site();inputs();cards();pillars();econ();show();
+}
+</script>
+</body></html>
