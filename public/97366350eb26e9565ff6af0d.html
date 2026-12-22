@@ -523,8 +523,8 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
     <div class="kpre"><div class="seg" id="scen" role="group" aria-label="Scenario"><button data-s="low" aria-pressed="false">Cautious</button><button data-s="base" aria-pressed="true">Base</button><button data-s="high" aria-pressed="false">Strong</button></div><p class="kcpo">= <b id="o-cpo">$60</b> in ads per order</p></div>
    </div>
    <div class="kin">
-    <label>Average order<span class="kf">$<input type="number" id="in-aov" min="1" step="10" value="200"></span><small>A sheet set and pillowcases. Our working number until we have your prices</small></label>
-    <label>Margin<span class="kf"><input type="number" id="in-mg" min="0" max="100" step="1" value="65">%</span><small>What's left after making and shipping it. Higher because you own the mill</small></label>
+    <label>Average order<span class="kf">$<input type="number" id="in-aov" min="1" step="1" value="139"></span><small>A sheet set and pillowcases. Our working number until we have your prices</small></label>
+    <label>Margin<span class="kf"><input type="number" id="in-mg" min="0" max="100" step="1" value="60">%</span><small>What's left after making and shipping it. Higher because you own the mill</small></label>
    </div>
    <h3 style="font:600 17px 'DM Sans',sans-serif;margin:0 0 4px">A month at full pace, first orders only</h3>
    <div class="ktw"><table class="ktab"><thead><tr><th></th><th>Tier A</th><th>Tier B</th><th>Tier C</th></tr></thead><tbody id="keep"></tbody></table></div>
@@ -540,7 +540,7 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
     <div class="ktip" id="ktip" hidden></div>
    </div>
    <div class="ktw"><table class="ktab"><thead><tr><th></th><th>Tier A</th><th>Tier B</th><th>Tier C</th></tr></thead><tbody id="keep3"></tbody></table></div>
-   <p class="hint" style="margin:12px 0 0">Repeat orders come from email, SMS and remarketing. Remarketing money comes out of the ad budget, so from year two there are fewer new customers. SEO, AI search, Amazon, organic social and email each add a set number of first orders a month, enough to cover their fee plus 15%. Card fees, returns and taxes aren't counted either. Targets, not guarantees.</p>
+   <p class="hint" style="margin:12px 0 0">Repeat orders come from email, SMS and remarketing. Remarketing money comes out of the ad budget, so from year two there are fewer new customers. SEO, AI search, Amazon, organic social and email each add a set number of first orders a month. Card fees, returns and taxes aren't counted either. Targets, not guarantees.</p>
   </section>
 
   <details class="how card">
@@ -552,14 +552,14 @@ details.how summary:focus-visible{outline:2px solid var(--lime)}
           <li><b>Ads buy orders.</b> The base case is $1.20 a click with 2% of visitors buying, about $60 an order. Mason's home brands averaged $61 an order on Meta last holiday season.</li>
           <li><b>A planned campaign makes the ads cheaper.</b> With campaign planning and production, the model lowers the cost per order by 15%.</li>
           <li><b>Creators sell on their own.</b> The creator program is modeled at 30 orders a month, paid at 15% commission.</li>
-          <li><b>Orders average $200,</b> a sheet set and pillowcases. That's our working number until we have your final prices.</li>
+          <li><b>Orders average $139,</b> a sheet set and pillowcases. That's our working number until we have your final prices.</li>
           <li><b>Nothing monthly starts until launch,</b> about month 4. Before then you pay only the one-time work: setup, the shoot, the brand library and any email build. First-12-month totals count 9 months of ads and fees.</li>
         </ol>
       </div>
       <div>
         <h3>Cost per order</h3>
         <p>This is the least certain number, because SWAASA has no sales history yet. Change the cost per click or conversion rate above and every tier recalculates. Cautious is $1.40 a click at 1.6%, about $87 an order. Strong is $1.00 a click at 2.5%, about $40.</p>
-        <p class="hint">The New York flight is modeled as a 20% lift on paid orders while it runs, measured against the rest of the country. SEO, AI search, Amazon, organic social and email each add a set number of orders a month, enough to cover their fee plus 15%.</p>
+        <p class="hint">The New York flight is modeled as a 20% lift on paid orders while it runs, measured against the rest of the country. SEO, AI search, Amazon, organic social and email each add a set number of orders a month.</p>
       </div>
     </div>
   </details>
@@ -589,7 +589,7 @@ const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 const num=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
 const CVRP={low:[1.40,1.6],base:[1.20,2.0],high:[1.00,2.5]}; /* cost per click, conversion %; base ≈ $60/order, in line with Mason home brands' $61 on Meta, holiday 2025 */
 const SCEN={low:1,base:1,high:1,custom:1};
-let scen='base',CPC=1.20,CVR=2.0,AOV=200,MARGIN=65,REP=3,RM=25;
+let scen='base',CPC=1.20,CVR=2.0,AOV=139,MARGIN=60,REP=3,RM=25;
 const cpoBase=()=>CPC/(CVR/100);
 const CRATE=250,AFF_ORDERS=30,NYC_MEDIA=180000,CPM=29.88;
 const MEDIA=[0,10000,20000,30000];
