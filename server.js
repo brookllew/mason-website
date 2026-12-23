@@ -172,6 +172,7 @@ const PROPOSALS = {
   '/01bd83193215cf297a6c8e0d': '3ZRO go-to-market plan',
   '/09f7a583075d67c9e4f3a78e': '3ZRO go-to-market plan (Ben original)',
   '/81453857b7e24d8d679b817e': 'DUS Padel local search + partner plan',
+  '/7d3f8e836e08f200bb82e2f8': 'Floof Living creator program plan',
 };
 const ALERT_CHANNEL = process.env.PROPOSAL_ALERT_CHANNEL || 'UJFBER41Y'; // Brook (DM)
 const recentOpens = new Map(); // ip|page -> last ping time; one ping per 30 min
