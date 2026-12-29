@@ -76,6 +76,9 @@ figcaption{margin-top:18px;font-size:16px;color:#3b3833;max-width:52ch}figcaptio
 .room{position:relative;box-shadow:0 1px 2px #0002,0 18px 44px #0002}.room img{box-shadow:none}.room video{position:absolute;left:25.065%;top:12.5%;width:46.55%;height:45.03%;object-fit:cover;display:block}
 .tvfilm figcaption{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:none}.tvfilm button{font:500 16px/1 "DM Sans",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid #1c1b1966;border-radius:4px;min-width:92px;min-height:44px;padding:0 16px;cursor:pointer}.tvfilm button:hover{border-color:var(--ink)}
 @media(max-width:760px){.reveal{min-height:min(88vh,720px)}.c2 .reveal>img{object-position:62% center}.c2 .reveal h2{margin:26px 20px 0;font-size:46px;line-height:1.02}.c1 .reveal h2{font-size:46px}.c2 .reveal:after{background:linear-gradient(#f7e6cdb3,#f7e6cd00 42%)}.owners{grid-template-columns:1fr}.owners>div:last-child{margin-top:0;grid-template-columns:1fr 1fr;gap:16px}}
+.first{margin-top:clamp(44px,5vw,76px)}.spot{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}.spot figcaption{margin:0}
+.series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);align-items:start}.own figure:nth-child(2){margin-top:clamp(28px,4.4vw,64px)}.own figure:nth-child(3){margin-top:clamp(12px,1.9vw,28px)}.serial{margin-top:28px}
+@media(max-width:760px){.spot{grid-template-columns:1fr;gap:18px}.series{grid-template-columns:1fr 1fr;gap:18px 16px}.series figure:first-child{grid-column:1/-1}.own figure:nth-child(n){margin-top:0}}
 </style>
 </head>
 <body>
@@ -133,20 +136,24 @@ figcaption{margin-top:18px;font-size:16px;color:#3b3833;max-width:52ch}figcaptio
 
 <section class="ads"><div class="w">
 <h2>The Ads for “You’ll know”</h2>
-<div class="pair">
+<figure class="ad tvfilm first"><div class="room"><img src="0c16c03f6b566fe4f675d119/m-tv.jpg" alt="A living room with the “You’ll know.” film playing on the television"><video muted playsinline preload="metadata" src="0c16c03f6b566fe4f675d119/youll-know-film.mp4" aria-label="Black suitcases pass on a baggage carousel. A red ROAM suitcase comes into view, followed by the line “You’ll know.” and the ROAM logo."></video></div><figcaption><b>Connected TV: Animated Concept</b><button type="button" hidden>Play</button></figcaption></figure>
+<div class="spot gap"><figure class="ad"><img src="0c16c03f6b566fe4f675d119/tv-end-frame.jpg" alt="Television end frame: a red suitcase on a carousel at dusk" loading="lazy"></figure><figcaption><b>Connected TV: 30 seconds</b>Black bag after black bag. People lean in and check tags. One woman stands back, reading. She closes her book and steps forward before we see why. Her ROAM comes around. The final frame is shown here.</figcaption></div>
+<div class="series gap">
 <figure class="ad"><img src="0c16c03f6b566fe4f675d119/print-1-carousel.jpg" alt="Print ad: one red suitcase on a carousel of black bags. You’ll know." loading="lazy"><figcaption><b>Print: the carousel</b>Designed as a full page for a title such as the New York Times or Condé Nast Traveler.</figcaption></figure>
 <figure class="ad"><img src="0c16c03f6b566fe4f675d119/print-2-workshop.jpg" alt="Print ad: suitcase parts laid out on a workbench. You’ll know. You chose every piece." loading="lazy"><figcaption><b>Print: the workshop</b>Presents hand assembly and customization in a single image.</figcaption></figure>
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/print-3-detail.jpg" alt="Print ad: close view of the raised ridges on a glossy red shell. You’ll know." loading="lazy"><figcaption><b>Print: the detail</b>A close view of the shell, emphasizing precision and finish.</figcaption></figure>
 </div>
-<figure class="ad gap"><img src="0c16c03f6b566fe4f675d119/tv-end-frame.jpg" alt="Television end frame: a red suitcase on a carousel at dusk" loading="lazy"><figcaption><b>Connected TV: 30 seconds</b>Black bag after black bag. People lean in and check tags. One woman stands back, reading. She closes her book and steps forward before we see why. Her ROAM comes around. The final frame is shown here.</figcaption></figure>
-<div class="radio gap">
-<div><h3>Streaming audio and radio: 30 seconds</h3><p style="margin-top:14px;max-width:42ch">The demonstration relies on contrast between the wheels. All of the sounds would be genuine recordings made on the same floor.</p></div>
-<div class="script"><p><i>Loud suitcase wheels rattle over tile.</i></p><p>That’s a suitcase.</p><p><i>More rattling. A squeak.</i></p><p>That’s another one.</p><p><i>Three seconds of quiet.</i></p><p>That’s a ROAM. Hand-assembled in the USA, in the colors you choose, with a lifetime warranty. Roll it once. You’ll know.</p></div>
-</div>
+<figure class="ad gap"><img src="0c16c03f6b566fe4f675d119/m-paper.jpg" alt="Newspaper mockup: the carousel ad as a full page" loading="lazy"><figcaption><b>New York Times: full page</b>The carousel execution as a full-page print advertisement.</figcaption></figure>
+<figure class="ad gap"><img src="0c16c03f6b566fe4f675d119/c-mag.jpg" alt="Magazine mockup: the workshop ad opposite a travel article" loading="lazy"><figcaption><b>Travel magazine</b>The workshop execution opposite a travel feature.</figcaption></figure>
+<figure class="ad gap"><img src="0c16c03f6b566fe4f675d119/m-web.jpg" alt="Digital publisher mockup: a wide “You’ll know.” ad within an article" loading="lazy"><figcaption><b>Premium digital publisher</b>A wide-format unit within an article.</figcaption></figure>
 <div class="mp gap">
 <figure class="ad"><img src="0c16c03f6b566fe4f675d119/meta-story-wheel.jpg" alt="Instagram story: close-up of a suitcase wheel on marble. Roll it once. You’ll know." loading="lazy"><figcaption><b>Instagram and Facebook</b>A close view of the wheel, for stories and paid social.</figcaption></figure>
 <figure class="ad"><img src="0c16c03f6b566fe4f675d119/pmax-landscape.jpg" alt="Google display ad: You’ll know. 100-day trial. Lifetime warranty." loading="lazy"><figcaption><b>Google</b>For active shoppers, the line is supported by the 100-day trial and lifetime warranty.</figcaption></figure>
 </div>
-<figure class="ad tvfilm gap"><div class="room"><img src="0c16c03f6b566fe4f675d119/m-tv.jpg" alt="A living room with the “You’ll know.” film playing on the television"><video muted playsinline preload="metadata" src="0c16c03f6b566fe4f675d119/youll-know-film.mp4" aria-label="Black suitcases pass on a baggage carousel. A red ROAM suitcase comes into view, followed by the line “You’ll know.” and the ROAM logo."></video></div><figcaption><b>Connected TV: Animated Concept</b><button type="button" hidden>Play</button></figcaption></figure>
+<div class="radio gap">
+<div><h3>Streaming audio and radio: 30 seconds</h3><p style="margin-top:14px;max-width:42ch">The demonstration relies on contrast between the wheels. All of the sounds would be genuine recordings made on the same floor.</p></div>
+<div class="script"><p><i>Loud suitcase wheels rattle over tile.</i></p><p>That’s a suitcase.</p><p><i>More rattling. A squeak.</i></p><p>That’s another one.</p><p><i>Three seconds of quiet.</i></p><p>That’s a ROAM. Hand-assembled in the USA, in the colors you choose, with a lifetime warranty. Roll it once. You’ll know.</p></div>
+</div>
 </div></section>
 
 <section class="dark"><div class="w">
@@ -190,15 +197,24 @@ figcaption{margin-top:18px;font-size:16px;color:#3b3833;max-width:52ch}figcaptio
 
 <section class="ads"><div class="w">
 <h2>The Ads for “This one is Ruth’s”</h2>
-<div class="owners"><div><figure class="ad"><img src="0c16c03f6b566fe4f675d119/ruth-1-hall.jpg" alt="Print ad: a navy suitcase with pink trim in a sunlit front hall. This one is Ruth’s." loading="lazy"></figure><figcaption><b>Print: the owners</b>Each ad introduces a new owner, setting and color combination, so the series can be extended over time.</figcaption></div><div><figure class="ad"><img src="0c16c03f6b566fe4f675d119/ruth-3-june.jpg" alt="Print ad: a red suitcase with black trim in an artist’s studio. This one is June’s." loading="lazy"></figure><figure class="ad"><img src="0c16c03f6b566fe4f675d119/ruth-2-walter.jpg" alt="Print ad: a matte black suitcase with green trim on a lakeside porch. This one is Walter’s." loading="lazy"></figure></div></div>
-<figure class="ad gap"><img src="0c16c03f6b566fe4f675d119/ruth-tv.jpg" alt="Television end frame: two suitcases outside a hotel room. This one is Ruth’s. That one is not." loading="lazy"><figcaption><b>Connected TV: 30 seconds</b>A hotel hallway, early. Two suitcases wait outside a door. A porter reaches for the black one and stops. From inside the room, a woman says, “The other one.” The final frame is shown here.</figcaption></figure>
-<div class="radio gap">
-<div><h3>Streaming audio and radio: 30 seconds</h3><p style="margin-top:14px;max-width:42ch">A roll call at baggage claim, in which only one owner recognizes her bag.</p></div>
-<div class="script"><p><i>A baggage carousel turns.</i></p><p>Whose is this one? <i>Nobody answers.</i></p><p>Black, medium. Anyone? <i>Nobody answers.</i></p><p>Navy, with pink handles?</p><p><i>A woman, right away:</i> That’s mine.</p><p>This one is Ruth’s. Yours could be any color you like. ROAM. Made to order, and hand-assembled in the USA.</p></div>
+<figure class="ad tvfilm first"><div class="room"><img src="0c16c03f6b566fe4f675d119/m-tv-ruth.jpg" alt="A living room with the “This one is Ruth’s.” film playing on the television"><video muted playsinline preload="metadata" src="0c16c03f6b566fe4f675d119/ruth-film.mp4" aria-label="In a hotel hallway, a porter’s shadow reaches for a black suitcase and stops. The view moves to a navy suitcase with pink trim, followed by the lines “This one is Ruth’s. That one is not.” and the ROAM logo."></video></div><figcaption><b>Connected TV: Animated Concept</b><button type="button" hidden>Play</button></figcaption></figure>
+<div class="spot gap"><figure class="ad"><img src="0c16c03f6b566fe4f675d119/ruth-tv.jpg" alt="Television end frame: two suitcases outside a hotel room. This one is Ruth’s. That one is not." loading="lazy"></figure><figcaption><b>Connected TV: 30 seconds</b>A hotel hallway, early. Two suitcases wait outside a door. A porter reaches for the black one and stops. From inside the room, a woman says, “The other one.” The final frame is shown here.</figcaption></div>
+<div class="series own gap">
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/ruth-1-hall.jpg" alt="Print ad: a navy suitcase with pink trim in a sunlit front hall. This one is Ruth’s." loading="lazy"></figure>
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/ruth-2-walter.jpg" alt="Print ad: a matte black suitcase with green trim on a lakeside porch. This one is Walter’s." loading="lazy"></figure>
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/ruth-3-june.jpg" alt="Print ad: a red suitcase with black trim in an artist’s studio. This one is June’s." loading="lazy"></figure>
 </div>
+<figcaption class="serial"><b>Print: the owners</b>Each ad introduces a new owner, setting and color combination, so the series can be extended over time.</figcaption>
+<figure class="ad gap"><img src="0c16c03f6b566fe4f675d119/r-paper.jpg" alt="Newspaper mockup: Ruth’s ad as a full page" loading="lazy"><figcaption><b>New York Times: full page</b>Ruth’s execution as a full-page print advertisement.</figcaption></figure>
+<figure class="ad gap"><img src="0c16c03f6b566fe4f675d119/r-mag.jpg" alt="Magazine mockup: Walter’s ad opposite a travel article" loading="lazy"><figcaption><b>Travel magazine</b>Walter’s execution opposite a travel feature.</figcaption></figure>
+<figure class="ad gap"><img src="0c16c03f6b566fe4f675d119/r-web.jpg" alt="Digital publisher mockup: a wide “This one is June’s.” ad within an article" loading="lazy"><figcaption><b>Premium digital publisher</b>June’s execution as a wide-format unit within an article.</figcaption></figure>
 <div class="mp gap">
 <figure class="ad"><img src="0c16c03f6b566fe4f675d119/ruth-story.jpg" alt="Instagram story: trim and shell colors on a workbench. This one is yours." loading="lazy"><figcaption><b>Instagram and Facebook</b>Links directly to the color customizer.</figcaption></figure>
 <figure class="ad"><img src="0c16c03f6b566fe4f675d119/ruth-google.jpg" alt="Google display ad: This one is yours. Choose your colors. 100-day trial. Lifetime warranty." loading="lazy"><figcaption><b>Google</b>For active shoppers, the ad highlights customization, the 100-day trial and the lifetime warranty.</figcaption></figure>
+</div>
+<div class="radio gap">
+<div><h3>Streaming audio and radio: 30 seconds</h3><p style="margin-top:14px;max-width:42ch">A roll call at baggage claim, in which only one owner recognizes her bag.</p></div>
+<div class="script"><p><i>A baggage carousel turns.</i></p><p>Whose is this one? <i>Nobody answers.</i></p><p>Black, medium. Anyone? <i>Nobody answers.</i></p><p>Navy, with pink handles?</p><p><i>A woman, right away:</i> That’s mine.</p><p>This one is Ruth’s. Yours could be any color you like. ROAM. Made to order, and hand-assembled in the USA.</p></div>
 </div>
 </div></section>
 
@@ -362,9 +378,9 @@ function sum(){
 function deps(){I.filter(i=>i.need).forEach(i=>{const c=box.querySelector(`[data-k=${i.k}]`),ok=box.querySelector(`[data-k=${i.need}]`).checked;c.disabled=!ok;if(!ok)c.checked=false;});sum();}
 box.addEventListener('change',deps);deps();
 
-(()=>{const f=document.querySelector('.tvfilm'),v=f.querySelector('video'),b=f.querySelector('button');let held=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.tvfilm').forEach(f=>{const v=f.querySelector('video'),b=f.querySelector('button');let held=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const L=()=>{b.textContent=v.ended?'Replay':v.paused?'Play':'Pause'};b.hidden=false;L();['play','pause','ended'].forEach(e=>v.addEventListener(e,L));
 b.onclick=()=>{if(v.paused||v.ended){held=false;v.play()}else{held=true;v.pause()}};
-new IntersectionObserver(q=>{const n=q[q.length-1].intersectionRatio;if(n>=.5){if(!held&&!v.ended)v.play().catch(L)}else if(n<.2&&!v.paused)v.pause()},{threshold:[0,.1,.2,.5,.6]}).observe(f.querySelector('.room'))})();
+new IntersectionObserver(q=>{const n=q[q.length-1].intersectionRatio;if(n>=.5){if(!held&&!v.ended)v.play().catch(L)}else if(n<.2&&!v.paused)v.pause()},{threshold:[0,.1,.2,.5,.6]}).observe(f.querySelector('.room'))});
 </script>
 </body></html>
