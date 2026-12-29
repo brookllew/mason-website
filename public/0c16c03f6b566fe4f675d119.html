@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAM: one idea for 2027 | Mason</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f1eee8;--ink:#1c1b19;--mute:#68645c;--line:#d5cfc3;--green:#1d4a35;--serif:Baskerville,"Libre Baskerville",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,88px);max-width:13ch}
+h2{font-size:clamp(32px,4.4vw,58px);max-width:24ch}
+h3{font-size:25px;line-height:1.2}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+section{padding:clamp(72px,10vw,144px) 0}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:28px}
+.logo svg{display:block;width:150px;height:auto}.by{color:var(--mute);font-size:15px}
+.open{padding-top:clamp(80px,9vw,150px);padding-bottom:clamp(90px,10vw,170px)}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:60ch;margin-top:28px;color:#3b3833}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px);margin-top:clamp(44px,6vw,80px)}
+.facts b{display:block;font:400 clamp(60px,8vw,112px)/1 var(--serif);letter-spacing:-.03em;color:var(--green)}
+.facts p{margin-top:12px;max-width:28ch}
+.src{font-size:14px;color:var(--mute);margin-top:44px;max-width:75ch}
+.insight{border-top:1px solid var(--line)}
+.turn{font:400 clamp(25px,3vw,40px)/1.32 var(--serif);max-width:27ch;margin-top:clamp(56px,7vw,96px)}
+.reveal{padding:0;position:relative;min-height:min(100vh,56.25vw,1000px);background:#14110f;color:#fff;overflow:hidden;display:flex;align-items:center}
+.reveal>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reveal:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 38%,#000b 82%)}
+.reveal h2{position:relative;z-index:1;margin-left:56%;font-size:clamp(46px,7.6vw,124px);max-width:none;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.means{margin-top:56px}.means h3{margin-bottom:12px}.means p{max-width:46ch}
+.ads{background:#e6e1d7}
+.ad img{display:block;width:100%;height:auto;box-shadow:0 1px 2px #0002,0 18px 44px #0002}
+figcaption{margin-top:18px;font-size:16px;color:#3b3833;max-width:52ch}figcaption b{display:block;color:var(--ink);font-weight:700}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:56px}
+.gap{margin-top:clamp(64px,8vw,112px)}
+.mp{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,5vw,72px);align-items:center}
+.radio{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,6vw,96px);align-items:start}
+.script{font:400 clamp(20px,2vw,26px)/1.45 var(--serif)}.script p{margin-bottom:18px}.script i{color:var(--mute)}
+.cities{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(18px,2.4vw,32px);margin-top:56px}
+.cities figure{grid-column:span 2}.cities figure:nth-child(-n+2){grid-column:span 3}
+.ai{background:var(--green);color:#f4f1ea}.ai p{max-width:58ch}.ai .two{margin-top:44px}.ai h3{margin-bottom:12px}
+.scroll{overflow-x:auto;margin-top:44px}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;vertical-align:top;padding:18px 24px 18px 0;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mute);font-size:15px}td:first-child{font-weight:700}
+.price{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:clamp(32px,5vw,80px);margin-top:52px;align-items:start}
+.item{display:grid;grid-template-columns:28px 1fr auto;gap:4px 16px;padding:22px 0;border-top:1px solid var(--line);cursor:pointer}
+.item input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--green)}
+.item b{font-size:18px}.item .c{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}.item p{grid-column:2/4;color:#4a463f;font-size:16px;max-width:60ch}
+.fixed{cursor:default}.tick{color:var(--green);font-weight:700}
+.sum{position:sticky;top:24px;background:#fff;padding:28px;border-radius:4px}
+.sum dl{margin:18px 0 0;display:grid;grid-template-columns:1fr auto;gap:12px 16px;font-size:16px}.sum dt{color:var(--mute)}.sum dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sum .t{border-top:1px solid var(--line);padding-top:14px;color:var(--ink);font-weight:700}
+.sum .n{font-size:14px;color:var(--mute);margin-top:20px}
+.end{background:#171512;color:#f4f1ea;text-align:left}.end p{max-width:52ch;margin-top:26px}
+.end .logo svg *{fill:#f4f1ea!important}.end .logo{margin-top:64px}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media(max-width:760px){.facts,.two,.pair,.radio,.price,.mp{grid-template-columns:1fr}.cities figure,.cities figure:nth-child(-n+2){grid-column:span 6}.reveal{min-height:min(78vh,680px);align-items:flex-start}.reveal>img{object-position:24% center}.reveal:after{background:linear-gradient(#000b,#0000 45%)}.reveal h2{margin:52px 20px 0}.mp figure:first-child{max-width:340px}.sum{position:static}.facts b{font-size:76px}}
+</style>
+</head>
+<body>
+<header class="w top"><div class="logo" aria-label="ROAM"><svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" width="500.28" height="57.77" viewBox="0 0 500.28 57.77">
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <polygon points="210.57 55.51 .02 55.51 .02 42.26 210.6 42.26 210.57 55.51"/>
+      <polygon points="210.63 16.13 0 16.14 .06 2.93 210.56 2.93 210.63 16.13"/>
+      <polygon points="488.97 56.53 488.87 23.47 471.47 56.51 458.69 56.52 441.29 23.48 441.22 55.87 430.52 55.89 430.52 2.48 443.38 2.51 465.61 44.25 487.83 2.54 500.28 2.56 500.26 56.5 488.97 56.53"/>
+      <path d="M270.34,55.95l-6.45-15.8h-30.14s-.02,16.4-.02,16.4l-11.83-.08V2.48s45.93,0,45.93,0c5.38.95,9.58,4.13,12.17,8.83,4.92,8.88,2.66,19.9-5.38,26.4l7.34,18.07-11.63.16ZM271.27,22.16c.37-3.87-1.87-6.97-5.49-7.52h-31.53s.03,13.32.03,13.32l32.43-.11c2.77,0,4.32-3.26,4.55-5.69Z"/>
+      <path d="M313.53,56.91c-4.91-.92-9.02-2.97-12.74-5.9-8.36-6.59-10.47-14.95-9.69-25.42.91-12.29,9.85-22.41,22.01-24.68,6.05-1.13,11.94-1.26,18-.05,8.29,1.66,15.66,6.6,19.45,14.31s4.3,17.5.91,25.71-11.41,14.24-20.34,16.03c-5.88,1.18-11.61,1.13-17.59,0ZM328.01,46.07c4.89-1.12,8.53-3.86,11.16-7.9,1.85-2.83,2.15-6.03,2.15-9.49,0-5.13-1.72-10.43-6.18-13.36-6.51-4.29-14.65-4.66-21.87-2.03-4.53,1.65-7.86,5.03-9.18,9.68-2.26,7.94-.46,17.44,7.4,21.27,5.11,2.49,10.81,3.13,16.51,1.82Z"/>
+      <path d="M405.19,43.26h-30.84s-6.32,12.63-6.32,12.63l-11.77-.04,25.44-53.31,14.95-.07,25.94,53.24-11.12.15-6.28-12.61ZM398.61,31.47l-8.89-17.92-8.96,17.95,17.85-.03Z"/>
+    </g>
+  </g>
+</svg></div><div class="by">Mason, for Charlie, Tom and Andrew</div></header>
+<main>
+<div class="w open"><h1>They’ve owned enough luggage to know the difference.</h1>
+<p class="lead">You asked us for one idea, big enough to carry a year and rooted in what your customers told Andrew. This is that idea, and ten ads that show what it can do.</p></div>
+
+<section class="insight"><div class="w">
+<h2>What your owners said when they could pick only one answer</h2>
+<div class="facts">
+<div><b>29%</b><p>“I feel confident I made the right choice for the long term.”</p></div>
+<div><b>24%</b><p>“My ROAM is unmistakably mine.”</p></div>
+<div><b>1%</b><p>“It feels good when people stop to compliment my ROAM.”</p></div>
+</div>
+<p class="turn">79% were replacing another bag. 69% paid more than they had before. They did the research and they traded up. Almost none of them did it for the compliments.</p>
+<p class="lead">Most luxury luggage promises that other people will notice. Your owners describe something quieter and harder to copy: the private certainty of having chosen well.</p>
+<p class="src">Source: ROAM Owner Study, November 2026. 131 owners who spent $250 or more, clearance excluded. Voluntary responses, so read it as directional. The three figures are the shares of owners who chose that one statement as the best description of how they feel.</p>
+</div></section>
+
+<section class="reveal"><img src="0c16c03f6b566fe4f675d119/reveal.jpg" alt="A green ROAM suitcase coming around an airport carousel among black bags"><h2>You’ll know.</h2></section>
+
+<section><div class="w">
+<h2>Two words that carry both answers</h2>
+<div class="two means">
+<div><h3>You’ll know it’s the right one.</h3><p>The wheels, the hand assembly and the lifetime warranty stop being a list of features. Each becomes a way that you know.</p></div>
+<div><h3>You’ll know it’s yours.</h3><p>You chose the shell, the zipper, the handles and the wheels. On a belt of black bags, nobody has to check a tag.</p></div>
+</div>
+<p class="turn">Every ad follows one rule: show one moment, name one fact, then stop.</p>
+<p class="lead">Tumi stays out of the headline. It’s a true and valuable part of the story, and it works best as the last thing people learn about ROAM.</p>
+</div></section>
+
+<section class="ads"><div class="w">
+<h2>The campaign</h2>
+<div class="pair">
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/print-1-carousel.jpg" alt="Print ad: one green suitcase on a carousel of black bags. You’ll know." loading="lazy"><figcaption><b>Print: the carousel</b>The whole idea in one picture. Built for a full page in the New York Times or Condé Nast Traveler.</figcaption></figure>
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/print-2-workshop.jpg" alt="Print ad: suitcase parts laid out on a workbench. You’ll know. You chose every piece." loading="lazy"><figcaption><b>Print: the workshop</b>Hand assembly and customization in one quiet frame.</figcaption></figure>
+</div>
+<figure class="ad gap"><img src="0c16c03f6b566fe4f675d119/tv-end-frame.jpg" alt="Television end frame: a green suitcase on a carousel at dusk" loading="lazy"><figcaption><b>Television: 30 seconds</b>Black bag after black bag. People lean in and check tags. One woman stands back, reading. She closes her book and steps forward before we see why. Her ROAM comes around. This is the last frame.</figcaption></figure>
+<div class="radio gap">
+<div><h3>Radio: 30 seconds</h3><p style="margin-top:14px;max-width:42ch">The product demonstration is silence. We’d record a real ROAM on a real floor.</p></div>
+<div class="script"><p><i>Loud suitcase wheels rattle over tile.</i></p><p>That’s a suitcase.</p><p><i>More rattling. A squeak.</i></p><p>That’s another one.</p><p><i>Three seconds of quiet.</i></p><p>That’s a ROAM. Hand-assembled in the USA, in the colors you choose, with a lifetime warranty. Roll it once. You’ll know.</p></div>
+</div>
+<div class="mp gap">
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/meta-story-wheel.jpg" alt="Instagram story: close-up of a suitcase wheel on marble. Roll it once. You’ll know." loading="lazy"><figcaption><b>Instagram and Facebook</b>The wheel, close enough to touch.</figcaption></figure>
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/pmax-landscape.jpg" alt="Google display ad: You’ll know. 100-day trial. Lifetime warranty." loading="lazy"><figcaption><b>Google</b>For people already shopping, the same line with the reasons to act: a 100-day trial and a lifetime warranty.</figcaption></figure>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>The same line, anywhere they’re going</h2>
+<p class="lead">One bag and one quiet place, with a different color combination in each city.</p>
+<div class="cities">
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/city-paris.jpg" alt="Slate blue suitcase beside the Seine in Paris" loading="lazy"></figure>
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/city-rome.jpg" alt="Graphite suitcase against an ochre wall in Rome" loading="lazy"></figure>
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/city-new-york.jpg" alt="Black and tan suitcase outside a New York doorway in snow" loading="lazy"></figure>
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/city-kyoto.jpg" alt="Red suitcase in a misty Kyoto lane" loading="lazy"></figure>
+<figure class="ad"><img src="0c16c03f6b566fe4f675d119/city-london.jpg" alt="Green suitcase on a white London terrace" loading="lazy"></figure>
+</div></div></section>
+
+<section class="ai"><div class="w">
+<h2>Nobody flew to Kyoto</h2>
+<p class="lead" style="color:inherit">Every picture on this page was made with AI. It gives ROAM locations that would otherwise need travel, permits and a crew.</p>
+<div class="two">
+<div><h3>What AI does here</h3><p>It builds the place, the light and the weather. When an idea works, we can try it in another city or another color without another shoot.</p></div>
+<div><h3>What stays real</h3><p>These are concepts, and the bags are close likenesses. You’ll see details that aren’t right. Finished ads would use photographs of the actual product, and the film would use real people.</p></div>
+</div></div></section>
+
+<section><div class="w">
+<h2>The first three tests, and what each one is for</h2>
+<p class="lead">These run on Instagram and Facebook inside your current plan.</p>
+<div class="scroll"><table><thead><tr><th>Ad</th><th>The question it answers</th><th>If it wins</th></tr></thead><tbody>
+<tr><td>The wheel</td><td>Does showing how it rolls bring in new customers?</td><td>We film more product moments: zipper, handle, shell.</td></tr>
+<tr><td>The carousel</td><td>Does “unmistakably mine” work on people who’ve never owned one?</td><td>Color and customization lead the next round.</td></tr>
+<tr><td>The old bag</td><td>Do people replacing worn-out luggage respond to trading up?</td><td>We build a full set of ads for replacement buyers.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="insight" id="price"><div class="w">
+<h2>What it costs</h2>
+<p class="lead">Your $8,000 a month doesn’t change. We’ve checked the pieces we recommend for launch. Check or uncheck anything and the total follows.</p>
+<div class="price"><div>
+<div class="item fixed"><span class="tick">✓</span><b>Already in your plan</b><span class="c">$8,000 a month</span><p>Meta, Google and connected TV management, plus 15 creative assets a month. The three tests and the Google ads come out of this.</p></div>
+<div id="items"></div>
+</div>
+<aside class="sum" aria-live="polite"><h3>Your selection</h3><dl id="sum"></dl><p class="n">New Mason fees are 10% off once the account passes $15,000 a month and 15% off past $25,000. One-time fees count as a twelfth a month. Media, talent, travel and licensing are billed at cost and aren’t included here.</p></aside>
+</div></div></section>
+
+<section class="end"><div class="w"><h2>You already built the bag everyone recognizes.</h2><p class="lead" style="color:inherit">This one only has to be recognized by the person who owns it.</p><div class="logo" aria-label="ROAM"><svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" width="500.28" height="57.77" viewBox="0 0 500.28 57.77">
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <polygon points="210.57 55.51 .02 55.51 .02 42.26 210.6 42.26 210.57 55.51"/>
+      <polygon points="210.63 16.13 0 16.14 .06 2.93 210.56 2.93 210.63 16.13"/>
+      <polygon points="488.97 56.53 488.87 23.47 471.47 56.51 458.69 56.52 441.29 23.48 441.22 55.87 430.52 55.89 430.52 2.48 443.38 2.51 465.61 44.25 487.83 2.54 500.28 2.56 500.26 56.5 488.97 56.53"/>
+      <path d="M270.34,55.95l-6.45-15.8h-30.14s-.02,16.4-.02,16.4l-11.83-.08V2.48s45.93,0,45.93,0c5.38.95,9.58,4.13,12.17,8.83,4.92,8.88,2.66,19.9-5.38,26.4l7.34,18.07-11.63.16ZM271.27,22.16c.37-3.87-1.87-6.97-5.49-7.52h-31.53s.03,13.32.03,13.32l32.43-.11c2.77,0,4.32-3.26,4.55-5.69Z"/>
+      <path d="M313.53,56.91c-4.91-.92-9.02-2.97-12.74-5.9-8.36-6.59-10.47-14.95-9.69-25.42.91-12.29,9.85-22.41,22.01-24.68,6.05-1.13,11.94-1.26,18-.05,8.29,1.66,15.66,6.6,19.45,14.31s4.3,17.5.91,25.71-11.41,14.24-20.34,16.03c-5.88,1.18-11.61,1.13-17.59,0ZM328.01,46.07c4.89-1.12,8.53-3.86,11.16-7.9,1.85-2.83,2.15-6.03,2.15-9.49,0-5.13-1.72-10.43-6.18-13.36-6.51-4.29-14.65-4.66-21.87-2.03-4.53,1.65-7.86,5.03-9.18,9.68-2.26,7.94-.46,17.44,7.4,21.27,5.11,2.49,10.81,3.13,16.51,1.82Z"/>
+      <path d="M405.19,43.26h-30.84s-6.32,12.63-6.32,12.63l-11.77-.04,25.44-53.31,14.95-.07,25.94,53.24-11.12.15-6.28-12.61ZM398.61,31.47l-8.89-17.92-8.96,17.95,17.85-.03Z"/>
+    </g>
+  </g>
+</svg></div></div></section>
+</main>
+<script>
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US'),BASE=8000;
+/* $200 an hour, $250 an asset, as on the December 9 page */
+const I=[
+ {k:'strat',on:1,m:16*200,o:0,t:'A strategist on ROAM',d:'16 hours a month. One person who owns the point of view: what the data says, what we recommend and the few ideas worth your time. Adrian stays your day-to-day.'},
+ {k:'ads',on:1,m:0,o:40*200+10*250,t:'Finish these ten ads',d:'Rebuilt around photographs of the real product, retouched and sized for print, social and Google.'},
+ {k:'photo',on:1,m:0,o:60*200,t:'Product photography',d:'Close-ups with the detail luxury luggage deserves: the plaque, the ridges, the wheels, the stitching. These feed every ad for the year.'},
+ {k:'radio',on:1,m:0,o:40*200,t:'The radio spot',d:'Written, recorded and mixed as a :30 and a :15, for radio and podcasts.'},
+ {k:'film',on:0,m:0,o:513*200,t:'The film',d:'The carousel story, shot with real people over two days and cut to :30, :15 and every social size. We’d wait for the first tests before spending this.'}];
+const box=document.getElementById('items');
+box.innerHTML=I.map(i=>`<label class="item"><input type="checkbox" data-k="${i.k}" ${i.on?'checked':''}><b>${i.t}</b><span class="c">${i.m?usd(i.m)+' a month':usd(i.o)+' once'}</span><p>${i.d}</p></label>`).join('');
+function sum(){
+ const on=I.filter(i=>box.querySelector(`[data-k=${i.k}]`).checked),m=on.reduce((a,i)=>a+i.m,0),o=on.reduce((a,i)=>a+i.o,0),size=BASE+m+o/12,d=size>=25000?.15:size>=15000?.1:0;
+ document.getElementById('sum').innerHTML=`<dt>Today’s plan</dt><dd>${usd(BASE)} a month</dd><dt>New monthly</dt><dd>${usd(m)}</dd><dt>New one-time</dt><dd>${usd(o)}</dd>`+(d?`<dt>${d*100}% discount</dt><dd>−${usd(m*d)} a month<br>−${usd(o*d)} once</dd>`:'')+`<dt class="t">Monthly total</dt><dd class="t">${usd(BASE+m*(1-d))}</dd><dt class="t">One-time total</dt><dd class="t">${usd(o*(1-d))}</dd>`;
+}
+box.addEventListener('change',sum);sum();
+</script>
+</body></html>
